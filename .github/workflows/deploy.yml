@@ -1,0 +1,26 @@
+name: Deploy ke InfinityFree
+
+on:
+  push:
+    branches:
+      - main  # ganti ke branch kalian, misal: master / dev / maulana
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Upload ke InfinityFree via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./MyCourse
+          server-dir: /htdocs/MyCourse
+          exclude: |
+            **/.git*
+            **/.github/**
+            **/database.sql
+            **/.env

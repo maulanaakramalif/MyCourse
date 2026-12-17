@@ -1,0 +1,28 @@
+# 1. WAJIB - Jangan pernah push ini, ini biang error tadi
+/vendor/
+.env
+.env.local
+.env.*.local
+
+# 2. File hasil upload user - Jangan di-push, nanti repo jadi gede
+/public/uploads/*
+/public/sertifikat/*
+!/public/uploads/.gitkeep
+!/public/sertifikat/.gitkeep
+
+# 3. File database - Hati-hati
+# Kalau sertikom-native.sql isinya data asli / data dummy yang gede, jangan di-push
+# Kalau isinya cuma struktur tabel doang, boleh di-push. 
+# Buat sekarang, aku saranin ignore dulu biar repo ringan
+/database/sertikom-native.sql
+
+# 4. File sampah sistem & editor
+*.log
+*.cache
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 5. File sementara PHP
+/tmp/
