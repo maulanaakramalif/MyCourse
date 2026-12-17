@@ -11,7 +11,6 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Core\Env;
 use App\Helpers\UserHelper;
-use App\Helpers\Flash;
 use App\Controllers\AuthController;
 use App\Controllers\PesertaController;
 use App\Controllers\PendaftaranController;
@@ -260,5 +259,5 @@ switch ($action) {
         }
 
         // jika belum login, arahkan ke form login
-        require_once __DIR__ . '/../views/Auth/login.php';
+        require_once __DIR__ . '/../views/home.php';
 }
