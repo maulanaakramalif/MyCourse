@@ -17,8 +17,8 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./MyCourse
-          server-dir: /htdocs/MyCourse
+          local-dir: ./
+          server-dir: /htdocs/
           exclude: |
             **/.git*
             **/.github/**
