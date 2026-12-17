@@ -26,7 +26,7 @@ use App\Models\Pendaftaran;
 
 
 // 3. Muat berkas .env
-require_once __DIR__ . '/../src/Core/Env.php';
+
 Env::load(__DIR__ . '/../.env');
 
 // 4. Mengambil parameter action dari URL (default: kosong)
