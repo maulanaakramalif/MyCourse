@@ -1,16 +1,25 @@
-name: Deploy ke InfinityFree
+name: Deploy MyCourse ke InfinityFree
 
 on:
   push:
     branches:
-      - main  # ganti ke branch kalian, misal: master / dev / maulana
+      - main
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      
+      - name: Ambil kode dari GitHub
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      - name: Install vendor (Composer)
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
       - name: Upload ke InfinityFree via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -22,5 +31,6 @@ jobs:
           exclude: |
             **/.git*
             **/.github/**
-            **/database.sql
             **/.env
+            **/.env.example
+            **/database/*.sql
