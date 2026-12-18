@@ -243,9 +243,9 @@
                         <div class="input-icon-wrapper">
                             <i class="fa-solid fa-user-shield left-icon"></i>
                             <select name="role" id="roleSelect" required>
-                                <option value="peserta" selected>Peserta / Mahasiswa</option>
-                                <option value="asesor">Assesor / Penguji</option>
-                                <option value="operator">Operator / Admin Jurusan</option>
+                                <option value="peserta" selected>Peserta</option>
+                                <option value="asesor">Assesor</option>
+                                <option value="operator">Admin</option>
                             </select>
                         </div>
                     </div>

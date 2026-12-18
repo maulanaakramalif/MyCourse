@@ -259,5 +259,8 @@ switch ($action) {
         }
 
         // jika belum login, arahkan ke form login
+        $totalSertifikasi = $PesertaController->getSertifikasi();
+        $totalKuota = $PesertaController->getKuota();
+        $cardSertifikasi = $PesertaController->cardSertifikasi();
         require_once __DIR__ . '/../views/home.php';
 }

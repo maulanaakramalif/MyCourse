@@ -511,6 +511,7 @@
                 opacity: 0;
                 transform: translateY(6px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -1326,6 +1327,7 @@
            RESPONSIVE
         ========================================================= */
         @media (max-width: 980px) {
+
             .hero-grid,
             .workflow-shell,
             .role-switcher-wrap {
@@ -1343,6 +1345,7 @@
         }
 
         @media (max-width: 768px) {
+
             .nav-links,
             .nav-actions {
                 display: none;
@@ -1386,29 +1389,17 @@
                 </div>
                 <div class="brand-copy">
                     <strong>My Course</strong>
-                    <span>Manajemen Sertikom • TRPL</span>
+                    <span>Aplikasi Manajemen Sertikom</span>
                 </div>
             </a>
 
-            <nav class="nav-links" aria-label="Navigasi utama">
-                <a href="#cara-kerja">Cara Kerja</a>
-                <a href="#peran-pengguna">Peran Pengguna</a>
-                <a href="#skema-sertifikasi">Skema Tersedia</a>
-                <a href="#faq">FAQ</a>
-            </nav>
+
 
             <div class="nav-actions">
-                <?php if ($isLoggedIn): ?>
-                    <a href="/index.php?action=<?= htmlspecialchars($dashboardAction, ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-primary">
-                        <i class="fa-solid fa-gauge-high"></i> Dashboard (<?= htmlspecialchars(ucfirst($userRole ?: 'Akun'), ENT_QUOTES, 'UTF-8'); ?>)
-                    </a>
-                    <a href="/index.php?action=logout" class="btn btn-outline">Keluar</a>
-                <?php else: ?>
-                    <a href="/index.php?action=login" class="btn btn-ghost">Masuk</a>
-                    <a href="/index.php?action=register" class="btn btn-primary">
-                        <i class="fa-solid fa-user-plus"></i> Daftar Peserta
-                    </a>
-                <?php endif; ?>
+                <a href="/index.php?action=login" class="btn btn-ghost">Masuk</a>
+                <a href="/index.php?action=register" class="btn btn-primary">
+                    <i class="fa-solid fa-user-plus"></i> Daftar Peserta
+                </a>
             </div>
 
             <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu">
@@ -1424,13 +1415,8 @@
                 <a href="#faq">FAQ</a>
             </div>
             <div class="mobile-drawer-actions">
-                <?php if ($isLoggedIn): ?>
-                    <a href="/index.php?action=<?= htmlspecialchars($dashboardAction, ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-primary">Dashboard</a>
-                    <a href="/index.php?action=logout" class="btn btn-outline">Keluar</a>
-                <?php else: ?>
-                    <a href="/index.php?action=login" class="btn btn-outline">Masuk</a>
-                    <a href="/index.php?action=register" class="btn btn-primary">Daftar</a>
-                <?php endif; ?>
+                <a href="/index.php?action=login" class="btn btn-outline">Masuk</a>
+                <a href="/index.php?action=register" class="btn btn-primary">Daftar</a>
             </div>
         </div>
     </header>
@@ -1439,205 +1425,33 @@
     <section class="hero-section">
         <div class="container hero-grid">
             <div>
-                <div class="hero-eyebrow">
-                    <span class="pulse-dot"></span>
-                    <span>Politeknik Negeri Batam • Sistem Sertifikasi Kompetensi</span>
-                </div>
+
                 <h1 class="hero-title">
                     Dari Pendaftaran Hingga <span class="highlight">Sertifikat Resmi</span> dalam Satu Alur Terpadu.
                 </h1>
                 <p class="hero-desc">
-                    <strong>My Course</strong> menghubungkan <strong>Peserta</strong>, <strong>Operator Jurusan</strong>, dan <strong>Asesor</strong> dalam satu alur kerja transparan—mulai dari unggah berkas, validasi kuota &amp; jadwal, penilaian objektif, hingga unduh sertifikat PDF bernomor resmi.
+                    <strong>My Course</strong> adalah Aplikasi Manajemen Sertifikasi Kompetensi (Sertikom) terpadu untuk mengelola seluruh proses uji kompetensi secara digital, cepat, dan terstruktur mulai dari pendaftaran sertifikasi, penjadwalan dan pelaksanaan asesmen, hingga penerbitan sertifikat
                 </p>
 
-                <div class="hero-cta-group">
-                    <?php if ($isLoggedIn): ?>
-                        <a href="/index.php?action=<?= htmlspecialchars($dashboardAction, ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-primary">
-                            <i class="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Dashboard Saya
-                        </a>
-                    <?php else: ?>
-                        <a href="/index.php?action=login" class="btn btn-primary">
-                            <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Sistem
-                        </a>
-                    <?php endif; ?>
-                    <a href="#cara-kerja" class="btn btn-outline">
-                        <i class="fa-solid fa-diagram-project"></i> Pelajari Cara Kerja
-                    </a>
-                </div>
+
 
                 <div class="hero-metrics">
                     <div class="metric-box">
-                        <div class="metric-val mono"><?= $statTotalSkema; ?> Skema</div>
+                        <div class="metric-val mono"><?= $totalSertifikasi; ?> Skema</div>
                         <div class="metric-label">Sertifikasi Terjadwal</div>
                     </div>
                     <div class="metric-box">
-                        <div class="metric-val mono"><?= $statTotalKuota; ?> Kursi</div>
+                        <div class="metric-val mono"><?= $totalKuota; ?> Kursi</div>
                         <div class="metric-label">Sisa Kuota Tersedia</div>
                     </div>
                     <div class="metric-box">
-                        <div class="metric-val mono">&ge; 70 Poin</div>
-                        <div class="metric-label">Standar Kelulusan Asesor</div>
+                        <div class="metric-val mono">Sertifikasi Standar BNSP</div>
+                        <div class="metric-label">Terakreditasi Resmi</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Interactive Mini-App Window -->
-            <div class="sim-window" aria-label="Simulasi Interaktif Alur Sistem My Course">
-                <div class="sim-titlebar">
-                    <div class="sim-dots" aria-hidden="true">
-                        <span></span><span></span><span></span>
-                    </div>
-                    <div class="sim-url mono">mycourse / alur-sertikom-interaktif</div>
-                    <span class="sim-badge-live">SIMULASI LIVE</span>
-                </div>
 
-                <div class="sim-tabs" role="tablist">
-                    <button type="button" class="sim-tab active" data-sim-target="0">
-                        <span>01. Daftar</span>
-                        <small>Peserta</small>
-                    </button>
-                    <button type="button" class="sim-tab" data-sim-target="1">
-                        <span>02. Validasi</span>
-                        <small>Operator</small>
-                    </button>
-                    <button type="button" class="sim-tab" data-sim-target="2">
-                        <span>03. Penilaian</span>
-                        <small>Asesor</small>
-                    </button>
-                    <button type="button" class="sim-tab" data-sim-target="3">
-                        <span>04. Sertifikat</span>
-                        <small>Hasil PDF</small>
-                    </button>
-                </div>
-
-                <div class="sim-body">
-                    <!-- Pane 1: Peserta Daftar -->
-                    <div class="sim-pane active" data-sim-pane="0">
-                        <div class="sim-card">
-                            <div class="sim-card-head">
-                                <div>
-                                    <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">SKEMA TERPILIH</span>
-                                    <h3 style="font-size:1rem; margin-top:2px;">Rekayasa Perangkat Lunak</h3>
-                                </div>
-                                <span class="sim-pill pill-green"><i class="fa-solid fa-users"></i> Sisa Kuota: 21/35</span>
-                            </div>
-                            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">
-                                Mahasiswa memilih skema dengan kuota aktif dan mengunggah kelengkapan (Pas Foto + KTM/KTP) dalam 1 file.
-                            </p>
-                            <div class="sim-file-drop uploaded" id="simFileToggle" title="Klik untuk simulasi pilih ulang berkas">
-                                <div style="display:flex; align-items:center; gap:10px;">
-                                    <i class="fa-solid fa-circle-check" style="color:var(--success); font-size:1.15rem;" id="simFileIcon"></i>
-                                    <div>
-                                        <strong style="display:block; font-size:0.82rem;" id="simFileName">berkas_rpl_4342601070.pdf</strong>
-                                        <small style="color:var(--text-muted); font-size:0.74rem;">Format PDF/ZIP/RAR &bull; Maks. 5 MB</small>
-                                    </div>
-                                </div>
-                                <span class="sim-pill pill-blue">Siap Kirim</span>
-                            </div>
-                        </div>
-                        <div class="sim-footer">
-                            <span>Langkah 1/4 &bull; Mengunci pengajuan ganda otomatis</span>
-                            <button type="button" class="btn btn-primary" data-sim-next="1">
-                                Lanjut ke Validasi <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Pane 2: Operator Validasi -->
-                    <div class="sim-pane" data-sim-pane="1">
-                        <div class="sim-card">
-                            <div class="sim-card-head">
-                                <div>
-                                    <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">VERIFIKASI OPERATOR JURUSAN</span>
-                                    <h3 style="font-size:1rem; margin-top:2px;">Maulana Akram Alif <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">(#4342601070)</span></h3>
-                                </div>
-                                <span class="sim-pill pill-green" id="simVerifBadge">Terverifikasi</span>
-                            </div>
-
-                            <div class="sim-row-grid">
-                                <div>
-                                    <strong style="font-size:0.82rem; display:block;">Status Berkas Persyaratan</strong>
-                                    <small style="color:var(--text-muted); font-size:0.75rem;">Klik untuk simulasi status verifikasi operator</small>
-                                </div>
-                                <div class="sim-select-pills">
-                                    <button type="button" class="sim-status-btn selected-ok" id="simBtnApprove">Terverifikasi</button>
-                                    <button type="button" class="sim-status-btn" id="simBtnReject">Ditolak</button>
-                                </div>
-                            </div>
-
-                            <div id="simScheduleBox" style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:10px 12px; font-size:0.8rem; color:var(--brand-hover);">
-                                <i class="fa-solid fa-calendar-check"></i> <strong>Jadwal Asesmen:</strong> Gedung TA lt 8 &bull; 18 Des 2026 &bull; 12:00 WIB
-                            </div>
-                        </div>
-                        <div class="sim-footer">
-                            <span>Langkah 2/4 &bull; Operator mengatur jadwal &amp; asesor</span>
-                            <button type="button" class="btn btn-primary" data-sim-next="2">
-                                Lanjut ke Asesor <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Pane 3: Asesor Input Nilai -->
-                    <div class="sim-pane" data-sim-pane="2">
-                        <div class="sim-card">
-                            <div class="sim-card-head">
-                                <div>
-                                    <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">PANEL PENILAIAN ASESOR</span>
-                                    <h3 style="font-size:1rem; margin-top:2px;">Input Nilai Akhir (0 &ndash; 100)</h3>
-                                </div>
-                                <span class="sim-pill pill-green" id="simScoreStatusBadge">
-                                    <i class="fa-solid fa-circle-check"></i> LULUS
-                                </span>
-                            </div>
-
-                            <div class="score-control-box">
-                                <div style="display:flex; justify-content:space-between; align-items:baseline;">
-                                    <span style="font-size:0.82rem; font-weight:600; color:var(--text-secondary);">Geser Nilai Asesmen:</span>
-                                    <span class="mono" style="font-size:1.45rem; font-weight:800; color:var(--brand-primary);" id="simScoreDisplay">84</span>
-                                </div>
-                                <input type="range" min="0" max="100" value="84" class="score-slider" id="simScoreSlider" aria-label="Simulasi nilai asesor">
-                                <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-muted);">
-                                    <span>0 (Tidak Lulus)</span>
-                                    <span>Batas Lulus: 70</span>
-                                    <span>100 (Kompeten)</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="sim-footer">
-                            <span>Langkah 3/4 &bull; Status kelulusan dihitung otomatis</span>
-                            <button type="button" class="btn btn-primary" data-sim-next="3">
-                                Lihat Hasil Sertifikat <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Pane 4: Sertifikat Terbit -->
-                    <div class="sim-pane" data-sim-pane="3">
-                        <div class="sim-card" style="margin-bottom:14px;">
-                            <div id="simCertApproved" class="cert-mini-frame">
-                                <span class="sim-pill pill-green" style="margin-bottom:8px;"><i class="fa-solid fa-award"></i> SERTIFIKAT DITERBITKAN</span>
-                                <h4 style="font-size:0.98rem; color:var(--text-primary);">Rekayasa Perangkat Lunak</h4>
-                                <p style="font-size:0.8rem; color:var(--text-secondary); margin:4px 0 8px;">Diberikan kepada <strong>Maulana Akram Alif</strong> &bull; Nilai <strong class="mono" id="simCertScore">84</strong></p>
-                                <div class="mono" style="font-size:0.72rem; color:var(--brand-hover); background:var(--brand-light); display:inline-block; padding:4px 10px; border-radius:6px;">
-                                    No: 85/123/TRPL-BU/2026
-                                </div>
-                            </div>
-
-                            <div id="simCertBlocked" class="cert-mini-blocked" style="display:none;">
-                                <i class="fa-solid fa-lock fa-lg" style="margin-bottom:6px;"></i>
-                                <h4 style="font-size:0.95rem;">Unduh Sertifikat Terkunci</h4>
-                                <p style="font-size:0.8rem; margin-top:4px;">Nilai di bawah 70 (<strong class="mono" id="simBlockedScore">62</strong>) berstatus <strong>Tidak Lulus</strong>, sehingga sertifikat resmi tidak diterbitkan.</p>
-                            </div>
-                        </div>
-                        <div class="sim-footer">
-                            <span>Langkah 4/4 &bull; File PDF siap diunduh peserta</span>
-                            <a href="/index.php?action=login" class="btn btn-primary">
-                                Masuk Sekarang <i class="fa-solid fa-right-to-bracket"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -1646,7 +1460,6 @@
         <div class="container">
             <div class="section-head">
                 <div>
-                    <span class="section-kicker">Arsitektur Alur Kerja</span>
                     <h2 class="section-title">Bagaimana Website Ini Bekerja</h2>
                 </div>
                 <p class="section-sub">
@@ -1696,7 +1509,7 @@
                 <aside class="workflow-inspector" aria-live="polite">
                     <div class="inspector-meta">
                         <span class="mono" style="font-size:0.78rem; color:#94a3b8;" id="inspStageCode">TAHAP 01 / 04</span>
-                        <span class="inspector-actor" id="inspActor">Aktor: Peserta / Mahasiswa</span>
+                        <span class="inspector-actor" id="inspActor">Peserta</span>
                     </div>
                     <h3 class="inspector-title" id="inspTitle">Pendaftaran &amp; Unggah Berkas</h3>
                     <p class="inspector-desc" id="inspDesc">
@@ -1891,80 +1704,7 @@
     </section>
 
     <!-- AVAILABLE SCHEMES -->
-    <section class="section section-surface" id="skema-sertifikasi">
-        <div class="container">
-            <div class="section-head">
-                <div>
-                    <span class="section-kicker">Katalog Kompetensi</span>
-                    <h2 class="section-title">Skema Sertifikasi yang Dikelola Sistem</h2>
-                </div>
-                <div class="filter-pills" id="schemeFilters">
-                    <button type="button" class="filter-pill active" data-filter="all">Semua Skema</button>
-                    <button type="button" class="filter-pill" data-filter="available">Kuota Tersedia</button>
-                    <button type="button" class="filter-pill" data-filter="full">Kuota Penuh</button>
-                </div>
-            </div>
 
-            <div class="schemes-grid" id="schemesGrid">
-                <?php foreach ($displaySchemes as $scheme):
-                    $kuota = max(1, (int) $scheme['kuota']);
-                    $terdaftar = max(0, (int) $scheme['terdaftar']);
-                    $isFull = $terdaftar >= $kuota;
-                    $percent = min(100, (int) round(($terdaftar / $kuota) * 100));
-                    $reqs = array_values(array_filter(array_map('trim', preg_split('/[.,\r\n]+/', $scheme['persyaratan']))));
-                ?>
-                    <article class="scheme-card" data-status="<?= $isFull ? 'full' : 'available'; ?>">
-                        <div>
-                            <div class="scheme-top">
-                                <h3><?= htmlspecialchars($scheme['nama'], ENT_QUOTES, 'UTF-8'); ?></h3>
-                                <?php if ($isFull): ?>
-                                    <span class="sim-pill pill-red">Ditutup</span>
-                                <?php else: ?>
-                                    <span class="sim-pill pill-green">Aktif</span>
-                                <?php endif; ?>
-                            </div>
-                            <p class="scheme-desc"><?= htmlspecialchars($scheme['deskripsi'], ENT_QUOTES, 'UTF-8'); ?></p>
-
-                            <div class="scheme-meta-box">
-                                <div class="scheme-meta-row">
-                                    <span><i class="fa-regular fa-calendar"></i> <?= htmlspecialchars($scheme['tanggal'], ENT_QUOTES, 'UTF-8'); ?></span>
-                                    <span><i class="fa-regular fa-clock"></i> <?= htmlspecialchars($scheme['waktu'], ENT_QUOTES, 'UTF-8'); ?> WIB</span>
-                                </div>
-                                <div class="quota-bar-track">
-                                    <div class="quota-bar-fill" style="width: <?= $percent; ?>%;"></div>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--text-muted);">
-                                    <span>Keterisian Kuota</span>
-                                    <strong class="mono"><?= $terdaftar; ?> / <?= $kuota; ?></strong>
-                                </div>
-
-                                <?php if (!empty($reqs)): ?>
-                                    <ul class="scheme-req-list">
-                                        <?php foreach (array_slice($reqs, 0, 3) as $req): ?>
-                                            <li><?= htmlspecialchars($req, ENT_QUOTES, 'UTF-8'); ?></li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-
-                        <div class="scheme-foot">
-                            <span style="font-size:0.82rem; font-weight:600; color:<?= $isFull ? 'var(--danger)' : 'var(--success-text)'; ?>;">
-                                <i class="fa-solid fa-users"></i> <?= max(0, $kuota - $terdaftar); ?> slot tersisa
-                            </span>
-                            <?php if ($isFull): ?>
-                                <span class="btn btn-outline" style="opacity:0.55; cursor:not-allowed;">Kuota Penuh</span>
-                            <?php elseif ($isLoggedIn && $userRole === 'peserta' && $scheme['id'] > 0): ?>
-                                <a href="/index.php?action=pendaftaran&id=<?= (int) $scheme['id']; ?>" class="btn btn-primary">Daftar Sekarang</a>
-                            <?php else: ?>
-                                <a href="/index.php?action=login&role=peserta" class="btn btn-primary">Masuk &amp; Daftar</a>
-                            <?php endif; ?>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
 
     <!-- BENTO GUARANTEES -->
     <section class="section">
@@ -2037,7 +1777,7 @@
                         <i class="fa-solid fa-chevron-down"></i>
                     </button>
                     <div class="faq-answer">
-                        Scan pas foto dan scan KTM/KTP digabung menjadi satu berkas dalam format <strong>PDF, ZIP, atau RAR</strong> dengan ukuran maksimal <strong>5 MB</strong>.
+                        Scan pas foto dan scan KTM/KTP digabung menjadi satu berkas dalam format <strong>PDF</strong> dengan ukuran maksimal <strong>5 MB</strong>.
                     </div>
                 </div>
 
@@ -2073,18 +1813,12 @@
                     <p>Masuk sesuai peran Anda (Peserta, Asesor, atau Operator) untuk langsung mengelola pendaftaran, penilaian, dan sertifikat kompetensi.</p>
                 </div>
                 <div class="cta-banner-actions">
-                    <?php if ($isLoggedIn): ?>
-                        <a href="/index.php?action=<?= htmlspecialchars($dashboardAction, ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-white">
-                            <i class="fa-solid fa-gauge-high"></i> Buka Dashboard Sekarang
-                        </a>
-                    <?php else: ?>
-                        <a href="/index.php?action=login" class="btn btn-white">
-                            <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Form Login
-                        </a>
-                        <a href="/index.php?action=register" class="btn btn-glass">
-                            <i class="fa-solid fa-user-plus"></i> Daftar Akun Peserta
-                        </a>
-                    <?php endif; ?>
+                    <a href="/index.php?action=login" class="btn btn-white">
+                        <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Form Login
+                    </a>
+                    <a href="/index.php?action=register" class="btn btn-glass">
+                        <i class="fa-solid fa-user-plus"></i> Daftar Akun Peserta
+                    </a>
                 </div>
             </div>
         </div>
@@ -2094,13 +1828,12 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <div>
-                <strong style="color:#ffffff; font-size:1rem;">My Course &mdash; Sistem Informasi Manajemen Sertikom</strong>
-                <p style="font-size:0.82rem; margin-top:4px;">&copy; 2026 Politeknik Negeri Batam - Program Studi TRPL</p>
+                <strong style="color:#ffffff; font-size:1rem;">My Course &mdash; Aplikasi Manajemen Sertikom</strong>
+                <p style="font-size:0.82rem; margin-top:4px;">&copy; 2026 Politeknik Negeri Batam &middot; PBL-TRPL-111</p>
             </div>
             <div class="footer-links">
                 <a href="#cara-kerja">Cara Kerja</a>
                 <a href="#peran-pengguna">Peran Sistem</a>
-                <a href="#skema-sertifikasi">Skema</a>
                 <a href="/index.php?action=login">Login</a>
                 <a href="/index.php?action=register">Register</a>
             </div>
@@ -2179,7 +1912,7 @@
                 simScheduleBox.style.background = '#fef2f2';
                 simScheduleBox.style.borderColor = '#fecaca';
                 simScheduleBox.style.color = '#b91c1c';
-                simScheduleBox.innerHTML = '<i class="fa-solid fa-comment-dots"></i> <strong>Catatan Operator:</strong> Scan KTM kurang jelas, silakan periksa kembali di Riwayat.';
+                simScheduleBox.innerHTML = '<i class="fa-solid fa-comment-dots"></i> <strong>Catatan:</strong> Scan KTM kurang jelas, silakan periksa kembali di Riwayat.';
             });
         }
 
@@ -2198,9 +1931,9 @@
             if (simScoreDisplay) simScoreDisplay.textContent = score;
             if (simScoreStatusBadge) {
                 simScoreStatusBadge.className = passed ? 'sim-pill pill-green' : 'sim-pill pill-red';
-                simScoreStatusBadge.innerHTML = passed
-                    ? '<i class="fa-solid fa-circle-check"></i> LULUS'
-                    : '<i class="fa-solid fa-circle-xmark"></i> TIDAK LULUS';
+                simScoreStatusBadge.innerHTML = passed ?
+                    '<i class="fa-solid fa-circle-check"></i> LULUS' :
+                    '<i class="fa-solid fa-circle-xmark"></i> TIDAK LULUS';
             }
             if (simCertApproved && simCertBlocked) {
                 simCertApproved.style.display = passed ? 'block' : 'none';
@@ -2216,10 +1949,9 @@
         }
 
         // 3. Interactive 4-Step Workflow Inspector
-        const workflowData = [
-            {
+        const workflowData = [{
                 code: 'TAHAP 01 / 04',
-                actor: 'Aktor: Peserta / Mahasiswa',
+                actor: 'Peserta',
                 title: 'Pendaftaran & Unggah Berkas',
                 desc: 'Mahasiswa mendaftar akun dengan NIM, email, dan nomor telepon unik, lalu memilih skema sertifikasi yang kuotanya masih tersedia.',
                 bullets: [
@@ -2231,7 +1963,7 @@
             },
             {
                 code: 'TAHAP 02 / 04',
-                actor: 'Aktor: Operator / Admin Jurusan',
+                actor: 'Operator',
                 title: 'Validasi Operator & Penjadwalan',
                 desc: 'Operator jurusan memeriksa berkas yang masuk dan memastikan skema memiliki jadwal serta asesor penguji yang siap bertugas.',
                 bullets: [
@@ -2243,7 +1975,7 @@
             },
             {
                 code: 'TAHAP 03 / 04',
-                actor: 'Aktor: Asesor / Penguji',
+                actor: 'Asesor',
                 title: 'Pelaksanaan Ujian & Input Nilai',
                 desc: 'Asesor memantau jadwal terdekat dan daftar peserta yang ditugaskan, lalu memasukkan nilai akhir setelah asesmen selesai.',
                 bullets: [
@@ -2255,7 +1987,7 @@
             },
             {
                 code: 'TAHAP 04 / 04',
-                actor: 'Aktor: Operator & Peserta',
+                actor: 'Operator',
                 title: 'Penerbitan & Unduh Sertifikat',
                 desc: 'Untuk peserta yang dinyatakan lulus, Operator mengunggah file sertifikat PDF beserta nomor sertifikat resmi agar dapat diunduh peserta.',
                 bullets: [

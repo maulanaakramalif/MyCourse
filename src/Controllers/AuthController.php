@@ -132,7 +132,7 @@ class AuthController
         session_destroy();
 
         // 4. Kembalikan user ke halaman login
-        header("Location: /index.php?action=login");
+        header("Location: /index.php?action=home");
         exit;
     }
 }
