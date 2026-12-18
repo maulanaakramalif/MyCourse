@@ -44,13 +44,6 @@ $cek = new Pendaftaran();
 
 // 5. switch Action Routing 
 switch ($action) {
-    case 'home':
-        $totalSertifikasi = $PesertaController->getSertifikasi();
-        $totalKuota = $PesertaController->getKuota();
-        $cardSertifikasi = $PesertaController->cardSertifikasi();
-        require_once __DIR__ . '/../views/home.php';
-        break;
-
     case 'login':
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $authController->login();
@@ -266,5 +259,8 @@ switch ($action) {
         }
 
         // jika belum login, arahkan ke form login
+        $totalSertifikasi = $PesertaController->getSertifikasi();
+        $totalKuota = $PesertaController->getKuota();
+        $cardSertifikasi = $PesertaController->cardSertifikasi();
         require_once __DIR__ . '/../views/home.php';
 }
