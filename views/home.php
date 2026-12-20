@@ -570,10 +570,10 @@
         /* Smartphone (Mobile) Foreground Left */
         .mockup-phone {
             position: absolute;
-            left: 14px;
-            bottom: 34px;
-            z-index: 4;
-            width: 138px;
+            left: 10px;
+            bottom: 30px;
+            z-index: 6;
+            width: 148px;
             background: #0f172a;
             border-radius: 22px;
             padding: 8px 6px;
@@ -584,7 +584,7 @@
         }
 
         .mockup-phone.is-focused {
-            z-index: 6;
+            z-index: 7;
             transform: translateY(-6px) scale(1.04);
             box-shadow: 0 26px 46px -10px rgba(2, 132, 199, 0.45);
         }
@@ -601,7 +601,7 @@
             background: #f8fafc;
             border-radius: 14px;
             overflow: hidden;
-            height: 222px;
+            height: 230px;
             display: flex;
             flex-direction: column;
             border: 1px solid #1e293b;
@@ -618,18 +618,18 @@
         /* Inside Desktop App Frame */
         .mini-app {
             display: grid;
-            grid-template-columns: 74px 1fr;
+            grid-template-columns: 92px 1fr;
             height: 100%;
-            font-size: 0.64rem;
+            font-size: 0.62rem;
         }
 
         .mini-sidebar {
             background: #0f172a;
             color: #94a3b8;
-            padding: 9px 7px;
+            padding: 8px 6px;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
         }
 
         .mini-brand {
@@ -638,10 +638,11 @@
             gap: 5px;
             color: #ffffff;
             font-weight: 700;
-            font-size: 0.62rem;
-            padding-bottom: 6px;
-            margin-bottom: 3px;
+            font-size: 0.6rem;
+            padding: 0 2px 6px;
+            margin-bottom: 2px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
         }
 
         .mini-brand i {
@@ -654,8 +655,15 @@
             display: flex;
             align-items: center;
             gap: 5px;
-            font-size: 0.56rem;
+            font-size: 0.55rem;
             white-space: nowrap;
+            cursor: pointer;
+            transition: background 0.16s ease, color 0.16s ease;
+        }
+
+        .mini-nav-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
         }
 
         .mini-nav-item.active {
@@ -1988,6 +1996,124 @@
                 padding: 32px 24px;
             }
         }
+
+        /* =========================================================
+           SERTIFIKASI CAROUSEL (HORIZONTAL SCROLL)
+        ========================================================= */
+        .sc-section { overflow: clip; background: linear-gradient(180deg, var(--bg-main) 0%, #eaf4fb 100%); }
+        .sc-carousel { position: relative; }
+        .sc-carousel::before, .sc-carousel::after {
+            content: ''; position: absolute; top: 0; bottom: 70px; width: 56px; z-index: 2; pointer-events: none;
+        }
+        .sc-carousel::before { left: 0; background: linear-gradient(to right, var(--bg-main), transparent); }
+        .sc-carousel::after { right: 0; background: linear-gradient(to left, #eaf4fb, transparent); }
+        .sc-track {
+            display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+            padding: 12px max(24px, calc((100vw - 1200px) / 2 + 24px)) 36px;
+            scroll-padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px));
+            scrollbar-width: none; cursor: grab; outline: none; -webkit-overflow-scrolling: touch;
+        }
+        .sc-track::-webkit-scrollbar { display: none; }
+        .sc-track.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+        .sc-track.dragging * { user-select: none; pointer-events: none; }
+
+        .sc-card {
+            flex: 0 0 320px; scroll-snap-align: start; background: var(--bg-surface);
+            border: 1px solid var(--border-color); border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow-md); display: flex; flex-direction: column;
+            opacity: 0; transform: translateY(28px) scale(.96);
+            transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+            transition-delay: calc(var(--i) * 60ms);
+        }
+        .sc-card.in { opacity: 1; transform: none; }
+        .sc-card.in:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); transition-delay: 0s; }
+        .sc-card.is-full { filter: grayscale(.6); }
+
+        .sc-card-top { position: relative; height: 120px; padding: 16px; color: #fff; overflow: hidden; }
+        .sc-card-top::after {
+            content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%;
+            background: rgba(255,255,255,.12); transition: transform .5s ease;
+        }
+        .sc-card:hover .sc-card-top::after { transform: scale(1.5); }
+        .sc-no { position: absolute; left: 16px; bottom: 10px; font-size: 2.6rem; font-weight: 600; opacity: .25; line-height: 1; }
+        .sc-ico {
+            position: absolute; right: 18px; bottom: 16px; width: 50px; height: 50px; border-radius: 14px; z-index: 1;
+            background: rgba(255,255,255,.2); backdrop-filter: blur(6px); display: grid; place-items: center; font-size: 1.3rem;
+        }
+        .sc-badge {
+            display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px;
+            background: rgba(255,255,255,.2); font-size: .72rem; font-weight: 700; letter-spacing: .02em;
+        }
+        .sc-live { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: scPulse 1.8s infinite; }
+        @keyframes scPulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.7); } 100% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } }
+
+        .sc-card-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+        .sc-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+        .sc-desc {
+            font-size: .85rem; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical; overflow: hidden; min-height: 4.1em;
+        }
+        .sc-meta { list-style: none; display: grid; gap: 6px; font-size: .82rem; color: var(--text-secondary); }
+        .sc-meta i { width: 16px; color: var(--brand-primary); margin-right: 4px; }
+        .sc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .sc-tags span {
+            font-size: .7rem; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+            background: var(--brand-light); color: var(--brand-hover); max-width: 100%;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .sc-quota { margin-top: auto; }
+        .sc-quota-row { display: flex; justify-content: space-between; font-size: .78rem; color: var(--text-muted); margin-bottom: 6px; }
+        .sc-quota-row strong { color: var(--text-primary); }
+        .sc-bar { height: 8px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; }
+        .sc-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #2563eb); transition: width 1.2s cubic-bezier(.2,.8,.2,1) .3s; }
+        .sc-card.in .sc-bar i { width: var(--w); }
+        .sc-cta {
+            display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px; border-radius: 10px;
+            font-size: .88rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--brand-primary), var(--brand-hover));
+            transition: gap .2s ease, box-shadow .2s ease;
+        }
+        .sc-cta:hover { gap: 14px; box-shadow: 0 10px 20px -6px rgba(2,132,199,.5); }
+        .sc-card.is-full .sc-cta { background: var(--border-strong); pointer-events: none; }
+
+        .sc-controls { display: flex; align-items: center; gap: 20px; position: relative; z-index: 3; }
+        .sc-progress { position: relative; flex: 1; height: 4px; border-radius: 4px; background: var(--border-color); }
+        .sc-progress i { position: absolute; top: 0; left: 0; height: 100%; width: 20%; border-radius: 4px; background: var(--brand-primary); transition: left .1s linear; }
+        .sc-hint { font-size: .78rem; font-weight: 600; color: var(--text-muted); animation: scNudge 2s ease-in-out infinite; }
+        @keyframes scNudge { 50% { transform: translateX(6px); } }
+        .sc-nav { display: flex; gap: 8px; }
+        .sc-nav button {
+            width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-surface);
+            color: var(--text-primary); transition: all .2s ease;
+        }
+        .sc-nav button:hover:not(:disabled) { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); }
+        .sc-nav button:disabled { opacity: .35; cursor: default; }
+        .sc-empty {
+            display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 48px 20px;
+            background: var(--bg-surface); border: 1px dashed var(--border-strong); border-radius: 18px; color: var(--text-muted);
+        }
+        .sc-empty i { font-size: 2.2rem; margin-bottom: 6px; }
+        .sc-empty strong { color: var(--text-primary); }
+        /* Mode pinned: section menempel, scroll vertikal menggerakkan kartu ke samping */
+        .sc-section.is-pinned { padding: 0; }
+        .sc-section.is-pinned .sc-sticky {
+            position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+            padding: 84px 0 24px; /* ruang untuk header sticky */
+        }
+        .sc-section.is-pinned .section-head { margin-bottom: 14px; }
+        .sc-section.is-pinned .sc-track {
+            overflow: visible; scroll-snap-type: none; cursor: default; will-change: transform; padding-bottom: 28px;
+        }
+        .sc-section.is-pinned .sc-carousel::before, .sc-section.is-pinned .sc-carousel::after { bottom: 60px; }
+        .sc-section.is-pinned .sc-nav button { }
+        @media (max-width: 600px) {
+            .sc-card { flex-basis: 82vw; }
+            .sc-hint { display: none; }
+            .sc-carousel::before, .sc-carousel::after { width: 24px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .sc-card, .sc-bar i, .sc-hint, .sc-live { animation: none; transition: none; opacity: 1; transform: none; }
+            .sc-card.in .sc-bar i, .sc-bar i { width: var(--w); }
+        }
     </style>
 </head>
 
@@ -2108,102 +2234,117 @@
                                             <i class="fa-solid fa-certificate"></i>
                                             <span>My Course</span>
                                         </div>
-                                        <div class="mini-nav-item active" data-side-nav="peserta"><i class="fa-solid fa-chart-pie"></i> Dashboard</div>
-                                        <div class="mini-nav-item" data-side-nav="pendaftaran"><i class="fa-solid fa-file-pen"></i> Daftar</div>
-                                        <div class="mini-nav-item" data-side-nav="riwayat"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
-                                        <div class="mini-nav-item" data-side-nav="hasil"><i class="fa-solid fa-award"></i> Sertifikat</div>
+                                        <div class="mini-nav-item" data-side-step="3"><i class="fa-solid fa-chart-pie"></i> Dashboard</div>
+                                        <div class="mini-nav-item active" data-side-step="1"><i class="fa-solid fa-file-pen"></i> Daftar</div>
+                                        <div class="mini-nav-item" data-side-step="2"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+                                        <div class="mini-nav-item" data-side-step="4"><i class="fa-solid fa-award"></i> Sertifikat</div>
                                     </aside>
 
                                     <div class="mini-main">
                                         <div class="mini-topbar">
-                                            <span id="desktopTopTitle">Dashboard Peserta</span>
+                                            <span id="desktopTopTitle">Pendaftaran Sertikom</span>
                                             <span class="mini-avatar" id="desktopAvatar">MP</span>
                                         </div>
 
-                                        <div class="mini-content">
-                                            <!-- DESKTOP PANE: PESERTA -->
-                                            <div class="device-pane active" data-device-pane="peserta">
-                                                <div class="mini-hero-strip">
-                                                    <strong>Selamat Datang di My Course</strong>
-                                                    <span>Klik tahap di bawah untuk simulasi progres</span>
-                                                </div>
-                                                <div class="mini-stepper" id="desktopStepper">
-                                                    <button type="button" class="mini-step-btn current" data-sync-step="1">1. Daftar</button>
-                                                    <button type="button" class="mini-step-btn" data-sync-step="2">2. Validasi</button>
-                                                    <button type="button" class="mini-step-btn" data-sync-step="3">3. Ujian</button>
-                                                    <button type="button" class="mini-step-btn" data-sync-step="4">4. Hasil</button>
+                                        <div class="mini-content" style="padding:7px 9px; gap:6px;">
+                                            <!-- Stepper Buttons (Sync Desktop & Mobile Peserta Pages) -->
+                                            <div class="mini-stepper" id="desktopStepper">
+                                                <button type="button" class="mini-step-btn current" data-sync-step="1">1. Daftar</button>
+                                                <button type="button" class="mini-step-btn" data-sync-step="2">2. Validasi</button>
+                                                <button type="button" class="mini-step-btn" data-sync-step="3">3. Ujian</button>
+                                                <button type="button" class="mini-step-btn" data-sync-step="4">4. Hasil</button>
+                                            </div>
+
+                                            <!-- HALAMAN 1: PENDAFTARAN (views/Peserta/pendaftaran.php) -->
+                                            <div class="device-pane active" data-peserta-page="1" style="gap:5px;">
+                                                <div class="mini-hero-strip" style="padding:6px 9px;">
+                                                    <strong>Formulir Pendaftaran</strong>
+                                                    <span>Pilih skema &amp; unggah berkas persyaratan</span>
                                                 </div>
                                                 <div class="mini-cards-row">
                                                     <div class="mini-scheme-card">
+                                                        <small>Nama Peserta</small>
+                                                        <strong>Maulana Akram</strong>
+                                                        <small class="mono" style="font-size:0.48rem;">NIM: 4342601070</small>
+                                                    </div>
+                                                    <div class="mini-scheme-card">
+                                                        <small>Skema Dipilih</small>
                                                         <strong>Rekayasa Perangkat Lunak</strong>
-                                                        <small>Jadwal: 18 Des &bull; 12:00</small>
-                                                        <span class="mini-badge ok" style="margin-top:4px;">Aktif</span>
+                                                        <span class="mini-badge ok" style="margin-top:3px;">Kuota Tersedia</span>
                                                     </div>
-                                                    <div class="mini-scheme-card">
-                                                        <strong>Cyber Security</strong>
-                                                        <small>Kuota: 12 / 20</small>
-                                                        <span class="mini-badge blue" style="margin-top:4px;" id="desktopStepStatus">Tahap 1: Daftar</span>
-                                                    </div>
+                                                </div>
+                                                <div class="mini-scheme-card" style="display:flex; justify-content:space-between; align-items:center; border:1px dashed #16a34a; background:#f0fdf4; padding:5px 8px;">
+                                                    <span style="font-size:0.54rem; color:#15803d; font-weight:600;"><i class="fa-solid fa-circle-check"></i> pasfoto_ktm.pdf (1.4 MB)</span>
+                                                    <span class="mini-badge blue">Siap Kirim</span>
                                                 </div>
                                             </div>
 
-                                            <!-- DESKTOP PANE: ASESOR -->
-                                            <div class="device-pane" data-device-pane="asesor">
-                                                <div class="mini-hero-strip" style="background:linear-gradient(135deg,#0f172a,#1e293b);">
-                                                    <strong>Panel Penilaian Asesor</strong>
-                                                    <span>Geser slider nilai (batas lulus &ge; 70)</span>
-                                                </div>
-                                                <div class="mini-scheme-card">
-                                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                                                        <strong>Peserta: Maulana Akram</strong>
-                                                        <span class="mini-badge ok" id="desktopScoreBadge">LULUS</span>
-                                                    </div>
-                                                    <div style="display:flex; align-items:center; gap:8px;">
-                                                        <input type="range" min="0" max="100" value="84" class="mini-score-slider" id="desktopScoreSlider" aria-label="Nilai Asesor Desktop">
-                                                        <strong class="mono" style="font-size:0.75rem; color:#0284c7; min-width:24px;" id="desktopScoreVal">84</strong>
-                                                    </div>
-                                                </div>
-                                                <div class="mini-cards-row">
-                                                    <div class="mini-scheme-card">
-                                                        <small>Sudah Dinilai</small>
-                                                        <strong style="font-size:0.8rem;">18 Peserta</strong>
-                                                    </div>
-                                                    <div class="mini-scheme-card">
-                                                        <small>Status Sertifikat</small>
-                                                        <strong style="font-size:0.64rem; color:#15803d;" id="desktopCertState">Siap Diterbitkan</strong>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- DESKTOP PANE: OPERATOR -->
-                                            <div class="device-pane" data-device-pane="operator">
-                                                <div class="mini-hero-strip">
-                                                    <strong>Dashboard Operator Jurusan</strong>
-                                                    <span>Verifikasi berkas, jadwal &amp; ekspor PDF</span>
+                                            <!-- HALAMAN 2: RIWAYAT PENDAFTARAN / VALIDASI (views/Peserta/riwayat_pendaftaran.php) -->
+                                            <div class="device-pane" data-peserta-page="2" style="gap:5px;">
+                                                <div class="mini-hero-strip" style="padding:6px 9px;">
+                                                    <strong>Riwayat Pendaftaran &amp; Validasi</strong>
+                                                    <span>Pantau status verifikasi berkas dari Operator</span>
                                                 </div>
                                                 <div class="mini-scheme-card" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                                                     <div>
-                                                        <strong>NIM 4342601070</strong>
-                                                        <small>Berkas: pasfoto_ktm.pdf</small>
+                                                        <strong>Rekayasa Perangkat Lunak</strong>
+                                                        <small>Tgl Daftar: 13 Des 2026 &bull; pasfoto_ktm.pdf</small>
                                                     </div>
-                                                    <div style="display:flex; align-items:center; gap:4px;">
-                                                        <span class="mini-badge warn" id="desktopVerifBadge">Pending</span>
-                                                        <button type="button" class="mini-action-btn" id="desktopToggleVerif">Verifikasi</button>
-                                                    </div>
+                                                    <span class="mini-badge warn"><i class="fa-solid fa-hourglass-half"></i> Pending</span>
+                                                </div>
+                                                <div class="mini-scheme-card" style="background:#f8fafc;">
+                                                    <small style="font-weight:700; color:#334155;">Catatan Operator</small>
+                                                    <small>Berkas sedang diperiksa. Jika valid, jadwal asesmen akan tampil otomatis.</small>
+                                                </div>
+                                            </div>
+
+                                            <!-- HALAMAN 3: JADWAL UJIAN / DASHBOARD PESERTA (views/Peserta/dashboard_peserta.php) -->
+                                            <div class="device-pane" data-peserta-page="3" style="gap:5px;">
+                                                <div class="mini-hero-strip" style="padding:6px 9px;">
+                                                    <strong>Jadwal Ujian Seleksi</strong>
+                                                    <span>Berkas terverifikasi &bull; Hadir tepat waktu</span>
                                                 </div>
                                                 <div class="mini-cards-row">
                                                     <div class="mini-scheme-card">
-                                                        <small>Rekap Pendaftar</small>
-                                                        <strong style="font-size:0.72rem;">PDF Siap Ekspor</strong>
+                                                        <small>Skema &amp; Asesor</small>
+                                                        <strong>Asesmen RPL</strong>
+                                                        <small>Penguji: Asesor TRPL</small>
                                                     </div>
                                                     <div class="mini-scheme-card">
-                                                        <small>Jadwal Aktif</small>
-                                                        <strong style="font-size:0.72rem; color:#0284c7;"><?= $totalSertifikasi; ?> Terjadwal</strong>
+                                                        <small>Waktu &amp; Tempat</small>
+                                                        <strong>18 Des &bull; 12:00</strong>
+                                                        <small>Gedung TA lt 8</small>
+                                                    </div>
+                                                </div>
+                                                <div class="mini-scheme-card" style="display:flex; justify-content:space-between; align-items:center; padding:5px 8px;">
+                                                    <small style="font-weight:600; color:#0f172a;"><i class="fa-solid fa-calendar-check" style="color:#0284c7;"></i> Status Jadwal</small>
+                                                    <span class="mini-badge blue">Terjadwal</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- HALAMAN 4: HASIL ASESMEN & SERTIFIKAT (views/Peserta/hasil_asesmen.php) -->
+                                            <div class="device-pane" data-peserta-page="4" style="gap:5px;">
+                                                <div class="mini-hero-strip" style="padding:6px 9px;">
+                                                    <strong>Hasil Asesmen &amp; Sertifikat</strong>
+                                                    <span>Rincian nilai akhir dan unduh dokumen PDF resmi</span>
+                                                </div>
+                                                <div class="mini-cards-row">
+                                                    <div class="mini-scheme-card" style="text-align:center;">
+                                                        <small>Nilai Akhir</small>
+                                                        <strong class="mono" style="font-size:1rem; color:#0284c7;">84</strong>
+                                                        <span class="mini-badge ok">LULUS</span>
+                                                    </div>
+                                                    <div class="mini-scheme-card" style="display:flex; flex-direction:column; justify-content:center; gap:4px;">
+                                                        <small style="font-weight:700; color:#0f172a;">Sertifikat Resmi</small>
+                                                        <small class="mono" style="font-size:0.46rem;">85/123/TRPL-BU/2026</small>
+                                                        <span class="mini-action-btn" style="text-align:center;"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
+
                                     </div>
+
                                 </div>
                             </div>
                         </div>
@@ -2216,66 +2357,60 @@
                         <div class="phone-screen">
                             <div class="mobile-app-head">
                                 <span><i class="fa-solid fa-certificate"></i> My Course</span>
-                                <span id="mobileRoleChip" style="font-size:0.48rem; background:rgba(255,255,255,0.2); padding:1px 5px; border-radius:99px;">Peserta</span>
                             </div>
 
-                            <div class="mobile-app-body">
-                                <!-- MOBILE PANE: PESERTA -->
-                                <div class="device-pane active" data-mobile-pane="peserta">
-                                    <div class="mobile-card" style="background:#e0f2fe; border-color:#bae6fd;">
-                                        <strong style="color:#0369a1; display:block;">Status Progres</strong>
-                                        <span id="mobileStepText" style="color:#0f172a; font-weight:700;">Tahap 1/4: Daftar</span>
-                                    </div>
-                                    <div class="mobile-card">
-                                        <strong style="display:block; margin-bottom:2px;">Skema Pilihan</strong>
-                                        <span style="color:#64748b;">Rekayasa Perangkat Lunak</span>
-                                        <div style="margin-top:4px; height:4px; background:#e2e8f0; border-radius:99px; overflow:hidden;">
-                                            <div id="mobileStepBar" style="width:25%; height:100%; background:#0284c7; transition:width 0.25s ease;"></div>
-                                        </div>
-                                    </div>
-                                    <button type="button" class="mini-action-btn" style="width:100%;" id="mobileNextStepBtn">
-                                        Simulasi Tahap Berikutnya &rarr;
-                                    </button>
-                                </div>
-
-                                <!-- MOBILE PANE: ASESOR -->
-                                <div class="device-pane" data-mobile-pane="asesor">
-                                    <div class="mobile-card" style="text-align:center;">
-                                        <span style="color:#64748b; display:block;">Nilai Peserta</span>
-                                        <strong class="mono" style="font-size:1.15rem; color:#0284c7;" id="mobileScoreVal">84</strong>
-                                        <div><span class="mini-badge ok" id="mobileScoreBadge">LULUS</span></div>
-                                    </div>
-                                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
-                                        <button type="button" class="mini-action-btn alt" data-mobile-preset="62">Set 62</button>
-                                        <button type="button" class="mini-action-btn" data-mobile-preset="88">Set 88</button>
-                                    </div>
-                                    <div class="mobile-card">
-                                        <span id="mobileCertNote" style="color:#15803d; font-weight:600;">Sertifikat PDF dapat diterbitkan</span>
+                            <div class="mobile-app-body" style="padding:7px; gap:5px;">
+                                <!-- Status Progress Header -->
+                                <div class="mobile-card" style="background:#e0f2fe; border-color:#bae6fd; padding:6px;">
+                                    <strong style="color:#0369a1; display:block; font-size:0.5rem;">Progres Peserta</strong>
+                                    <span id="mobileStepText" style="color:#0f172a; font-weight:700; font-size:0.56rem;">1/4: Pendaftaran</span>
+                                    <div style="margin-top:4px; height:4px; background:#ffffff; border-radius:99px; overflow:hidden;">
+                                        <div id="mobileStepBar" style="width:25%; height:100%; background:#0284c7; transition:width 0.25s ease;"></div>
                                     </div>
                                 </div>
 
-                                <!-- MOBILE PANE: OPERATOR -->
-                                <div class="device-pane" data-mobile-pane="operator">
+                                <!-- Mobile Page 1: Daftar -->
+                                <div class="device-pane active" data-mobile-step="1" style="gap:5px; height:auto;">
                                     <div class="mobile-card">
-                                        <strong style="display:block;">Validasi Berkas</strong>
-                                        <span style="color:#64748b;">NIM 4342601070</span>
+                                        <strong style="display:block; margin-bottom:2px;">Skema Dipilih</strong>
+                                        <span style="color:#475569;">Rekayasa Perangkat Lunak</span>
                                         <div style="margin-top:4px;">
-                                            <span class="mini-badge warn" id="mobileVerifBadge">Pending</span>
+                                            <span class="mini-badge ok"><i class="fa-solid fa-circle-check"></i> pasfoto_ktm.pdf</span>
                                         </div>
                                     </div>
-                                    <button type="button" class="mini-action-btn" style="width:100%;" id="mobileToggleVerif">
-                                        Ubah Status Berkas
-                                    </button>
+                                </div>
+
+                                <!-- Mobile Page 2: Validasi -->
+                                <div class="device-pane" data-mobile-step="2" style="gap:5px; height:auto;">
                                     <div class="mobile-card">
-                                        <span style="color:#0369a1; font-weight:600;"><i class="fa-solid fa-file-pdf"></i> Rekap PDF Tersedia</span>
+                                        <strong style="display:block; margin-bottom:2px;">Status Validasi</strong>
+                                        <span class="mini-badge warn">Pending Operator</span>
+                                        <small style="display:block; color:#64748b; margin-top:3px; font-size:0.48rem;">Berkas sedang diperiksa</small>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div class="mobile-bottom-nav">
-                                <span class="active"><i class="fa-solid fa-house"></i><br>Home</span>
-                                <span><i class="fa-solid fa-list-check"></i><br>Proses</span>
-                                <span><i class="fa-solid fa-user"></i><br>Akun</span>
+                                <!-- Mobile Page 3: Ujian -->
+                                <div class="device-pane" data-mobile-step="3" style="gap:5px; height:auto;">
+                                    <div class="mobile-card">
+                                        <strong style="display:block; margin-bottom:2px;">Jadwal Asesmen</strong>
+                                        <span style="color:#0f172a; font-weight:600;">18 Des &bull; 12:00 WIB</span>
+                                        <small style="display:block; color:#64748b; font-size:0.48rem;">Gedung TA lt 8</small>
+                                        <div style="margin-top:3px;"><span class="mini-badge blue">Terjadwal</span></div>
+                                    </div>
+                                </div>
+
+                                <!-- Mobile Page 4: Hasil -->
+                                <div class="device-pane" data-mobile-step="4" style="gap:5px; height:auto;">
+                                    <div class="mobile-card" style="text-align:center;">
+                                        <strong class="mono" style="font-size:1rem; color:#0284c7;">84</strong>
+                                        <span class="mini-badge ok" style="margin-left:3px;">LULUS</span>
+                                        <small style="display:block; color:#15803d; margin-top:3px; font-weight:600; font-size:0.48rem;"><i class="fa-solid fa-file-pdf"></i> Sertifikat Siap Diunduh</small>
+                                    </div>
+                                </div>
+
+                                <button type="button" class="mini-action-btn" style="width:100%; margin-top:auto;" id="mobileNextStepBtn">
+                                    Tahap Berikutnya &rarr;
+                                </button>
                             </div>
                         </div>
                         <div class="phone-home-bar"></div>
@@ -2283,16 +2418,7 @@
                 </div>
 
                 <!-- Synchronized Interactive Role Switcher Controls -->
-                <div class="device-controls">
-                    <div class="device-role-pills" role="tablist" aria-label="Pilih tampilan peran di Desktop dan Mobile">
-                        <button type="button" class="device-role-pill active" data-device-role="peserta">Peserta</button>
-                        <button type="button" class="device-role-pill" data-device-role="asesor">Asesor</button>
-                        <button type="button" class="device-role-pill" data-device-role="operator">Operator</button>
-                    </div>
-                    <span class="device-hint">
-                        <i class="fa-solid fa-hand-pointer"></i> Klik perangkat atau coba kontrol di layar
-                    </span>
-                </div>
+               
             </div>
 
         </div>
@@ -2373,176 +2499,100 @@
     </section>
 
     <!-- ROLE ECOSYSTEM SWITCHER -->
-    <section class="section" id="peran-pengguna">
+    <section class="section sc-section" id="peran-pengguna">
+        <div class="sc-sticky" id="scSticky">
         <div class="container">
             <div class="section-head">
                 <div>
-                    <span class="section-kicker">Login Sesuai Peran</span>
-                    <h2 class="section-title">Tiga Dashboard Khusus untuk Setiap Peran</h2>
+                    <h2 class="section-title">Sertifikasi yang Sedang Dibuka</h2>
                 </div>
-                <p class="section-sub">
-                    Saat login di halaman masuk, sistem mengarahkan akun Anda secara otomatis ke dashboard yang sesuai dengan hak akses masing-masing peran.
-                </p>
             </div>
+        </div>
 
-            <div class="role-switcher-wrap">
-                <div class="role-sidebar">
-                    <div>
-                        <div class="role-menu-label">Pilih Peran Sistem</div>
-                        <button type="button" class="role-tab-btn active" data-role-tab="peserta">
-                            <span class="role-icon"><i class="fa-solid fa-user-graduate"></i></span>
-                            <span>
-                                <strong>Peserta / Mahasiswa</strong>
-                                <small>Daftar, Pantau &amp; Unduh PDF</small>
-                            </span>
-                        </button>
-                        <button type="button" class="role-tab-btn" data-role-tab="asesor">
-                            <span class="role-icon"><i class="fa-solid fa-user-tie"></i></span>
-                            <span>
-                                <strong>Asesor / Penguji</strong>
-                                <small>Jadwal Ujian &amp; Input Nilai</small>
-                            </span>
-                        </button>
-                        <button type="button" class="role-tab-btn" data-role-tab="operator">
-                            <span class="role-icon"><i class="fa-solid fa-user-shield"></i></span>
-                            <span>
-                                <strong>Operator / Admin Jurusan</strong>
-                                <small>Validasi, Rekap &amp; Sertifikat</small>
-                            </span>
-                        </button>
-                    </div>
+        <?php
+        $scBulan = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        $scGrad = [
+            'linear-gradient(135deg,#0284c7,#2563eb)',
+            'linear-gradient(135deg,#0f172a,#1e40af)',
+            'linear-gradient(135deg,#0891b2,#0284c7)',
+            'linear-gradient(135deg,#4f46e5,#2563eb)',
+            'linear-gradient(135deg,#0d9488,#0284c7)',
+        ];
+        $scIcons = ['fa-laptop-code', 'fa-network-wired', 'fa-shield-halved', 'fa-robot', 'fa-microchip', 'fa-database'];
+        ?>
 
-                    <div class="role-sidebar-note">
-                        <strong style="color:#ffffff; display:block; margin-bottom:4px;"><i class="fa-solid fa-circle-info" style="color:#38bdf8;"></i> Catatan Akses</strong>
-                        Akun Peserta dapat dibuat langsung lewat menu Register. Akun Asesor &amp; Operator masuk menggunakan role masing-masing pada form Login.
-                    </div>
+        <?php if (empty($cardSertifikasi)): ?>
+            <div class="container">
+                <div class="sc-empty">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <strong>Belum ada sertifikasi yang dibuka</strong>
+                    <span>Skema baru akan muncul otomatis di sini begitu operator menjadwalkannya.</span>
+                </div>
+            </div>
+        <?php else: ?>
+            <div class="sc-carousel" id="scCarousel">
+                <div class="sc-track" id="scTrack" tabindex="0" aria-label="Daftar sertifikasi yang sedang dibuka">
+                    <?php foreach ($cardSertifikasi as $i => $c):
+                        $kuota = (int) ($c['kuota'] ?? 0);
+                        $terisi = (int) $PesertaController->countKuota((int) $c['id_sertifikasi']);
+                        $sisa = max(0, $kuota - $terisi);
+                        $persen = $kuota > 0 ? min(100, round($terisi / $kuota * 100)) : 100;
+                        $penuh = $sisa <= 0;
+                        $syarat = array_values(array_filter(array_map('trim', preg_split('/[\r\n]+/', (string) ($c['persyaratan'] ?? '')))));
+                        $tgl = !empty($c['tanggal']) ? strtotime($c['tanggal']) : false;
+                        $tglTxt = $tgl ? date('j', $tgl) . ' ' . $scBulan[(int) date('n', $tgl)] . ' ' . date('Y', $tgl) : '-';
+                        $wktTxt = !empty($c['waktu']) ? substr($c['waktu'], 0, 5) . ' WIB' : '';
+                    ?>
+                        <article class="sc-card <?= $penuh ? 'is-full' : '' ?>" style="--i:<?= $i ?>">
+                            <div class="sc-card-top" style="background:<?= $scGrad[$i % count($scGrad)] ?>">
+                                <span class="sc-no mono"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
+                                <span class="sc-ico"><i class="fa-solid <?= $scIcons[$i % count($scIcons)] ?>"></i></span>
+                                <span class="sc-badge"><?= $penuh ? 'Kuota Penuh' : '<span class="sc-live"></span> Dibuka' ?></span>
+                            </div>
+                            <div class="sc-card-body">
+                                <h3 class="sc-name"><?= htmlspecialchars($c['nama_sertifikasi']) ?></h3>
+                                <p class="sc-desc"><?= htmlspecialchars($c['deskripsi'] ?? '') ?></p>
+
+                                <ul class="sc-meta">
+                                    <li><i class="fa-regular fa-calendar"></i> <?= $tglTxt ?><?= $wktTxt ? ' &middot; ' . $wktTxt : '' ?></li>
+                                    <li><i class="fa-solid fa-location-dot"></i> <?= htmlspecialchars($c['tempat'] ?? '-') ?></li>
+                                </ul>
+
+                                <?php if ($syarat): ?>
+                                    <div class="sc-tags">
+                                        <?php foreach (array_slice($syarat, 0, 3) as $sy): ?>
+                                            <span><?= htmlspecialchars(rtrim($sy, '.')) ?></span>
+                                        <?php endforeach; ?>
+                                        <?php if (count($syarat) > 3): ?><span>+<?= count($syarat) - 3 ?></span><?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
+
+                                <div class="sc-quota">
+                                    <div class="sc-quota-row">
+                                        <span>Sisa kuota</span>
+                                        <strong class="mono"><?= $sisa ?> / <?= $kuota ?></strong>
+                                    </div>
+                                    <div class="sc-bar"><i style="--w:<?= $persen ?>%"></i></div>
+                                </div>
+
+                                <a href="/index.php?action=login&amp;role=peserta" class="sc-cta">
+                                    Daftar Sekarang <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
                 </div>
 
-                <div class="role-panel-body">
-                    <!-- Role: Peserta -->
-                    <div class="role-panel active" data-role-panel="peserta">
-                        <div class="role-panel-head">
-                            <div>
-                                <span class="sim-pill pill-blue" style="margin-bottom:8px;">ROLE: PESERTA</span>
-                                <h3 style="font-size:1.35rem; font-weight:700;">Ruang Kerja Mahasiswa &amp; Peserta</h3>
-                                <p style="color:var(--text-secondary); font-size:0.9rem;">Memantau seluruh perjalanan sertifikasi dari pendaftaran hingga sertifikat terbit.</p>
-                            </div>
-                            <a href="/index.php?action=login&role=peserta" class="btn btn-primary">
-                                Masuk sebagai Peserta <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-
-                        <div class="role-feature-grid">
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-chart-pie"></i> Stepper Progres Real-Time</h4>
-                                <p>Melihat posisi terkini di 4 tahapan (Pendaftaran, Validasi, Ujian Seleksi, Hasil) serta total kuota aktif.</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-cloud-arrow-up"></i> Formulir Pendaftaran Terintegrasi</h4>
-                                <p>Memilih skema berkuota dan mengunggah berkas kelengkapan (PDF/ZIP/RAR maks. 5 MB) dengan validasi ukuran otomatis.</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-clock-rotate-left"></i> Riwayat &amp; Catatan Verifikasi</h4>
-                                <p>Memeriksa status Pending, Terverifikasi, atau Ditolak beserta alasan dari operator bila berkas perlu diperbaiki.</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-file-arrow-down"></i> Hasil Asesmen &amp; Unduh PDF</h4>
-                                <p>Melihat nilai akhir dan mengunduh dokumen sertifikat resmi begitu dinyatakan Lulus dan sertifikat diterbitkan.</p>
-                            </div>
-                        </div>
-
-                        <div class="role-pages-strip">
-                            <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Halaman di Dashboard:</span>
-                            <span class="route-chip">Dashboard</span>
-                            <span class="route-chip">Pendaftaran</span>
-                            <span class="route-chip">Riwayat Pendaftaran</span>
-                            <span class="route-chip">Hasil Asesmen</span>
-                        </div>
-                    </div>
-
-                    <!-- Role: Asesor -->
-                    <div class="role-panel" data-role-panel="asesor">
-                        <div class="role-panel-head">
-                            <div>
-                                <span class="sim-pill pill-blue" style="margin-bottom:8px;">ROLE: ASESOR</span>
-                                <h3 style="font-size:1.35rem; font-weight:700;">Ruang Kerja Asesor &amp; Penguji</h3>
-                                <p style="color:var(--text-secondary); font-size:0.9rem;">Mengelola jadwal pengujian yang ditugaskan serta menilai kompetensi peserta secara objektif.</p>
-                            </div>
-                            <a href="/index.php?action=login&role=asesor" class="btn btn-primary">
-                                Masuk sebagai Asesor <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-
-                        <div class="role-feature-grid">
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-calendar-days"></i> Ringkasan &amp; Semua Jadwal</h4>
-                                <p>Melihat jumlah jadwal, total peserta terdaftar, serta jadwal terdekat lengkap dengan tanggal, waktu, tempat, dan status.</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-sliders"></i> Input Nilai &amp; Status Otomatis</h4>
-                                <p>Mengisi nilai 0&ndash;100 pada modal penilaian; sistem otomatis menentukan Lulus (&ge; 70) atau Tidak Lulus (&lt; 70).</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-list-check"></i> Antrean Belum Dinilai</h4>
-                                <p>Memisahkan peserta yang sudah dan belum dinilai agar tidak ada peserta yang terlewat setelah sesi asesmen.</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-pen-ruler"></i> Riwayat &amp; Pembaruan Nilai</h4>
-                                <p>Meninjau dan memperbarui nilai peserta melalui halaman Riwayat Penilaian secara terstruktur.</p>
-                            </div>
-                        </div>
-
-                        <div class="role-pages-strip">
-                            <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Halaman di Dashboard:</span>
-                            <span class="route-chip">Dashboard Assessor</span>
-                            <span class="route-chip">Semua Jadwal</span>
-                            <span class="route-chip">Riwayat Penilaian</span>
-                        </div>
-                    </div>
-
-                    <!-- Role: Operator -->
-                    <div class="role-panel" data-role-panel="operator">
-                        <div class="role-panel-head">
-                            <div>
-                                <span class="sim-pill pill-blue" style="margin-bottom:8px;">ROLE: OPERATOR</span>
-                                <h3 style="font-size:1.35rem; font-weight:700;">Ruang Kerja Operator / Admin Jurusan</h3>
-                                <p style="color:var(--text-secondary); font-size:0.9rem;">Mengorkestrasi seluruh administrasi sertikom mulai dari verifikasi berkas sampai penerbitan sertifikat.</p>
-                            </div>
-                            <a href="/index.php?action=login&role=operator" class="btn btn-primary">
-                                Masuk sebagai Operator <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-
-                        <div class="role-feature-grid">
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-file-shield"></i> Verifikasi Berkas &amp; Catatan</h4>
-                                <p>Memeriksa file berkas peserta lalu menetapkan status Terverifikasi atau Ditolak lengkap dengan catatan alasan.</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-calendar-plus"></i> Input Jadwal &amp; Skema Sertikom</h4>
-                                <p>Menentukan nama jadwal, ruang/tempat, tanggal, jam, asesor penguji, deskripsi skema, persyaratan, dan kuota.</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-file-pdf"></i> Rekapitulasi &amp; Ekspor PDF</h4>
-                                <p>Memantau jumlah pendaftar, peserta lulus, dan gagal per skema sekaligus mengekspor laporan rekap ke format PDF.</p>
-                            </div>
-                            <div class="role-feature-item">
-                                <h4><i class="fa-solid fa-certificate"></i> Penerbitan Nomor &amp; File Sertifikat</h4>
-                                <p>Mengunggah file sertifikat PDF dan menetapkan nomor sertifikat unik bagi peserta yang telah dinyatakan Lulus.</p>
-                            </div>
-                        </div>
-
-                        <div class="role-pages-strip">
-                            <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Halaman di Dashboard:</span>
-                            <span class="route-chip">Dashboard Operator</span>
-                            <span class="route-chip">Riwayat Validasi</span>
-                            <span class="route-chip">Riwayat Jadwal</span>
-                            <span class="route-chip">Riwayat Sertifikasi</span>
-                            <span class="route-chip">Riwayat Sertifikat</span>
-                        </div>
+                <div class="container sc-controls">
+                    <div class="sc-progress"><i id="scProgress"></i></div>
+                    <div class="sc-hint"><i class="fa-solid fa-computer-mouse"></i> <span id="scHintTxt">Geser atau seret</span></div>
+                    <div class="sc-nav">
+                        <button type="button" id="scPrev" aria-label="Sebelumnya"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" id="scNext" aria-label="Berikutnya"><i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
             </div>
+        <?php endif; ?>
         </div>
     </section>
 
@@ -2676,7 +2726,6 @@
             </div>
             <div class="footer-links">
                 <a href="#cara-kerja">Cara Kerja</a>
-                <a href="#peran-pengguna">Peran Sistem</a>
                 <a href="/index.php?action=login">Login</a>
                 <a href="/index.php?action=register">Register</a>
             </div>
@@ -2870,17 +2919,99 @@
             });
         });
 
-        // 4. Role Ecosystem Switcher
-        const roleTabBtns = document.querySelectorAll('[data-role-tab]');
-        const rolePanels = document.querySelectorAll('[data-role-panel]');
+        // 4. Pinned Sertifikasi Carousel (scroll vertikal -> geser horizontal)
+        (function () {
+            const sec = document.getElementById('peran-pengguna');
+            const sticky = document.getElementById('scSticky');
+            const track = document.getElementById('scTrack');
+            if (!sec || !track) return;
+            const prev = document.getElementById('scPrev');
+            const next = document.getElementById('scNext');
+            const bar = document.getElementById('scProgress');
+            const hint = document.getElementById('scHintTxt');
+            let pinned = false, maxX = 0, range = 0;
 
-        roleTabBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const target = btn.dataset.roleTab;
-                roleTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.roleTab === target));
-                rolePanels.forEach((p) => p.classList.toggle('active', p.dataset.rolePanel === target));
+            const setBar = (pct) => {
+                const vis = Math.max(track.clientWidth / track.scrollWidth * 100, 12);
+                bar.style.width = vis + '%';
+                bar.style.left = pct * (100 - vis) + '%';
+                prev.disabled = pct <= 0.005;
+                next.disabled = pct >= 0.995;
+            };
+
+            const layout = () => {
+                const should = window.innerWidth >= 900 && track.scrollWidth > track.clientWidth + 8;
+                if (should !== pinned) {
+                    pinned = should;
+                    sec.classList.toggle('is-pinned', pinned);
+                    track.style.transform = '';
+                    if (hint) hint.textContent = pinned ? 'Scroll ke bawah' : 'Geser atau seret';
+                }
+                if (pinned) {
+                    maxX = track.scrollWidth - track.clientWidth;
+                    sec.style.height = (sticky.offsetHeight + maxX) + 'px';
+                    range = maxX;
+                } else {
+                    sec.style.height = '';
+                }
+                onScroll();
+            };
+
+            const onScroll = () => {
+                if (!pinned) {
+                    const max = track.scrollWidth - track.clientWidth;
+                    setBar(max > 0 ? track.scrollLeft / max : 1);
+                    return;
+                }
+                const rect = sec.getBoundingClientRect();
+                const p = Math.min(1, Math.max(0, -rect.top / (sec.offsetHeight - sticky.offsetHeight)));
+                track.style.transform = 'translate3d(' + (-p * maxX) + 'px,0,0)';
+                setBar(p);
+            };
+
+            const go = (dir) => {
+                const step = 340;
+                if (pinned) {
+                    const rect = sec.getBoundingClientRect();
+                    const top = rect.top + window.scrollY;
+                    const curX = Math.min(1, Math.max(0, -rect.top / range)) * maxX;
+                    const x = Math.min(maxX, Math.max(0, curX + dir * step));
+                    window.scrollTo({ top: top + x, behavior: 'smooth' });
+                } else {
+                    track.scrollBy({ left: dir * Math.min(track.clientWidth * 0.8, step), behavior: 'smooth' });
+                }
+            };
+            prev.addEventListener('click', () => go(-1));
+            next.addEventListener('click', () => go(1));
+            window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+            window.addEventListener('resize', layout);
+            window.addEventListener('load', layout);
+            track.addEventListener('scroll', () => { if (!pinned) onScroll(); }, { passive: true });
+
+            // Fallback (layar kecil): seret dengan mouse
+            let down = false, startX = 0, startLeft = 0, moved = false;
+            track.addEventListener('mousedown', (e) => {
+                if (pinned) return;
+                down = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft;
+                track.classList.add('dragging');
             });
-        });
+            window.addEventListener('mouseup', () => { down = false; track.classList.remove('dragging'); });
+            window.addEventListener('mousemove', (e) => {
+                if (!down) return;
+                const dx = e.pageX - startX;
+                if (Math.abs(dx) > 4) moved = true;
+                track.scrollLeft = startLeft - dx;
+            });
+            track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+            // Animasi kartu masuk + bar kuota saat terlihat
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+            }, { threshold: 0.2 });
+            track.querySelectorAll('.sc-card').forEach((c) => io.observe(c));
+
+            layout();
+        })();
 
         // 5. Scheme Availability Filter
         const filterBtns = document.querySelectorAll('#schemeFilters .filter-pill');
@@ -2977,16 +3108,18 @@
             });
         }
 
-        // Sync Peserta Stepper across Desktop & Mobile
-        const stepLabels = {
-            1: 'Tahap 1: Daftar',
-            2: 'Tahap 2: Validasi',
-            3: 'Tahap 3: Ujian',
-            4: 'Tahap 4: Hasil'
+        // Sync Peserta Stepper & Pages across Desktop & Mobile
+        const stepPageMeta = {
+            1: { topTitle: 'Pendaftaran Sertikom', mobileText: '1/4: Pendaftaran' },
+            2: { topTitle: 'Riwayat Pendaftaran', mobileText: '2/4: Validasi' },
+            3: { topTitle: 'Jadwal Asesmen', mobileText: '3/4: Ujian' },
+            4: { topTitle: 'Hasil Asesmen', mobileText: '4/4: Hasil' }
         };
         let currentSyncStep = 1;
         const desktopStepBtns = document.querySelectorAll('#desktopStepper .mini-step-btn');
-        const desktopStepStatus = document.getElementById('desktopStepStatus');
+        const desktopSideItems = document.querySelectorAll('[data-side-step]');
+        const desktopPesertaPages = document.querySelectorAll('[data-peserta-page]');
+        const mobilePesertaPages = document.querySelectorAll('[data-mobile-step]');
         const mobileStepText = document.getElementById('mobileStepText');
         const mobileStepBar = document.getElementById('mobileStepBar');
         const mobileNextStepBtn = document.getElementById('mobileNextStepBtn');
@@ -2998,8 +3131,20 @@
                 btn.classList.toggle('done', s < step);
                 btn.classList.toggle('current', s === step);
             });
-            if (desktopStepStatus) desktopStepStatus.textContent = stepLabels[step];
-            if (mobileStepText) mobileStepText.textContent = `Tahap ${step}/4: ${stepLabels[step].split(': ')[1]}`;
+            desktopSideItems.forEach((item) => {
+                item.classList.toggle('active', Number(item.dataset.sideStep) === step);
+            });
+            desktopPesertaPages.forEach((pane) => {
+                pane.classList.toggle('active', Number(pane.dataset.pesertaPage) === step);
+            });
+            mobilePesertaPages.forEach((pane) => {
+                pane.classList.toggle('active', Number(pane.dataset.mobileStep) === step);
+            });
+            const meta = stepPageMeta[step];
+            if (meta) {
+                if (desktopTopTitle) desktopTopTitle.textContent = meta.topTitle;
+                if (mobileStepText) mobileStepText.textContent = meta.mobileText;
+            }
             if (mobileStepBar) mobileStepBar.style.width = `${step * 25}%`;
         }
 
@@ -3007,6 +3152,12 @@
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 applySyncStep(Number(btn.dataset.syncStep));
+            });
+        });
+        desktopSideItems.forEach((item) => {
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                applySyncStep(Number(item.dataset.sideStep));
             });
         });
         if (mobileNextStepBtn) {
