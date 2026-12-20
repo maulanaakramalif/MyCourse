@@ -1,8 +1,19 @@
 <?php
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
-// 1. jalankan session 
+// Untuk production/hosting, matikan tampilan error di layar (pakai 0)
+ini_set('display_errors', '1');
+error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
+
+// 1. Arahkan session ke folder yang writable lalu jalankan session
 if (session_status() === PHP_SESSION_NONE) {
+    $sessionDir = __DIR__ . '/../storage/sessions';
+    if (!is_dir($sessionDir)) {
+        @mkdir($sessionDir, 0755, true);
+    }
+    if (is_dir($sessionDir) && is_writable($sessionDir)) {
+        ini_set('session.save_path', $sessionDir);
+    }
+    ini_set('session.gc_probability', '0');
+
     session_start();
 }
 

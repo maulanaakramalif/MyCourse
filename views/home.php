@@ -361,13 +361,16 @@
             border-radius: var(--radius-md);
             padding: 14px 16px;
             box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .metric-box .metric-val {
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: var(--text-primary);
-            line-height: 1.2;
+            line-height: 1.25;
         }
 
         .metric-box .metric-label {
@@ -375,6 +378,615 @@
             color: var(--text-muted);
             font-weight: 500;
             margin-top: 3px;
+        }
+
+        /* =========================================================
+           MULTI-DEVICE INTERACTIVE SHOWCASE (DESKTOP + MOBILE)
+        ========================================================= */
+        .device-stage-wrap {
+            position: relative;
+            padding: 20px 8px 10px;
+            perspective: 1200px;
+        }
+
+        .device-studio-bg {
+            position: relative;
+            min-height: 430px;
+            border-radius: 26px;
+            background:
+                radial-gradient(circle at 72% 28%, rgba(56, 189, 248, 0.34), transparent 56%),
+                linear-gradient(155deg, #e0f2fe 0%, #bae6fd 52%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            box-shadow: 0 26px 50px -18px rgba(2, 132, 199, 0.25);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 28px 22px 62px 22px;
+            overflow: visible;
+        }
+
+        .device-studio-bg::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 76px;
+            border-radius: 0 0 26px 26px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(248, 250, 252, 0.78));
+            border-top: 1px solid rgba(255, 255, 255, 0.65);
+            pointer-events: none;
+        }
+
+        /* Floating role label pill */
+        .stage-floating-tag {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            z-index: 6;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(2, 132, 199, 0.2);
+            color: var(--brand-hover);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.14);
+        }
+
+        /* Tablet background silhouette for subtle depth like reference */
+        .mockup-tablet-bg {
+            position: absolute;
+            top: 26px;
+            left: 28px;
+            width: 42%;
+            height: 66%;
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 10px 8px;
+            box-shadow: 0 20px 36px -14px rgba(15, 23, 42, 0.32);
+            z-index: 1;
+            transform: translateZ(0);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .mockup-tablet-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8fafc;
+            border-radius: 9px;
+            padding: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .tablet-mini-bar {
+            height: 16px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            display: flex;
+            align-items: center;
+            padding: 0 7px;
+            gap: 5px;
+            color: #fff;
+            font-size: 0.56rem;
+            font-weight: 700;
+        }
+
+        .tablet-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+
+        .tablet-mini-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px;
+            font-size: 0.55rem;
+            color: #334155;
+        }
+
+        .tablet-mini-card strong {
+            display: block;
+            font-size: 0.68rem;
+            color: #0f172a;
+        }
+
+        /* Laptop (Desktop) Foreground Right */
+        .mockup-laptop {
+            position: relative;
+            z-index: 3;
+            width: 82%;
+            transform-style: preserve-3d;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+            cursor: pointer;
+        }
+
+        .mockup-laptop.is-focused {
+            z-index: 5;
+            filter: drop-shadow(0 24px 36px rgba(15, 23, 42, 0.28));
+        }
+
+        .laptop-lid {
+            background: #0f172a;
+            border-radius: 14px 14px 4px 4px;
+            padding: 12px 10px 10px;
+            border: 1px solid #334155;
+            box-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.42);
+            position: relative;
+        }
+
+        .laptop-cam {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #475569;
+        }
+
+        .laptop-screen {
+            background: #f8fafc;
+            border-radius: 6px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10.6;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #1e293b;
+        }
+
+        .laptop-base {
+            position: relative;
+            width: 110%;
+            margin-left: -5%;
+            height: 11px;
+            background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 68%, #94a3b8 100%);
+            border-radius: 0 0 14px 14px;
+            box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.38);
+        }
+
+        .laptop-base::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 4px;
+            border-radius: 0 0 6px 6px;
+            background: #94a3b8;
+        }
+
+        /* Smartphone (Mobile) Foreground Left */
+        .mockup-phone {
+            position: absolute;
+            left: 14px;
+            bottom: 34px;
+            z-index: 4;
+            width: 138px;
+            background: #0f172a;
+            border-radius: 22px;
+            padding: 8px 6px;
+            border: 2px solid #334155;
+            box-shadow: 0 22px 42px -10px rgba(15, 23, 42, 0.45);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            cursor: pointer;
+        }
+
+        .mockup-phone.is-focused {
+            z-index: 6;
+            transform: translateY(-6px) scale(1.04);
+            box-shadow: 0 26px 46px -10px rgba(2, 132, 199, 0.45);
+        }
+
+        .phone-notch {
+            width: 44px;
+            height: 7px;
+            background: #1e293b;
+            border-radius: 999px;
+            margin: 0 auto 6px;
+        }
+
+        .phone-screen {
+            background: #f8fafc;
+            border-radius: 14px;
+            overflow: hidden;
+            height: 222px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #1e293b;
+        }
+
+        .phone-home-bar {
+            width: 42px;
+            height: 3px;
+            border-radius: 999px;
+            background: #475569;
+            margin: 6px auto 1px;
+        }
+
+        /* Inside Desktop App Frame */
+        .mini-app {
+            display: grid;
+            grid-template-columns: 74px 1fr;
+            height: 100%;
+            font-size: 0.64rem;
+        }
+
+        .mini-sidebar {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 9px 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mini-brand {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.62rem;
+            padding-bottom: 6px;
+            margin-bottom: 3px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mini-brand i {
+            color: #38bdf8;
+        }
+
+        .mini-nav-item {
+            padding: 4px 6px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.56rem;
+            white-space: nowrap;
+        }
+
+        .mini-nav-item.active {
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .mini-main {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background: #f8fafc;
+        }
+
+        .mini-topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 7px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.64rem;
+        }
+
+        .mini-avatar {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 0.52rem;
+            font-weight: 700;
+        }
+
+        .mini-content {
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .mini-hero-strip {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #ffffff;
+            border-radius: 7px;
+            padding: 8px 10px;
+        }
+
+        .mini-hero-strip strong {
+            display: block;
+            font-size: 0.68rem;
+            line-height: 1.25;
+        }
+
+        .mini-hero-strip span {
+            font-size: 0.55rem;
+            opacity: 0.9;
+        }
+
+        .mini-stepper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+
+        .mini-step-btn {
+            padding: 4px 2px;
+            border-radius: 5px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.52rem;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.18s ease;
+        }
+
+        .mini-step-btn.done {
+            background: #e0f2fe;
+            border-color: #7dd3fc;
+            color: #0369a1;
+        }
+
+        .mini-step-btn.current {
+            background: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+        }
+
+        .mini-cards-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .mini-scheme-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 7px;
+        }
+
+        .mini-scheme-card strong {
+            display: block;
+            font-size: 0.6rem;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .mini-scheme-card small {
+            font-size: 0.53rem;
+            color: #64748b;
+            display: block;
+        }
+
+        .mini-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 0.5rem;
+            font-weight: 700;
+        }
+
+        .mini-badge.ok {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .mini-badge.warn {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .mini-badge.err {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .mini-badge.blue {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .mini-action-btn {
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.54rem;
+            font-weight: 700;
+            background: #0284c7;
+            color: #ffffff;
+            transition: background 0.18s ease;
+        }
+
+        .mini-action-btn:hover {
+            background: #0369a1;
+        }
+
+        .mini-action-btn.alt {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .mini-score-slider {
+            width: 100%;
+            height: 4px;
+            accent-color: #0284c7;
+            cursor: pointer;
+        }
+
+        /* Inside Mobile App Frame */
+        .mobile-app-head {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #ffffff;
+            padding: 9px 9px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .mobile-app-body {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            overflow: hidden;
+            font-size: 0.54rem;
+        }
+
+        .mobile-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 7px;
+        }
+
+        .mobile-bottom-nav {
+            margin-top: auto;
+            border-top: 1px solid #e2e8f0;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 5px 4px;
+            text-align: center;
+            font-size: 0.48rem;
+            color: #64748b;
+        }
+
+        .mobile-bottom-nav span.active {
+            color: #0284c7;
+            font-weight: 700;
+        }
+
+        /* Synchronized Controls Bar */
+        .device-controls {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .device-role-pills {
+            display: inline-flex;
+            padding: 4px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+            gap: 4px;
+        }
+
+        .device-role-pill {
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .device-role-pill.active {
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-hover));
+            color: #ffffff;
+            box-shadow: 0 4px 10px -2px rgba(2, 132, 199, 0.4);
+        }
+
+        .device-hint {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .device-pane {
+            display: none;
+            height: 100%;
+            flex-direction: column;
+            gap: 7px;
+            animation: fadeSlide 0.22s ease;
+        }
+
+        .device-pane.active {
+            display: flex;
+        }
+
+        @media (max-width: 980px) {
+            .device-studio-bg {
+                min-height: 360px;
+                padding: 50px 14px 56px;
+                justify-content: center;
+            }
+
+            .mockup-laptop {
+                width: 94%;
+            }
+
+            .mockup-phone {
+                width: 112px;
+                left: 8px;
+                bottom: 22px;
+            }
+
+            .phone-screen {
+                height: 176px;
+            }
+
+            .mockup-tablet-bg {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .mockup-laptop {
+                width: 100%;
+            }
+
+            .mini-app {
+                grid-template-columns: 1fr;
+            }
+
+            .mini-sidebar {
+                display: none;
+            }
+
+            .mockup-phone {
+                width: 96px;
+                left: 4px;
+                bottom: 12px;
+                padding: 5px 4px;
+                border-radius: 16px;
+            }
+
+            .phone-screen {
+                height: 148px;
+                border-radius: 11px;
+            }
         }
 
         /* Interactive System Simulator Frame */
@@ -1445,12 +2057,243 @@
                         <div class="metric-label">Sisa Kuota Tersedia</div>
                     </div>
                     <div class="metric-box">
-                        <div class="metric-val mono">Sertifikasi Standar BNSP</div>
+                        <div class="metric-val">Standar BNSP</div>
                         <div class="metric-label">Terakreditasi Resmi</div>
                     </div>
                 </div>
             </div>
 
+            <!-- RIGHT: INTERACTIVE DESKTOP & MOBILE MULTI-DEVICE SHOWCASE -->
+            <div class="device-stage-wrap" id="deviceStageWrap">
+                <div class="device-studio-bg" id="deviceStudioBg">
+                    <div class="stage-floating-tag">
+                        <span class="pulse-dot"></span>
+                        <span id="stageRoleLabel">Tampilan Peserta &bull; Desktop &amp; Mobile</span>
+                    </div>
+
+                    <!-- Background Tablet Silhouette (depth layer) -->
+                    <div class="mockup-tablet-bg" id="mockupTablet" aria-hidden="true">
+                        <div class="mockup-tablet-screen">
+                            <div class="tablet-mini-bar">
+                                <i class="fa-solid fa-certificate"></i> My Course Tablet
+                            </div>
+                            <div class="tablet-mini-grid">
+                                <div class="tablet-mini-card">
+                                    <strong><?= $totalSertifikasi; ?></strong>
+                                    Skema Aktif
+                                </div>
+                                <div class="tablet-mini-card">
+                                    <strong><?= $totalKuota; ?></strong>
+                                    Kuota Sisa
+                                </div>
+                            </div>
+                            <div class="tablet-mini-card" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:4px;">
+                                <span style="font-weight:700; color:#0284c7;">Alur Sertikom</span>
+                                <div style="height:5px; background:#bae6fd; border-radius:99px; overflow:hidden;">
+                                    <div style="width:72%; height:100%; background:#0284c7;"></div>
+                                </div>
+                                <span style="font-size:0.5rem; color:#64748b;">Sinkron di semua perangkat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Foreground Right: Desktop Laptop -->
+                    <div class="mockup-laptop is-focused" id="mockupLaptop" title="Klik untuk fokus tampilan Desktop">
+                        <div class="laptop-lid">
+                            <div class="laptop-cam"></div>
+                            <div class="laptop-screen">
+                                <div class="mini-app">
+                                    <aside class="mini-sidebar">
+                                        <div class="mini-brand">
+                                            <i class="fa-solid fa-certificate"></i>
+                                            <span>My Course</span>
+                                        </div>
+                                        <div class="mini-nav-item active" data-side-nav="peserta"><i class="fa-solid fa-chart-pie"></i> Dashboard</div>
+                                        <div class="mini-nav-item" data-side-nav="pendaftaran"><i class="fa-solid fa-file-pen"></i> Daftar</div>
+                                        <div class="mini-nav-item" data-side-nav="riwayat"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</div>
+                                        <div class="mini-nav-item" data-side-nav="hasil"><i class="fa-solid fa-award"></i> Sertifikat</div>
+                                    </aside>
+
+                                    <div class="mini-main">
+                                        <div class="mini-topbar">
+                                            <span id="desktopTopTitle">Dashboard Peserta</span>
+                                            <span class="mini-avatar" id="desktopAvatar">MP</span>
+                                        </div>
+
+                                        <div class="mini-content">
+                                            <!-- DESKTOP PANE: PESERTA -->
+                                            <div class="device-pane active" data-device-pane="peserta">
+                                                <div class="mini-hero-strip">
+                                                    <strong>Selamat Datang di My Course</strong>
+                                                    <span>Klik tahap di bawah untuk simulasi progres</span>
+                                                </div>
+                                                <div class="mini-stepper" id="desktopStepper">
+                                                    <button type="button" class="mini-step-btn current" data-sync-step="1">1. Daftar</button>
+                                                    <button type="button" class="mini-step-btn" data-sync-step="2">2. Validasi</button>
+                                                    <button type="button" class="mini-step-btn" data-sync-step="3">3. Ujian</button>
+                                                    <button type="button" class="mini-step-btn" data-sync-step="4">4. Hasil</button>
+                                                </div>
+                                                <div class="mini-cards-row">
+                                                    <div class="mini-scheme-card">
+                                                        <strong>Rekayasa Perangkat Lunak</strong>
+                                                        <small>Jadwal: 18 Des &bull; 12:00</small>
+                                                        <span class="mini-badge ok" style="margin-top:4px;">Aktif</span>
+                                                    </div>
+                                                    <div class="mini-scheme-card">
+                                                        <strong>Cyber Security</strong>
+                                                        <small>Kuota: 12 / 20</small>
+                                                        <span class="mini-badge blue" style="margin-top:4px;" id="desktopStepStatus">Tahap 1: Daftar</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- DESKTOP PANE: ASESOR -->
+                                            <div class="device-pane" data-device-pane="asesor">
+                                                <div class="mini-hero-strip" style="background:linear-gradient(135deg,#0f172a,#1e293b);">
+                                                    <strong>Panel Penilaian Asesor</strong>
+                                                    <span>Geser slider nilai (batas lulus &ge; 70)</span>
+                                                </div>
+                                                <div class="mini-scheme-card">
+                                                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                                        <strong>Peserta: Maulana Akram</strong>
+                                                        <span class="mini-badge ok" id="desktopScoreBadge">LULUS</span>
+                                                    </div>
+                                                    <div style="display:flex; align-items:center; gap:8px;">
+                                                        <input type="range" min="0" max="100" value="84" class="mini-score-slider" id="desktopScoreSlider" aria-label="Nilai Asesor Desktop">
+                                                        <strong class="mono" style="font-size:0.75rem; color:#0284c7; min-width:24px;" id="desktopScoreVal">84</strong>
+                                                    </div>
+                                                </div>
+                                                <div class="mini-cards-row">
+                                                    <div class="mini-scheme-card">
+                                                        <small>Sudah Dinilai</small>
+                                                        <strong style="font-size:0.8rem;">18 Peserta</strong>
+                                                    </div>
+                                                    <div class="mini-scheme-card">
+                                                        <small>Status Sertifikat</small>
+                                                        <strong style="font-size:0.64rem; color:#15803d;" id="desktopCertState">Siap Diterbitkan</strong>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- DESKTOP PANE: OPERATOR -->
+                                            <div class="device-pane" data-device-pane="operator">
+                                                <div class="mini-hero-strip">
+                                                    <strong>Dashboard Operator Jurusan</strong>
+                                                    <span>Verifikasi berkas, jadwal &amp; ekspor PDF</span>
+                                                </div>
+                                                <div class="mini-scheme-card" style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                                                    <div>
+                                                        <strong>NIM 4342601070</strong>
+                                                        <small>Berkas: pasfoto_ktm.pdf</small>
+                                                    </div>
+                                                    <div style="display:flex; align-items:center; gap:4px;">
+                                                        <span class="mini-badge warn" id="desktopVerifBadge">Pending</span>
+                                                        <button type="button" class="mini-action-btn" id="desktopToggleVerif">Verifikasi</button>
+                                                    </div>
+                                                </div>
+                                                <div class="mini-cards-row">
+                                                    <div class="mini-scheme-card">
+                                                        <small>Rekap Pendaftar</small>
+                                                        <strong style="font-size:0.72rem;">PDF Siap Ekspor</strong>
+                                                    </div>
+                                                    <div class="mini-scheme-card">
+                                                        <small>Jadwal Aktif</small>
+                                                        <strong style="font-size:0.72rem; color:#0284c7;"><?= $totalSertifikasi; ?> Terjadwal</strong>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="laptop-base"></div>
+                    </div>
+
+                    <!-- Foreground Left: Mobile Phone -->
+                    <div class="mockup-phone" id="mockupPhone" title="Klik untuk fokus tampilan Mobile">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <div class="mobile-app-head">
+                                <span><i class="fa-solid fa-certificate"></i> My Course</span>
+                                <span id="mobileRoleChip" style="font-size:0.48rem; background:rgba(255,255,255,0.2); padding:1px 5px; border-radius:99px;">Peserta</span>
+                            </div>
+
+                            <div class="mobile-app-body">
+                                <!-- MOBILE PANE: PESERTA -->
+                                <div class="device-pane active" data-mobile-pane="peserta">
+                                    <div class="mobile-card" style="background:#e0f2fe; border-color:#bae6fd;">
+                                        <strong style="color:#0369a1; display:block;">Status Progres</strong>
+                                        <span id="mobileStepText" style="color:#0f172a; font-weight:700;">Tahap 1/4: Daftar</span>
+                                    </div>
+                                    <div class="mobile-card">
+                                        <strong style="display:block; margin-bottom:2px;">Skema Pilihan</strong>
+                                        <span style="color:#64748b;">Rekayasa Perangkat Lunak</span>
+                                        <div style="margin-top:4px; height:4px; background:#e2e8f0; border-radius:99px; overflow:hidden;">
+                                            <div id="mobileStepBar" style="width:25%; height:100%; background:#0284c7; transition:width 0.25s ease;"></div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="mini-action-btn" style="width:100%;" id="mobileNextStepBtn">
+                                        Simulasi Tahap Berikutnya &rarr;
+                                    </button>
+                                </div>
+
+                                <!-- MOBILE PANE: ASESOR -->
+                                <div class="device-pane" data-mobile-pane="asesor">
+                                    <div class="mobile-card" style="text-align:center;">
+                                        <span style="color:#64748b; display:block;">Nilai Peserta</span>
+                                        <strong class="mono" style="font-size:1.15rem; color:#0284c7;" id="mobileScoreVal">84</strong>
+                                        <div><span class="mini-badge ok" id="mobileScoreBadge">LULUS</span></div>
+                                    </div>
+                                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+                                        <button type="button" class="mini-action-btn alt" data-mobile-preset="62">Set 62</button>
+                                        <button type="button" class="mini-action-btn" data-mobile-preset="88">Set 88</button>
+                                    </div>
+                                    <div class="mobile-card">
+                                        <span id="mobileCertNote" style="color:#15803d; font-weight:600;">Sertifikat PDF dapat diterbitkan</span>
+                                    </div>
+                                </div>
+
+                                <!-- MOBILE PANE: OPERATOR -->
+                                <div class="device-pane" data-mobile-pane="operator">
+                                    <div class="mobile-card">
+                                        <strong style="display:block;">Validasi Berkas</strong>
+                                        <span style="color:#64748b;">NIM 4342601070</span>
+                                        <div style="margin-top:4px;">
+                                            <span class="mini-badge warn" id="mobileVerifBadge">Pending</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="mini-action-btn" style="width:100%;" id="mobileToggleVerif">
+                                        Ubah Status Berkas
+                                    </button>
+                                    <div class="mobile-card">
+                                        <span style="color:#0369a1; font-weight:600;"><i class="fa-solid fa-file-pdf"></i> Rekap PDF Tersedia</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mobile-bottom-nav">
+                                <span class="active"><i class="fa-solid fa-house"></i><br>Home</span>
+                                <span><i class="fa-solid fa-list-check"></i><br>Proses</span>
+                                <span><i class="fa-solid fa-user"></i><br>Akun</span>
+                            </div>
+                        </div>
+                        <div class="phone-home-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Synchronized Interactive Role Switcher Controls -->
+                <div class="device-controls">
+                    <div class="device-role-pills" role="tablist" aria-label="Pilih tampilan peran di Desktop dan Mobile">
+                        <button type="button" class="device-role-pill active" data-device-role="peserta">Peserta</button>
+                        <button type="button" class="device-role-pill" data-device-role="asesor">Asesor</button>
+                        <button type="button" class="device-role-pill" data-device-role="operator">Operator</button>
+                    </div>
+                    <span class="device-hint">
+                        <i class="fa-solid fa-hand-pointer"></i> Klik perangkat atau coba kontrol di layar
+                    </span>
+                </div>
+            </div>
 
         </div>
     </section>
@@ -2063,6 +2906,183 @@
                 if (!isOpen) item.classList.add('open');
             });
         });
+
+        // 7. Interactive Multi-Device Showcase (Desktop + Mobile Sync)
+        const deviceRoleButtons = document.querySelectorAll('[data-device-role]');
+        const desktopPanes = document.querySelectorAll('[data-device-pane]');
+        const mobilePanes = document.querySelectorAll('[data-mobile-pane]');
+        const stageRoleLabel = document.getElementById('stageRoleLabel');
+        const desktopTopTitle = document.getElementById('desktopTopTitle');
+        const desktopAvatar = document.getElementById('desktopAvatar');
+        const mobileRoleChip = document.getElementById('mobileRoleChip');
+
+        const roleMeta = {
+            peserta: { label: 'Tampilan Peserta • Desktop & Mobile', title: 'Dashboard Peserta', avatar: 'PS', chip: 'Peserta' },
+            asesor: { label: 'Tampilan Asesor • Desktop & Mobile', title: 'Dashboard Assessor', avatar: 'AS', chip: 'Asesor' },
+            operator: { label: 'Tampilan Operator • Desktop & Mobile', title: 'Dashboard Operator', avatar: 'OP', chip: 'Operator' }
+        };
+
+        deviceRoleButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const role = btn.dataset.deviceRole;
+                deviceRoleButtons.forEach((b) => b.classList.toggle('active', b === btn));
+                desktopPanes.forEach((p) => p.classList.toggle('active', p.dataset.devicePane === role));
+                mobilePanes.forEach((p) => p.classList.toggle('active', p.dataset.mobilePane === role));
+                const meta = roleMeta[role];
+                if (meta) {
+                    if (stageRoleLabel) stageRoleLabel.textContent = meta.label;
+                    if (desktopTopTitle) desktopTopTitle.textContent = meta.title;
+                    if (desktopAvatar) desktopAvatar.textContent = meta.avatar;
+                    if (mobileRoleChip) mobileRoleChip.textContent = meta.chip;
+                }
+            });
+        });
+
+        // Device Focus Toggle (Desktop <-> Mobile)
+        const mockupLaptop = document.getElementById('mockupLaptop');
+        const mockupPhone = document.getElementById('mockupPhone');
+        const mockupTablet = document.getElementById('mockupTablet');
+
+        if (mockupLaptop && mockupPhone) {
+            mockupLaptop.addEventListener('click', () => {
+                mockupLaptop.classList.add('is-focused');
+                mockupPhone.classList.remove('is-focused');
+            });
+            mockupPhone.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mockupPhone.classList.add('is-focused');
+                mockupLaptop.classList.remove('is-focused');
+            });
+        }
+
+        // Subtle 3D Parallax on Desktop Pointer Move
+        const deviceStudioBg = document.getElementById('deviceStudioBg');
+        if (deviceStudioBg && mockupLaptop && mockupPhone && window.matchMedia('(pointer: fine)').matches) {
+            deviceStudioBg.addEventListener('mousemove', (e) => {
+                const rect = deviceStudioBg.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                mockupLaptop.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 4}deg)`;
+                mockupPhone.style.transform = mockupPhone.classList.contains('is-focused')
+                    ? `translate(${x * 10}px, ${y * 6 - 6}px) scale(1.04)`
+                    : `translate(${x * 10}px, ${y * 6}px)`;
+                if (mockupTablet) {
+                    mockupTablet.style.transform = `translate(${-x * 6}px, ${-y * 4}px)`;
+                }
+            });
+            deviceStudioBg.addEventListener('mouseleave', () => {
+                mockupLaptop.style.transform = '';
+                mockupPhone.style.transform = '';
+                if (mockupTablet) mockupTablet.style.transform = '';
+            });
+        }
+
+        // Sync Peserta Stepper across Desktop & Mobile
+        const stepLabels = {
+            1: 'Tahap 1: Daftar',
+            2: 'Tahap 2: Validasi',
+            3: 'Tahap 3: Ujian',
+            4: 'Tahap 4: Hasil'
+        };
+        let currentSyncStep = 1;
+        const desktopStepBtns = document.querySelectorAll('#desktopStepper .mini-step-btn');
+        const desktopStepStatus = document.getElementById('desktopStepStatus');
+        const mobileStepText = document.getElementById('mobileStepText');
+        const mobileStepBar = document.getElementById('mobileStepBar');
+        const mobileNextStepBtn = document.getElementById('mobileNextStepBtn');
+
+        function applySyncStep(step) {
+            currentSyncStep = step;
+            desktopStepBtns.forEach((btn) => {
+                const s = Number(btn.dataset.syncStep);
+                btn.classList.toggle('done', s < step);
+                btn.classList.toggle('current', s === step);
+            });
+            if (desktopStepStatus) desktopStepStatus.textContent = stepLabels[step];
+            if (mobileStepText) mobileStepText.textContent = `Tahap ${step}/4: ${stepLabels[step].split(': ')[1]}`;
+            if (mobileStepBar) mobileStepBar.style.width = `${step * 25}%`;
+        }
+
+        desktopStepBtns.forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                applySyncStep(Number(btn.dataset.syncStep));
+            });
+        });
+        if (mobileNextStepBtn) {
+            mobileNextStepBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                applySyncStep(currentSyncStep >= 4 ? 1 : currentSyncStep + 1);
+            });
+        }
+
+        // Sync Asesor Score across Desktop & Mobile
+        const desktopScoreSlider = document.getElementById('desktopScoreSlider');
+        const desktopScoreVal = document.getElementById('desktopScoreVal');
+        const desktopScoreBadge = document.getElementById('desktopScoreBadge');
+        const desktopCertState = document.getElementById('desktopCertState');
+        const mobileScoreVal = document.getElementById('mobileScoreVal');
+        const mobileScoreBadge = document.getElementById('mobileScoreBadge');
+        const mobileCertNote = document.getElementById('mobileCertNote');
+
+        function applySyncScore(val) {
+            const score = Number(val);
+            const passed = score >= 70;
+            if (desktopScoreSlider) desktopScoreSlider.value = score;
+            if (desktopScoreVal) desktopScoreVal.textContent = score;
+            if (mobileScoreVal) mobileScoreVal.textContent = score;
+            if (desktopScoreBadge) {
+                desktopScoreBadge.className = `mini-badge ${passed ? 'ok' : 'err'}`;
+                desktopScoreBadge.textContent = passed ? 'LULUS' : 'TIDAK LULUS';
+            }
+            if (mobileScoreBadge) {
+                mobileScoreBadge.className = `mini-badge ${passed ? 'ok' : 'err'}`;
+                mobileScoreBadge.textContent = passed ? 'LULUS' : 'TIDAK LULUS';
+            }
+            if (desktopCertState) {
+                desktopCertState.textContent = passed ? 'Siap Diterbitkan' : 'Terkunci (< 70)';
+                desktopCertState.style.color = passed ? '#15803d' : '#b91c1c';
+            }
+            if (mobileCertNote) {
+                mobileCertNote.textContent = passed ? 'Sertifikat PDF dapat diterbitkan' : 'Tidak lulus — sertifikat terkunci';
+                mobileCertNote.style.color = passed ? '#15803d' : '#b91c1c';
+            }
+        }
+
+        if (desktopScoreSlider) {
+            desktopScoreSlider.addEventListener('input', (e) => applySyncScore(e.target.value));
+            desktopScoreSlider.addEventListener('click', (e) => e.stopPropagation());
+        }
+        document.querySelectorAll('[data-mobile-preset]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                applySyncScore(btn.dataset.mobilePreset);
+            });
+        });
+
+        // Sync Operator Verification Toggle across Desktop & Mobile
+        let isVerified = false;
+        const desktopVerifBadge = document.getElementById('desktopVerifBadge');
+        const mobileVerifBadge = document.getElementById('mobileVerifBadge');
+        const desktopToggleVerif = document.getElementById('desktopToggleVerif');
+        const mobileToggleVerif = document.getElementById('mobileToggleVerif');
+
+        function toggleSyncVerif(e) {
+            e.stopPropagation();
+            isVerified = !isVerified;
+            [desktopVerifBadge, mobileVerifBadge].forEach((badge) => {
+                if (!badge) return;
+                badge.className = `mini-badge ${isVerified ? 'ok' : 'warn'}`;
+                badge.textContent = isVerified ? 'Terverifikasi' : 'Pending';
+            });
+            if (desktopToggleVerif) {
+                desktopToggleVerif.textContent = isVerified ? 'Reset' : 'Verifikasi';
+                desktopToggleVerif.classList.toggle('alt', isVerified);
+            }
+        }
+
+        if (desktopToggleVerif) desktopToggleVerif.addEventListener('click', toggleSyncVerif);
+        if (mobileToggleVerif) mobileToggleVerif.addEventListener('click', toggleSyncVerif);
     </script>
 </body>
 
