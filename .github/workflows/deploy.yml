@@ -54,6 +54,7 @@ jobs:
             --exclude-glob public/uploads/* \
             --exclude-glob public/sertifikat/* \
             --exclude-glob storage/sessions/* \
+            --exclude-glob vendor/ \
             ./ /htdocs/
           bye
           EOF
