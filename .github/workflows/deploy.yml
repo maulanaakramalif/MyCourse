@@ -35,11 +35,13 @@ jobs:
           set ftp:ssl-allow no
           set ftp:passive-mode true
           set ftp:list-options -a
-          set net:max-retries 5
-          set net:reconnect-interval-base 3
-          set net:timeout 30
+          set net:max-retries 8
+          set net:reconnect-interval-base 5
+          set net:reconnect-interval-max 30
+          set net:timeout 45
+          set xfer:clobber yes
           mirror -R \
-            --only-newer \
+            --ignore-time \
             --parallel=1 \
             --no-perms \
             --no-umask \
