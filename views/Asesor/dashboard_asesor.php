@@ -277,9 +277,9 @@
                         <small>Asesmen</small>
                     </div>
                     <div class="role-stat">
-                        <span>Peserta</span>
+                        <span>Total</span>
                         <strong><?= $countpeserta ?></strong>
-                        <small>Terdaftar</small>
+                        <small>Peserta</small>
                     </div>
                     <div class="role-stat">
                         <span>Sudah Dinilai</span>

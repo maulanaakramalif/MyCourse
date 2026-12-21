@@ -262,10 +262,10 @@
                                 <?= $card['deskripsi']; ?>
                             </div>
                             <div class="scheme-requirements">
-                                <h5>Persyaratan:</h5>
+                                <h5>Jadwal Pelaksanaan:</h5>
                                 <ul>
                                     <li>Tanggal: <?= $card['tanggal'] ?></li>
-                                    <li>Waktu: <?= $card['waktu'] ?></li>
+                                    <li>Waktu: <?= date('H:i', strtotime($card['waktu'])) . ' WIB'; ?></li>
                                 </ul>
 
                                 <h5>Persyaratan:</h5>

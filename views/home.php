@@ -1998,19 +1998,127 @@
         }
 
         /* =========================================================
-           SERTIFIKASI CAROUSEL (HORIZONTAL SCROLL)
+           FX LAYER 2 - Cara Kerja & Keandalan Sistem (hanya visual)
+        ========================================================= */
+        @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+        /* judul: kilau gradien yang menyapu */
+        .fx-title {
+            background: linear-gradient(100deg, var(--text-primary) 38%, #0284c7 50%, #6366f1 56%, var(--text-primary) 68%) 100% 0 / 260% 100%;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+            animation: fxShimmer 6s ease-in-out infinite;
+        }
+        @keyframes fxShimmer { 0%, 20% { background-position: 100% 0; } 70%, 100% { background-position: 0 0; } }
+
+        /* garis dekoratif di samping kicker */
+        .bento-section .section-kicker::after {
+            content: ''; display: inline-block; height: 2px; width: 0; margin-left: 10px; vertical-align: middle;
+            background: linear-gradient(90deg, currentColor, transparent);
+        }
+        .bento-section .section-head.in .section-kicker::after { animation: fxLine 1s cubic-bezier(.2,.8,.2,1) .4s forwards; }
+        @keyframes fxLine { to { width: 64px; } }
+
+        /* partikel melayang di latar */
+        .fx-dots { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .fx-dots span {
+            position: absolute; bottom: -20px; border-radius: 50%; background: rgba(56,189,248,.55);
+            box-shadow: 0 0 12px rgba(56,189,248,.6); animation: fxRise linear infinite;
+        }
+        @keyframes fxRise {
+            0% { transform: translate(0, 0) scale(.6); opacity: 0; }
+            15% { opacity: .9; }
+            100% { transform: translate(var(--dx, 30px), -110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* ---- step: spotlight kursor, cincin orbit, kilau ---- */
+        .step-node:hover, .step-node.active:hover {
+            background-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(56,189,248,.2), transparent 70%);
+        }
+        .step-num-circle { position: relative; }
+        .step-node.active .step-num-circle::before {
+            content: ''; position: absolute; inset: -7px; border-radius: 50%;
+            border: 2px dashed rgba(2,132,199,.55); animation: fxSpin 9s linear infinite;
+        }
+        @keyframes fxSpin { to { transform: rotate(360deg); } }
+        .step-node.active { background-image: linear-gradient(100deg, rgba(56,189,248,.10), transparent 55%); }
+        .step-node.passed .step-num-circle i { animation: fxTick 2.6s ease-in-out infinite; }
+        @keyframes fxTick { 0%, 85%, 100% { transform: none; } 92% { transform: scale(1.25) rotate(-8deg); } }
+
+        /* ---- inspector: sorotan kursor, garis pindai, judul blur-in ---- */
+        .insp-spot {
+            position: absolute; inset: 0; z-index: -1; pointer-events: none;
+            background: radial-gradient(280px circle at var(--sx, 85%) var(--sy, 8%), rgba(56,189,248,.2), transparent 70%);
+        }
+        .insp-scan {
+            position: absolute; left: 0; right: 0; top: -50px; height: 50px; z-index: 3; pointer-events: none; opacity: 0;
+            background: linear-gradient(180deg, transparent, rgba(56,189,248,.3), transparent);
+        }
+        .insp-scan.go { animation: fxScan 1s ease-out; }
+        @keyframes fxScan { 0% { top: -50px; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+        .workflow-inspector.swap .inspector-title,
+        .workflow-inspector.swap .inspector-desc { animation-name: fxBlurIn; }
+        @keyframes fxBlurIn { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+        .inspector-actor { animation: fxActor 2.8s ease-in-out infinite; }
+        @keyframes fxActor { 0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); } 50% { box-shadow: 0 0 14px 2px rgba(56,189,248,.45); } }
+
+        /* ---- bento: cincin konik berputar saat hover, progress track di stepper ---- */
+        .bento-card::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: 2; pointer-events: none;
+            opacity: 0; transition: opacity .35s ease;
+            background: conic-gradient(from var(--ang), transparent 0 50%, #38bdf8 72%, #6366f1 88%, transparent 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            animation: fxAng 3s linear infinite;
+        }
+        .bento-card:hover::after { opacity: 1; }
+        @keyframes fxAng { to { --ang: 360deg; } }
+        .bento-card h3 { transition: color .3s ease, letter-spacing .3s ease; }
+        .bento-card:hover h3 { color: var(--brand-hover); }
+        .mini-stepper-visual { position: relative; margin-bottom: 16px; }
+        .mini-stepper-visual::before, .mini-stepper-visual::after {
+            content: ''; position: absolute; left: 0; bottom: -12px; height: 4px; border-radius: 4px;
+        }
+        .mini-stepper-visual::before { right: 0; background: var(--bg-subtle); }
+        .mini-stepper-visual::after { width: 0; background: linear-gradient(90deg, #38bdf8, #0284c7); animation: fxFill 4.2s cubic-bezier(.5,0,.2,1) infinite; }
+        @keyframes fxFill { 0% { width: 0; } 55%, 85% { width: 75%; } 100% { width: 75%; opacity: 0; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fx-title { animation: none; background-position: 0 0; }
+            .fx-dots, .insp-scan { display: none; }
+            .step-node.active .step-num-circle::before, .step-node.passed .step-num-circle i, .inspector-actor,
+            .bento-card::after, .mini-stepper-visual::after { animation: none !important; }
+            .mini-stepper-visual::after { width: 75%; }
+        }
+
+        /* =========================================================
+           SERTIFIKASI CAROUSEL (HORIZONTAL SCROLL + EFEK COVERFLOW)
         ========================================================= */
         .sc-section { overflow: clip; background: linear-gradient(180deg, var(--bg-main) 0%, #eaf4fb 100%); }
         .sc-carousel { position: relative; }
         .sc-carousel::before, .sc-carousel::after {
-            content: ''; position: absolute; top: 0; bottom: 70px; width: 56px; z-index: 2; pointer-events: none;
+            content: ''; position: absolute; top: 0; bottom: 70px; width: 70px; z-index: 3; pointer-events: none;
         }
         .sc-carousel::before { left: 0; background: linear-gradient(to right, var(--bg-main), transparent); }
         .sc-carousel::after { right: 0; background: linear-gradient(to left, #eaf4fb, transparent); }
+
+        .sc-glow {
+            position: absolute; left: 50%; top: 42%; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 65%); opacity: .3; filter: blur(30px);
+            transition: background .6s ease; pointer-events: none; animation: scBreath 6s ease-in-out infinite alternate;
+        }
+        @keyframes scBreath { to { transform: scale(1.15); opacity: .42; } }
+        .sc-bignum {
+            position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 0; font-size: clamp(12rem, 30vw, 22rem);
+            font-weight: 600; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(2,132,199,.16);
+            pointer-events: none; user-select: none; white-space: nowrap;
+        }
+        .sc-bignum.tick { animation: scBigTick .6s cubic-bezier(.2,.8,.2,1); }
+        @keyframes scBigTick { from { opacity: 0; transform: translate(-50%, -42%) scale(.9); } }
+
         .sc-track {
-            display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
-            padding: 12px max(24px, calc((100vw - 1200px) / 2 + 24px)) 36px;
-            scroll-padding-left: max(24px, calc((100vw - 1200px) / 2 + 24px));
+            --cw: 320px;
+            position: relative; z-index: 1; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; perspective: 1300px;
+            padding: 30px calc(50% - var(--cw) / 2) 44px;
             scrollbar-width: none; cursor: grab; outline: none; -webkit-overflow-scrolling: touch;
         }
         .sc-track::-webkit-scrollbar { display: none; }
@@ -2018,28 +2126,44 @@
         .sc-track.dragging * { user-select: none; pointer-events: none; }
 
         .sc-card {
-            flex: 0 0 320px; scroll-snap-align: start; background: var(--bg-surface);
-            border: 1px solid var(--border-color); border-radius: 20px; overflow: hidden;
+            position: relative; flex: 0 0 var(--cw); scroll-snap-align: center; background: var(--bg-surface);
+            border: 1px solid var(--border-color); border-radius: 22px; overflow: hidden;
             box-shadow: var(--shadow-md); display: flex; flex-direction: column;
-            opacity: 0; transform: translateY(28px) scale(.96);
-            transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
-            transition-delay: calc(var(--i) * 60ms);
+            opacity: 0; transform: translateY(40px) scale(.94);
+            transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease;
+            transition-delay: calc(var(--i) * 70ms);
+            will-change: translate, rotate, scale;
         }
         .sc-card.in { opacity: 1; transform: none; }
         .sc-card.in:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); transition-delay: 0s; }
+        .sc-card.active { box-shadow: 0 34px 55px -22px rgba(2,132,199,.5); }
         .sc-card.is-full { filter: grayscale(.6); }
+        /* kartu yang jauh dari tengah memudar */
+        .sc-card::after {
+            content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #eef6fc;
+            opacity: calc(var(--at, 0) * .55);
+        }
+        /* kilau yang menyapu kartu aktif */
+        .sc-card::before {
+            content: ''; position: absolute; top: 0; left: -90%; width: 60%; height: 100%; z-index: 3; pointer-events: none;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg);
+        }
+        .sc-card.active::before { animation: scSheen 1.1s ease-out .15s; }
+        @keyframes scSheen { to { left: 150%; } }
 
         .sc-card-top { position: relative; height: 120px; padding: 16px; color: #fff; overflow: hidden; }
         .sc-card-top::after {
             content: ''; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%;
-            background: rgba(255,255,255,.12); transition: transform .5s ease;
+            background: rgba(255,255,255,.12); transition: transform .6s ease; transform: scale(calc(1 + (1 - var(--at, 1)) * .6));
         }
-        .sc-card:hover .sc-card-top::after { transform: scale(1.5); }
         .sc-no { position: absolute; left: 16px; bottom: 10px; font-size: 2.6rem; font-weight: 600; opacity: .25; line-height: 1; }
         .sc-ico {
             position: absolute; right: 18px; bottom: 16px; width: 50px; height: 50px; border-radius: 14px; z-index: 1;
             background: rgba(255,255,255,.2); backdrop-filter: blur(6px); display: grid; place-items: center; font-size: 1.3rem;
+            transform: rotate(calc(var(--t, 0) * -70deg));
         }
+        .sc-card.active .sc-ico { animation: scIco 2.6s ease-in-out infinite; }
+        @keyframes scIco { 50% { translate: 0 -5px; } }
         .sc-badge {
             display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px;
             background: rgba(255,255,255,.2); font-size: .72rem; font-weight: 700; letter-spacing: .02em;
@@ -2075,9 +2199,13 @@
         .sc-cta:hover { gap: 14px; box-shadow: 0 10px 20px -6px rgba(2,132,199,.5); }
         .sc-card.is-full .sc-cta { background: var(--border-strong); pointer-events: none; }
 
-        .sc-controls { display: flex; align-items: center; gap: 20px; position: relative; z-index: 3; }
+        .sc-controls { display: flex; align-items: center; gap: 20px; position: relative; z-index: 4; }
+        .sc-count { display: flex; align-items: baseline; gap: 6px; color: var(--text-muted); font-size: .95rem; }
+        .sc-count b { font-size: 2rem; font-weight: 600; color: var(--brand-primary); display: inline-block; }
+        .sc-count b.tick { animation: scTick .45s cubic-bezier(.2,.8,.2,1); }
+        @keyframes scTick { from { transform: translateY(40%) scale(.8); opacity: 0; } }
         .sc-progress { position: relative; flex: 1; height: 4px; border-radius: 4px; background: var(--border-color); }
-        .sc-progress i { position: absolute; top: 0; left: 0; height: 100%; width: 20%; border-radius: 4px; background: var(--brand-primary); transition: left .1s linear; }
+        .sc-progress i { position: absolute; top: 0; left: 0; height: 100%; width: 20%; border-radius: 4px; background: linear-gradient(90deg, #38bdf8, var(--brand-primary)); transition: left .12s linear; }
         .sc-hint { font-size: .78rem; font-weight: 600; color: var(--text-muted); animation: scNudge 2s ease-in-out infinite; }
         @keyframes scNudge { 50% { transform: translateX(6px); } }
         .sc-nav { display: flex; gap: 8px; }
@@ -2085,7 +2213,7 @@
             width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-surface);
             color: var(--text-primary); transition: all .2s ease;
         }
-        .sc-nav button:hover:not(:disabled) { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); }
+        .sc-nav button:hover:not(:disabled) { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); transform: scale(1.08); }
         .sc-nav button:disabled { opacity: .35; cursor: default; }
         .sc-empty {
             display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 48px 20px;
@@ -2093,27 +2221,142 @@
         }
         .sc-empty i { font-size: 2.2rem; margin-bottom: 6px; }
         .sc-empty strong { color: var(--text-primary); }
-        /* Mode pinned: section menempel, scroll vertikal menggerakkan kartu ke samping */
-        .sc-section.is-pinned { padding: 0; }
-        .sc-section.is-pinned .sc-sticky {
-            position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 4px;
-            padding: 84px 0 24px; /* ruang untuk header sticky */
-        }
-        .sc-section.is-pinned .section-head { margin-bottom: 14px; }
-        .sc-section.is-pinned .sc-track {
-            overflow: visible; scroll-snap-type: none; cursor: default; will-change: transform; padding-bottom: 28px;
-        }
-        .sc-section.is-pinned .sc-carousel::before, .sc-section.is-pinned .sc-carousel::after { bottom: 60px; }
-        .sc-section.is-pinned .sc-nav button { }
         @media (max-width: 600px) {
-            .sc-card { flex-basis: 82vw; }
+            .sc-track { --cw: 80vw; }
             .sc-hint { display: none; }
-            .sc-carousel::before, .sc-carousel::after { width: 24px; }
+            .sc-carousel::before, .sc-carousel::after { width: 20px; }
+            .sc-glow { width: 420px; height: 420px; margin: -210px 0 0 -210px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .sc-card, .sc-bar i, .sc-hint, .sc-live { animation: none; transition: none; opacity: 1; transform: none; }
-            .sc-card.in .sc-bar i, .sc-bar i { width: var(--w); }
+            .sc-glow, .sc-hint, .sc-live, .sc-card.active .sc-ico, .sc-card.active::before, .sc-bignum.tick, .sc-count b.tick { animation: none; }
+            .sc-card { transition: none; opacity: 1; transform: none; }
+            .sc-bar i, .sc-card .sc-bar i { transition: none; width: var(--w); }
         }
+
+        /* =========================================================
+           FX LAYER 3 - efek lebih terasa (Cara Kerja & Keandalan Sistem)
+        ========================================================= */
+        @property --angG { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+        html { animation: fxAngG 5s linear infinite; }
+        @keyframes fxAngG { to { --angG: 360deg; } }
+
+        /* latar: aurora bergerak + grid titik yang melayang pelan */
+        #cara-kerja, .bento-section { position: relative; overflow: clip; isolation: isolate; }
+        #cara-kerja > .container, .bento-section > .container { position: relative; z-index: 1; }
+        #cara-kerja::before, .bento-section::before, #cara-kerja::after, .bento-section::after {
+            content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(46px);
+        }
+        #cara-kerja::before, .bento-section::before {
+            width: 560px; height: 560px; left: -160px; top: -140px;
+            background: radial-gradient(circle, rgba(56,189,248,.5), transparent 65%); animation: fxDrift1 13s ease-in-out infinite alternate;
+        }
+        #cara-kerja::after, .bento-section::after {
+            width: 620px; height: 620px; right: -180px; bottom: -180px;
+            background: radial-gradient(circle, rgba(99,102,241,.38), transparent 65%); animation: fxDrift2 17s ease-in-out infinite alternate;
+        }
+        @keyframes fxDrift1 { to { transform: translate(260px, 150px) scale(1.25); } }
+        @keyframes fxDrift2 { to { transform: translate(-300px, -120px) scale(1.2); } }
+        #cara-kerja, .bento-section {
+            background-image: radial-gradient(rgba(2,132,199,.2) 1.3px, transparent 1.6px);
+            background-size: 28px 28px; animation: fxGridMove 30s linear infinite;
+        }
+        @keyframes fxGridMove { to { background-position: 280px 140px; } }
+
+        /* garis bawah judul menggambar diri */
+        .fx-title::after {
+            content: ''; display: block; height: 4px; width: 0; margin-top: 12px; border-radius: 4px;
+            background: linear-gradient(90deg, #0284c7, #6366f1, #22d3ee);
+        }
+        .section-head.in .fx-title::after { animation: fxUnder 1.1s cubic-bezier(.2,.8,.2,1) .5s forwards; }
+        @keyframes fxUnder { to { width: 96px; } }
+
+        /* partikel lebih terlihat */
+        .fx-dots span { background: rgba(14,165,233,.85); box-shadow: 0 0 16px 3px rgba(14,165,233,.5); }
+
+        /* step aktif: border gradien berputar + riak pada lingkaran */
+        .step-node.active {
+            border-color: transparent;
+            background-image: linear-gradient(#f0f9ff, #f0f9ff), conic-gradient(from var(--angG), #bae6fd 0%, #0284c7 30%, #6366f1 55%, #22d3ee 80%, #bae6fd 100%);
+            background-origin: border-box; background-clip: padding-box, border-box;
+        }
+        .step-node.active:hover {
+            background-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(56,189,248,.25), transparent 70%),
+                linear-gradient(#f0f9ff, #f0f9ff), conic-gradient(from var(--angG), #bae6fd 0%, #0284c7 30%, #6366f1 55%, #22d3ee 80%, #bae6fd 100%);
+            background-origin: border-box; background-clip: padding-box, padding-box, border-box;
+        }
+        .step-node.active .step-num-circle { animation: fxRipple 2.2s ease-out infinite; }
+        @keyframes fxRipple { 0% { box-shadow: 0 0 0 0 rgba(2,132,199,.5); } 100% { box-shadow: 0 0 0 18px rgba(2,132,199,0); } }
+        .step-node { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+        .step-node:hover { transform: translateX(8px); }
+
+        /* inspector: grid titik bergerak */
+        .insp-spot {
+            background: radial-gradient(300px circle at var(--sx, 85%) var(--sy, 8%), rgba(56,189,248,.28), transparent 70%),
+                radial-gradient(rgba(125,211,252,.16) 1px, transparent 1.4px);
+            background-size: auto, 22px 22px; animation: fxGridIns 8s linear infinite;
+        }
+        @keyframes fxGridIns { to { background-position: 0 0, 22px 22px; } }
+
+        /* bento: cincin gradien selalu berputar (lebih jelas saat hover) */
+        .bento-card::after { opacity: .45; background: conic-gradient(from var(--angG), transparent 0 45%, #38bdf8 70%, #6366f1 88%, transparent 100%); animation: none; }
+        .bento-card:hover::after { opacity: 1; }
+        .mini-stepper-visual::after { box-shadow: 0 0 12px rgba(56,189,248,.8); }
+
+        @media (prefers-reduced-motion: reduce) {
+            html, #cara-kerja, .bento-section, #cara-kerja::before, .bento-section::before, #cara-kerja::after, .bento-section::after,
+            .step-node.active .step-num-circle, .insp-spot { animation: none !important; }
+            .fx-title::after { width: 96px; animation: none !important; }
+        }
+
+        /* =========================================================
+           SERTIFIKASI: PINNED, GESER HANYA SAAT SCROLL KE BAWAH
+        ========================================================= */
+        .sc-section { padding: 0; }
+        .sc-sticky {
+            position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            padding: 84px 0 20px;
+        }
+        .sc-sticky .section-head { margin-bottom: 0; }
+        .sc-viewport { position: relative; z-index: 1; perspective: 1300px; }
+        .sc-track {
+            overflow: visible; scroll-snap-type: none; cursor: default; perspective: none; transform-style: preserve-3d;
+            will-change: transform; padding-top: 22px; padding-bottom: 34px;
+        }
+        .sc-card { scroll-snap-align: none; }
+        @media (max-height: 820px) {
+            .sc-sticky { padding-top: 76px; }
+            .sc-card-top { height: 92px; }
+            .sc-card-body { padding: 16px; gap: 9px; }
+            .sc-desc { min-height: 0; -webkit-line-clamp: 2; }
+            .sc-track { padding-top: 12px; padding-bottom: 20px; }
+        }
+
+        /* =========================================================
+           ORBIT PERANGKAT (Desktop, Tablet, HP berputar mengelilingi)
+        ========================================================= */
+        #deviceStudioBg { min-height: 470px; perspective: 1100px; align-items: center; justify-content: center; }
+        #deviceStudioBg .stage-floating-tag { z-index: 40; }
+        #deviceStudioBg .mockup-laptop, #deviceStudioBg .mockup-phone, #deviceStudioBg .mockup-tablet-bg {
+            position: absolute; left: 50%; top: 46%; bottom: auto; margin: 0; translate: -50% -50%;
+            will-change: translate, scale, rotate, filter; transition: transform .35s cubic-bezier(.22,1,.36,1);
+        }
+        #deviceStudioBg .mockup-laptop { width: 82%; }
+        #deviceStudioBg .mockup-phone { width: 148px; }
+        #deviceStudioBg .mockup-tablet-bg { display: block; width: 42%; height: 290px; }
+        .orbit-ring {
+            position: absolute; left: 50%; top: 46%; translate: -50% -50%; z-index: 1; border-radius: 50%; pointer-events: none;
+            border: 2px dashed rgba(2,132,199,.55); box-shadow: 0 0 40px rgba(56,189,248,.25), inset 0 0 40px rgba(56,189,248,.18);
+        }
+        .orbit-floor {
+            position: absolute; left: 50%; top: 46%; translate: -50% -50%; z-index: 0; border-radius: 50%; pointer-events: none;
+            background: radial-gradient(ellipse, rgba(2,132,199,.28), transparent 70%); filter: blur(10px);
+        }
+        .orbit-sat {
+            position: absolute; left: 50%; top: 46%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none;
+            background: #38bdf8; box-shadow: 0 0 0 4px rgba(56,189,248,.25), 0 0 18px 4px rgba(56,189,248,.8);
+        }
+        @media (max-width: 980px) { #deviceStudioBg { min-height: 420px; } }
+        @media (max-width: 600px) { #deviceStudioBg { min-height: 380px; } }
     </style>
 </head>
 
@@ -2519,6 +2762,7 @@
             'linear-gradient(135deg,#0d9488,#0284c7)',
         ];
         $scIcons = ['fa-laptop-code', 'fa-network-wired', 'fa-shield-halved', 'fa-robot', 'fa-microchip', 'fa-database'];
+        $scGlow = ['#38bdf8', '#6366f1', '#22d3ee', '#818cf8', '#2dd4bf'];
         ?>
 
         <?php if (empty($cardSertifikasi)): ?>
@@ -2530,8 +2774,11 @@
                 </div>
             </div>
         <?php else: ?>
-            <div class="sc-carousel" id="scCarousel">
-                <div class="sc-track" id="scTrack" tabindex="0" aria-label="Daftar sertifikasi yang sedang dibuka">
+            <div class="sc-carousel" id="scCarousel" style="--glow:<?= $scGlow[0] ?>">
+                <div class="sc-glow"></div>
+                <div class="sc-bignum mono" id="scBig" aria-hidden="true">01</div>
+                <div class="sc-viewport">
+                <div class="sc-track" id="scTrack" aria-label="Daftar sertifikasi yang sedang dibuka">
                     <?php foreach ($cardSertifikasi as $i => $c):
                         $kuota = (int) ($c['kuota'] ?? 0);
                         $terisi = (int) $PesertaController->countKuota((int) $c['id_sertifikasi']);
@@ -2543,7 +2790,7 @@
                         $tglTxt = $tgl ? date('j', $tgl) . ' ' . $scBulan[(int) date('n', $tgl)] . ' ' . date('Y', $tgl) : '-';
                         $wktTxt = !empty($c['waktu']) ? substr($c['waktu'], 0, 5) . ' WIB' : '';
                     ?>
-                        <article class="sc-card <?= $penuh ? 'is-full' : '' ?>" style="--i:<?= $i ?>">
+                        <article class="sc-card <?= $penuh ? 'is-full' : '' ?>" style="--i:<?= $i ?>" data-glow="<?= $scGlow[$i % count($scGlow)] ?>">
                             <div class="sc-card-top" style="background:<?= $scGrad[$i % count($scGrad)] ?>">
                                 <span class="sc-no mono"><?= str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
                                 <span class="sc-ico"><i class="fa-solid <?= $scIcons[$i % count($scIcons)] ?>"></i></span>
@@ -2582,10 +2829,12 @@
                         </article>
                     <?php endforeach; ?>
                 </div>
+                </div>
 
                 <div class="container sc-controls">
+                    <div class="sc-count mono"><b id="scNum">01</b><span>/ <?= str_pad((string) count($cardSertifikasi), 2, '0', STR_PAD_LEFT) ?></span></div>
                     <div class="sc-progress"><i id="scProgress"></i></div>
-                    <div class="sc-hint"><i class="fa-solid fa-computer-mouse"></i> <span id="scHintTxt">Geser atau seret</span></div>
+                    <div class="sc-hint"><i class="fa-solid fa-computer-mouse"></i> Scroll untuk menggeser</div>
                     <div class="sc-nav">
                         <button type="button" id="scPrev" aria-label="Sebelumnya"><i class="fa-solid fa-arrow-left"></i></button>
                         <button type="button" id="scNext" aria-label="Berikutnya"><i class="fa-solid fa-arrow-right"></i></button>
@@ -2919,98 +3168,322 @@
             });
         });
 
-        // 4. Pinned Sertifikasi Carousel (scroll vertikal -> geser horizontal)
+        // 3b. FX: reveal, autoplay workflow, bento tilt
+        (function () {
+            const cara = document.getElementById('cara-kerja');
+            const bentoGrid = document.querySelector('.bento-grid');
+            const bento = bentoGrid ? bentoGrid.closest('section') : null;
+            if (bento) bento.classList.add('bento-section');
+
+            // ---- reveal on scroll ----
+            const mark = (el, type, i) => { if (!el) return; el.classList.add('rv'); el.dataset.rv = type; el.style.setProperty('--i', i); };
+            if (cara) {
+                mark(cara.querySelector('.section-head'), 'up', 0);
+                cara.querySelectorAll('.step-node').forEach((el, i) => mark(el, 'left', i));
+                mark(cara.querySelector('.workflow-inspector'), 'right', 1);
+            }
+            if (bento) {
+                mark(bento.querySelector('.section-head'), 'up', 0);
+                bento.querySelectorAll('.bento-card').forEach((el, i) => mark(el, 'pop', i));
+                const icons = ['fa-route', 'fa-user-shield', 'fa-calendar-check', 'fa-file-signature'];
+                bento.querySelectorAll('.bento-card').forEach((el, i) => {
+                    const ic = document.createElement('i');
+                    ic.className = 'fa-solid ' + icons[i % icons.length] + ' bento-deco';
+                    ic.setAttribute('aria-hidden', 'true');
+                    el.appendChild(ic);
+                });
+            }
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+            }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+            document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+            // ---- bento: spotlight + tilt ----
+            if (window.matchMedia('(hover: hover)').matches) {
+                document.querySelectorAll('.bento-card').forEach((card) => {
+                    card.addEventListener('mousemove', (e) => {
+                        const r = card.getBoundingClientRect();
+                        const x = e.clientX - r.left, y = e.clientY - r.top;
+                        card.style.setProperty('--mx', x + 'px');
+                        card.style.setProperty('--my', y + 'px');
+                        card.style.setProperty('--ry', ((x / r.width - 0.5) * 7).toFixed(2) + 'deg');
+                        card.style.setProperty('--rx', ((0.5 - y / r.height) * 7).toFixed(2) + 'deg');
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.setProperty('--rx', '0deg');
+                        card.style.setProperty('--ry', '0deg');
+                    });
+                });
+            }
+
+            // ---- workflow: autoplay + progress rail ----
+            const rail = document.getElementById('workflowRail');
+            const nodes = rail ? Array.from(rail.querySelectorAll('.step-node')) : [];
+            const shell = cara ? cara.querySelector('.workflow-shell') : null;
+            const insp = cara ? cara.querySelector('.workflow-inspector') : null;
+            if (!nodes.length || !shell) return;
+            const DELAY = 5200;
+            let idx = 0, timer = null, inView = false, hover = false;
+
+            const sync = (i) => {
+                idx = i;
+                nodes.forEach((n, k) => n.classList.toggle('passed', k < i));
+                rail.style.setProperty('--prog', nodes.length > 1 ? i / (nodes.length - 1) : 0);
+                if (insp) { insp.classList.remove('swap'); void insp.offsetWidth; insp.classList.add('swap'); }
+            };
+            const restartBar = () => {
+                nodes.forEach((n) => n.classList.remove('run'));
+                if (inView && !hover) { void nodes[idx].offsetWidth; nodes[idx].classList.add('run'); }
+            };
+            const schedule = () => {
+                clearTimeout(timer);
+                restartBar();
+                if (!inView || hover) return;
+                timer = setTimeout(() => nodes[(idx + 1) % nodes.length].click(), DELAY);
+            };
+            const measure = () => rail.style.setProperty('--half', (nodes[0].offsetHeight / 2) + 'px');
+
+            nodes.forEach((n, i) => n.addEventListener('click', () => { sync(i); schedule(); }));
+            shell.addEventListener('mouseenter', () => { hover = true; schedule(); });
+            shell.addEventListener('mouseleave', () => { hover = false; schedule(); });
+            new IntersectionObserver((e) => { inView = e[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(shell);
+            window.addEventListener('resize', measure);
+            window.addEventListener('load', measure);
+            measure();
+            sync(0);
+        })();
+
+        // 3c. FX layer 2 (visual saja, tidak mengubah teks)
+        (function () {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const cara = document.getElementById('cara-kerja');
+            const bento = document.querySelector('.bento-section');
+
+            [cara, bento].forEach((sec) => {
+                if (!sec) return;
+                const t = sec.querySelector('.section-title');
+                if (t) t.classList.add('fx-title');
+                if (reduce) return;
+                const wrap = document.createElement('div');
+                wrap.className = 'fx-dots';
+                wrap.setAttribute('aria-hidden', 'true');
+                for (let i = 0; i < 24; i++) {
+                    const d = document.createElement('span');
+                    const size = 3 + Math.random() * 6;
+                    d.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) +
+                        'px;animation-duration:' + (9 + Math.random() * 10).toFixed(1) + 's;animation-delay:-' + (Math.random() * 14).toFixed(1) +
+                        's;--dx:' + Math.round(-60 + Math.random() * 120) + 'px';
+                    wrap.appendChild(d);
+                }
+                sec.appendChild(wrap);
+            });
+
+            const hoverOK = window.matchMedia('(hover: hover)').matches;
+
+            // step: spotlight mengikuti kursor + garis pindai inspector saat tahap berganti
+            if (cara) {
+                if (hoverOK) {
+                    cara.querySelectorAll('.step-node').forEach((n) => {
+                        n.addEventListener('mousemove', (e) => {
+                            const r = n.getBoundingClientRect();
+                            n.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                            n.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                        });
+                    });
+                }
+                const insp = cara.querySelector('.workflow-inspector');
+                if (insp) {
+                    const spot = document.createElement('div'); spot.className = 'insp-spot'; spot.setAttribute('aria-hidden', 'true');
+                    const scan = document.createElement('div'); scan.className = 'insp-scan'; scan.setAttribute('aria-hidden', 'true');
+                    insp.appendChild(spot); insp.appendChild(scan);
+                    if (hoverOK) {
+                        insp.addEventListener('mousemove', (e) => {
+                            const r = insp.getBoundingClientRect();
+                            insp.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+                            insp.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+                        });
+                    }
+                    cara.querySelectorAll('.step-node').forEach((n) => n.addEventListener('click', () => {
+                        scan.classList.remove('go'); void scan.offsetWidth; scan.classList.add('go');
+                    }));
+                }
+            }
+
+            // bento: parallax kedalaman saat scroll
+            if (bento && !reduce) {
+                const cards = Array.from(bento.querySelectorAll('.bento-card'));
+                const depth = [18, 18, 10, 10];
+                const tick = () => {
+                    const vh = window.innerHeight;
+                    cards.forEach((c, i) => {
+                        const r = c.getBoundingClientRect();
+                        if (r.bottom < -100 || r.top > vh + 100) return;
+                        const off = ((r.top + r.height / 2) - vh / 2) / vh;
+                        c.style.translate = '0 ' + (-off * depth[i % depth.length]).toFixed(1) + 'px';
+                    });
+                };
+                window.addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
+                window.addEventListener('resize', tick);
+                tick();
+            }
+        })();
+
+        // 4. Sertifikasi: pinned, kartu bergeser horizontal hanya saat scroll vertikal
         (function () {
             const sec = document.getElementById('peran-pengguna');
             const sticky = document.getElementById('scSticky');
             const track = document.getElementById('scTrack');
-            if (!sec || !track) return;
+            if (!sec || !sticky || !track) return;
+            const carousel = document.getElementById('scCarousel');
+            const cards = Array.from(track.querySelectorAll('.sc-card'));
+            const n = cards.length;
             const prev = document.getElementById('scPrev');
             const next = document.getElementById('scNext');
             const bar = document.getElementById('scProgress');
-            const hint = document.getElementById('scHintTxt');
-            let pinned = false, maxX = 0, range = 0;
+            const num = document.getElementById('scNum');
+            const big = document.getElementById('scBig');
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const pad = (v) => String(v).padStart(2, '0');
+            let current = -1, maxX = 0;
 
-            const setBar = (pct) => {
-                const vis = Math.max(track.clientWidth / track.scrollWidth * 100, 12);
+            const xOf = (i) => cards[i].offsetLeft + cards[i].offsetWidth / 2 - track.clientWidth / 2;
+
+            const update = () => {
+                const top = sec.getBoundingClientRect().top;
+                const x = maxX > 0 ? Math.min(maxX, Math.max(0, -top)) : 0;
+                const p = maxX > 0 ? x / maxX : 0;
+                track.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
+                const mid = x + track.clientWidth / 2;
+                let best = 0, bd = Infinity;
+                cards.forEach((c, i) => {
+                    const w = c.offsetWidth || 320;
+                    const dist = (c.offsetLeft + w / 2 - mid) / (w + 22);
+                    const t = Math.max(-1.5, Math.min(1.5, dist));
+                    const at = Math.min(1, Math.abs(t));
+                    c.style.setProperty('--t', t.toFixed(3));
+                    c.style.setProperty('--at', at.toFixed(3));
+                    if (!reduce) {
+                        c.style.rotate = '0 1 0 ' + (-t * 16).toFixed(2) + 'deg';
+                        c.style.scale = (1 - at * 0.08).toFixed(3);
+                        c.style.translate = '0 ' + (at * 14).toFixed(1) + 'px';
+                    }
+                    if (Math.abs(dist) < bd) { bd = Math.abs(dist); best = i; }
+                });
+                const vis = Math.max(100 / n, 12);
                 bar.style.width = vis + '%';
-                bar.style.left = pct * (100 - vis) + '%';
-                prev.disabled = pct <= 0.005;
-                next.disabled = pct >= 0.995;
+                bar.style.left = p * (100 - vis) + '%';
+                prev.disabled = best <= 0;
+                next.disabled = best >= n - 1;
+                if (best !== current) {
+                    current = best;
+                    cards.forEach((c, i) => c.classList.toggle('active', i === best));
+                    if (num) { num.textContent = pad(best + 1); num.classList.remove('tick'); void num.offsetWidth; num.classList.add('tick'); }
+                    if (big) { big.textContent = pad(best + 1); big.classList.remove('tick'); void big.offsetWidth; big.classList.add('tick'); }
+                    if (carousel) carousel.style.setProperty('--glow', cards[best].dataset.glow || '#38bdf8');
+                }
             };
 
             const layout = () => {
-                const should = window.innerWidth >= 900 && track.scrollWidth > track.clientWidth + 8;
-                if (should !== pinned) {
-                    pinned = should;
-                    sec.classList.toggle('is-pinned', pinned);
-                    track.style.transform = '';
-                    if (hint) hint.textContent = pinned ? 'Scroll ke bawah' : 'Geser atau seret';
-                }
-                if (pinned) {
-                    maxX = track.scrollWidth - track.clientWidth;
-                    sec.style.height = (sticky.offsetHeight + maxX) + 'px';
-                    range = maxX;
-                } else {
-                    sec.style.height = '';
-                }
-                onScroll();
+                maxX = n > 1 ? Math.max(0, xOf(n - 1)) : 0;
+                sec.style.height = (sticky.offsetHeight + maxX) + 'px';
+                update();
             };
 
-            const onScroll = () => {
-                if (!pinned) {
-                    const max = track.scrollWidth - track.clientWidth;
-                    setBar(max > 0 ? track.scrollLeft / max : 1);
-                    return;
-                }
-                const rect = sec.getBoundingClientRect();
-                const p = Math.min(1, Math.max(0, -rect.top / (sec.offsetHeight - sticky.offsetHeight)));
-                track.style.transform = 'translate3d(' + (-p * maxX) + 'px,0,0)';
-                setBar(p);
+            const goTo = (i) => {
+                i = Math.max(0, Math.min(n - 1, i));
+                const top = sec.getBoundingClientRect().top + window.scrollY;
+                window.scrollTo({ top: top + Math.max(0, xOf(i)), behavior: 'smooth' });
             };
+            prev.addEventListener('click', () => goTo(current - 1));
+            next.addEventListener('click', () => goTo(current + 1));
 
-            const go = (dir) => {
-                const step = 340;
-                if (pinned) {
-                    const rect = sec.getBoundingClientRect();
-                    const top = rect.top + window.scrollY;
-                    const curX = Math.min(1, Math.max(0, -rect.top / range)) * maxX;
-                    const x = Math.min(maxX, Math.max(0, curX + dir * step));
-                    window.scrollTo({ top: top + x, behavior: 'smooth' });
-                } else {
-                    track.scrollBy({ left: dir * Math.min(track.clientWidth * 0.8, step), behavior: 'smooth' });
-                }
-            };
-            prev.addEventListener('click', () => go(-1));
-            next.addEventListener('click', () => go(1));
-            window.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+            window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
             window.addEventListener('resize', layout);
             window.addEventListener('load', layout);
-            track.addEventListener('scroll', () => { if (!pinned) onScroll(); }, { passive: true });
 
-            // Fallback (layar kecil): seret dengan mouse
-            let down = false, startX = 0, startLeft = 0, moved = false;
-            track.addEventListener('mousedown', (e) => {
-                if (pinned) return;
-                down = true; moved = false; startX = e.pageX; startLeft = track.scrollLeft;
-                track.classList.add('dragging');
-            });
-            window.addEventListener('mouseup', () => { down = false; track.classList.remove('dragging'); });
-            window.addEventListener('mousemove', (e) => {
-                if (!down) return;
-                const dx = e.pageX - startX;
-                if (Math.abs(dx) > 4) moved = true;
-                track.scrollLeft = startLeft - dx;
-            });
-            track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-
-            // Animasi kartu masuk + bar kuota saat terlihat
             const io = new IntersectionObserver((entries) => {
                 entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-            }, { threshold: 0.2 });
-            track.querySelectorAll('.sc-card').forEach((c) => io.observe(c));
+            }, { threshold: 0.15 });
+            cards.forEach((c) => io.observe(c));
 
             layout();
+        })();
+
+        // 4b. Orbit perangkat: desktop, tablet, HP berputar mengelilingi
+        (function () {
+            const stage = document.getElementById('deviceStudioBg');
+            const lap = document.getElementById('mockupLaptop');
+            const ph = document.getElementById('mockupPhone');
+            const tab = document.getElementById('mockupTablet');
+            if (!stage || !lap || !ph || !tab) return;
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const items = [
+                { el: lap, base: 0.76, ang: 0 },
+                { el: ph, base: 0.95, ang: 120 },
+                { el: tab, base: 0.8, ang: 240 }
+            ];
+            const mk = (cls) => { const d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); stage.appendChild(d); return d; };
+            const ring = mk('orbit-ring'), floor = mk('orbit-floor'), sat1 = mk('orbit-sat'), sat2 = mk('orbit-sat');
+            sat2.style.transform = 'scale(.6)';
+            let W = 0, k = 1, R = 0, Ry = 0;
+            let rot = 0, target = null, hold = 0, hover = false, cur = 18, visible = true, raf = 0, last = performance.now();
+            const SPEED = 18; // derajat per detik
+
+            const measure = () => {
+                W = stage.clientWidth; k = Math.max(0.55, Math.min(1.1, W / 560));
+                R = W * 0.235; Ry = 26 * k;
+                ring.style.width = (R * 2) + 'px'; ring.style.height = (Ry * 2 + 10) + 'px';
+                floor.style.width = (R * 2.2) + 'px'; floor.style.height = (Ry * 2 + 40) + 'px';
+            };
+
+            const render = () => {
+                items.forEach((it) => {
+                    const th = (it.ang + rot) * Math.PI / 180;
+                    const s = Math.sin(th), c = Math.cos(th);
+                    const depth = (c + 1) / 2;                       // 1 = paling depan
+                    const x = R * s, y = Ry * c;
+                    const sc = it.base * k * (0.72 + 0.28 * depth);
+                    const el = it.el;
+                    el.style.translate = 'calc(-50% + ' + x.toFixed(1) + 'px) calc(-50% + ' + y.toFixed(1) + 'px)';
+                    el.style.rotate = '0 1 0 ' + (-s * 16).toFixed(1) + 'deg';
+                    el.style.scale = sc.toFixed(3);
+                    el.style.zIndex = Math.round(5 + depth * 20);
+                    el.style.opacity = (0.78 + 0.22 * depth).toFixed(2);
+                    el.style.filter = 'blur(' + ((1 - depth) * 1.3).toFixed(2) + 'px) drop-shadow(0 ' + (12 + depth * 14).toFixed(0) + 'px ' + (16 + depth * 12).toFixed(0) + 'px rgba(15,23,42,' + (0.12 + 0.16 * depth).toFixed(2) + '))';
+                });
+                [[sat1, rot * 1.7 + 40], [sat2, -rot * 1.1 + 200]].forEach(([d, a]) => {
+                    const th = a * Math.PI / 180;
+                    d.style.translate = (R * 1.04 * Math.sin(th)).toFixed(1) + 'px ' + ((Ry + 5) * Math.cos(th)).toFixed(1) + 'px';
+                    d.style.zIndex = Math.cos(th) > 0 ? 40 : 2;
+                });
+            };
+
+            const tick = (now) => {
+                const dt = Math.min(0.05, (now - last) / 1000); last = now;
+                if (target !== null) {
+                    const d = ((target - rot) % 360 + 540) % 360 - 180;
+                    rot += d * Math.min(1, dt * 6);
+                    if (Math.abs(d) < 0.3) { rot += d; target = null; hold = 3.5; }
+                } else if (hold > 0) {
+                    hold -= dt;
+                } else {
+                    cur += ((hover ? 0 : SPEED) - cur) * Math.min(1, dt * 3);
+                    rot += cur * dt;
+                }
+                render();
+                raf = (visible && !reduce) ? requestAnimationFrame(tick) : 0;
+            };
+            const start = () => { if (!raf && visible && !reduce) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+
+            items.forEach((it) => it.el.addEventListener('click', () => {
+                target = -it.ang; hold = 0;
+                if (reduce) { rot = target; render(); } else start();
+            }));
+            stage.addEventListener('mouseenter', () => { hover = true; });
+            stage.addEventListener('mouseleave', () => { hover = false; });
+            new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) start(); }, { threshold: 0.05 }).observe(stage);
+            window.addEventListener('resize', () => { measure(); render(); });
+            measure(); render(); start();
         })();
 
         // 5. Scheme Availability Filter
