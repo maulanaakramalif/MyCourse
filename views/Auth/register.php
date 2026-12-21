@@ -107,6 +107,7 @@
 
 
     <script src="assets/js/pages/register.js"></script>
+    <script src="assets/js/loading.js"></script>
 </body>
 
 </html>

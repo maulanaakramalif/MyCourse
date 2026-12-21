@@ -171,6 +171,7 @@
     <script src="assets/js/flash.js"></script>
     <script src="assets/js/pages/peserta-pendaftaran.js"></script>
     <script src="assets/js/responsive.js"></script>
+    <script src="assets/js/loading.js"></script>
 </body>
 
 </html>

@@ -634,6 +634,7 @@
     </footer>
 
     <script src="assets/js/pages/home.js"></script>
+    <script src="assets/js/loading.js"></script>
 </body>
 
 </html>

@@ -143,6 +143,7 @@
 
     <script src="assets/js/pages/asesor-penilaian.js"></script>
     <script src="assets/js/responsive.js"></script>
+    <script src="assets/js/loading.js"></script>
 </body>
 
 </html>

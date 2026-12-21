@@ -96,6 +96,7 @@
     <?php endif; ?>
     <script src="assets/js/flash.js"></script>
     <script src="assets/js/pages/login.js"></script>
+    <script src="assets/js/loading.js"></script>
 </body>
 
 </html>
