@@ -46,12 +46,12 @@ class Pendaftaran
     public function getNameSertifikasi(int $id_user): array
     {
         $stmt = $this->db->prepare(
-            "SELECT *
+            "SELECT j.id_jadwal, s.nama_sertifikasi, p.tgl_mendaftar, p.status, j.tanggal, j.waktu, j.tempat,catatan
             FROM pendaftaran p 
-            INNER JOIN sertifikasi s
-            ON s.id_sertifikasi = p.id_sertifikasi
+            INNER JOIN sertifikasi s ON s.id_sertifikasi = p.id_sertifikasi
+            INNER JOIN jadwal j ON j.id_jadwal = s.id_jadwal
             WHERE p.id_user = :id_user
-            ORDER BY status ASC"
+            ORDER BY p.status ASC"
         );
         $stmt->execute([$id_user]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

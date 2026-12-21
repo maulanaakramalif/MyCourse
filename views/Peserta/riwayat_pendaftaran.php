@@ -79,21 +79,24 @@
                             <tr>
                                 <td class="label-col"><i class="fa-solid fa-clock" style="margin-right: 8px; color: #64748b;"></i>Jadwal Asesmen</td>
                                 <td class="value-col">
-                                    <?php if (empty($card['id_jadwal'])): ?>
+                                    <?php switch ($card['status']):
+                                    case 'pending': ?>
                                         <!-- Kondisi Default: Belum Terjadwal (Muncul setelah operator memvalidasi) -->
-                                        <div class="schedule-box">
-                                            <i class="fa-solid fa-circle-info" style="margin-right: 6px;"></i>
-                                            <strong>Belum Terjadwal</strong> <br>
-                                            <span style="font-size:0.8rem; opacity:0.9;">Waktu, tanggal, dan tempat ujian akan ditampilkan secara otomatis setelah operator memvalidasi berkas pendaftaran Anda.</span>
+                                        <div class="schedule-box schedule-active">
+                                            <p style="margin:2px 0;"><strong>Tanggal: </strong><?= $card['tanggal'] ?></p>
+                                            <p style="margin:2px 0;"><strong>Waktu: </strong><?= date('H:i', strtotime($card['waktu'])) . ' WIB'; ?></p>
+                                            <p style="margin:2px 0;"><strong>Tempat: </strong>-</p>
                                         </div>
-                                    <?php else: ?>
+                                        <?php break; ?>
+                                    <?php case 'terverifikasi': ?>
                                         <!-- Contoh Tampilan Jika Sudah Terjadwal (Opsional untuk testing/demo): -->
                                         <div class="schedule-box schedule-active">
-                                            <p style="margin:2px 0;"><strong>Tanggal:</strong> 15 Oktober 2026</p>
-                                            <p style="margin:2px 0;"><strong>Waktu:</strong> 09.00 - 12.00 WIB</p>
-                                            <p style="margin:2px 0;"><strong>Tempat:</strong> Lab Komputer Gedung Utama R.302</p>
+                                            <p style="margin:2px 0;"><strong>Tanggal: </strong><?= $card['tanggal'] ?></p>
+                                            <p style="margin:2px 0;"><strong>Waktu: </strong><?= date('H:i', strtotime($card['waktu'])) . ' WIB'; ?></p>
+                                            <p style="margin:2px 0;"><strong>Tempat: </strong><?= $card['tempat'] ?></p>
                                         </div>
-                                    <?php endif; ?>
+                                         <?php break; ?>
+                                    <?php endswitch; ?>
                                 </td>
                             </tr>
                         <?php endif; ?>

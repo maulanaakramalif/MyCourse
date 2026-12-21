@@ -28,3 +28,4 @@ Thumbs.db
 
 # 5. File sementara PHP
 /tmp/
+/storage/sessions/*
