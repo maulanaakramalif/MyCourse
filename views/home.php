@@ -44,7 +44,7 @@
         <div class="mobile-drawer" id="mobileDrawer">
             <div class="mobile-drawer-links">
                 <a href="#cara-kerja">Cara Kerja</a>
-                <a href="#peran-pengguna">Peran Pengguna</a>
+                <a href="#peran-pengguna">Sertifikasi yang Tersedia</a>
                 <a href="#skema-sertifikasi">Skema Tersedia</a>
                 <a href="#faq">FAQ</a>
             </div>
@@ -627,6 +627,7 @@
             </div>
             <div class="footer-links">
                 <a href="#cara-kerja">Cara Kerja</a>
+                <a href="#peran-pengguna">Sertifikasi yang Tersedia</a>
                 <a href="/index.php?action=login">Login</a>
                 <a href="/index.php?action=register">Register</a>
             </div>
