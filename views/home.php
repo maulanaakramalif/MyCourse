@@ -45,7 +45,6 @@
             <div class="mobile-drawer-links">
                 <a href="#cara-kerja">Cara Kerja</a>
                 <a href="#peran-pengguna">Sertifikasi yang Tersedia</a>
-                <a href="#skema-sertifikasi">Skema Tersedia</a>
                 <a href="#faq">FAQ</a>
             </div>
             <div class="mobile-drawer-actions">
