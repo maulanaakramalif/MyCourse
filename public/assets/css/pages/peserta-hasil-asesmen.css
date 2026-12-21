@@ -1,0 +1,209 @@
+/* peserta-hasil-asesmen - dipindahkan dari views/Peserta/hasil_asesmen.php */
+
+.cert-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    margin-bottom: 24px;
+}
+
+/* Tampilan Pratinjau Sertifikat (Lulus) */
+.cert-preview-container {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 32px 20px;
+    background: #fafafa;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.cert-border-inner {
+    border: 3px double #2563eb;
+    padding: 32px 24px;
+    border-radius: 8px;
+    background: #ffffff;
+    max-width: 650px;
+    margin: 0 auto;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Tampilan Sertifikat Tidak Tersedia (Gagal) */
+.cert-unavailable-box {
+    border: 2px dashed #fca5a5;
+    background-color: #fef2f2;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #991b1b;
+    margin-bottom: 24px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.data-table tr {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.data-table tr:last-child {
+    border-bottom: none;
+}
+
+.data-table td {
+    padding: 12px 8px;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.label-col {
+    width: 35%;
+    font-weight: 600;
+    color: #475569;
+}
+
+.value-col {
+    width: 65%;
+    color: #1e293b;
+}
+
+.badge-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge-lulus {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.badge-gagal {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.btn-download {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-download:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-disabled {
+    background-color: #8f8f8f;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+/* Status Badges */
+.badge-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge-pending {
+    background-color: #fef3c7;
+    color: #d97706;
+    border: 1px solid #fde68a;
+}
+
+.badge-terdaftar {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.badge-gagal {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.schedule-box {
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.schedule-active {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    max-width: 480px;
+    margin: 40px auto;
+}
+
+.empty-icon {
+    margin-bottom: 16px;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    color: #1e293b;
+}
+
+.empty-state p {
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.btn-daftar {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}

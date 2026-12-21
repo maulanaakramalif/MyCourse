@@ -1,0 +1,432 @@
+/* ==========================================================================
+   RESPONSIVE LAYER - halaman dashboard (Peserta, Operator, Asesor)
+   Dimuat paling akhir supaya menimpa style.css, css halaman, dan sidebar.css.
+
+   Breakpoint:
+     <= 1100px  laptop kecil / tablet landscape
+     <=  900px  tablet (sidebar jadi drawer)
+     <=  600px  HP
+     <=  420px  HP kecil
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+/* ---------- Elemen bantu (disuntik oleh sidebar.js) ---------- */
+.mobile-menu-btn,
+.sidebar-backdrop {
+    display: none;
+}
+
+/* ---------- Area tabel yang bisa digeser (ditandai responsive.js) ---------- */
+.hscroll {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+}
+
+.hscroll.can-right:not(.can-left) {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent);
+}
+
+.hscroll.can-left:not(.can-right) {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 34px), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 34px), transparent);
+}
+
+.hscroll.can-left.can-right {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 34px, #000 calc(100% - 34px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 34px, #000 calc(100% - 34px), transparent);
+}
+
+/* ==========================================================================
+   <= 1100px
+   ========================================================================== */
+@media (max-width: 1100px) {
+
+    .container,
+    .page {
+        padding: 24px;
+    }
+
+    .main {
+        padding: 20px 28px !important;
+    }
+}
+
+/* ==========================================================================
+   <= 900px  (tablet)
+   ========================================================================== */
+@media (max-width: 900px) {
+
+    /* ----- Sidebar peserta -> drawer ----- */
+    .sidebar {
+        display: flex;
+        width: 280px !important;
+        max-width: 86vw;
+        height: 100vh;
+        height: 100dvh;
+        transform: translateX(-102%);
+        visibility: hidden;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.3s;
+        z-index: 1100;
+        overflow-y: auto;
+    }
+
+    .sidebar.open-mobile {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+        box-shadow: 0 0 48px rgba(15, 23, 42, 0.4);
+    }
+
+    .main-content,
+    body.sidebar-collapsed .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        margin-right: 12px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        color: #1e293b;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .mobile-menu-btn:hover,
+    .mobile-menu-btn:focus-visible {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        outline: none;
+    }
+
+    .mobile-menu-btn+div {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 1050;
+    }
+
+    .sidebar-backdrop.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+    /* ----- Topbar ----- */
+    .topbar {
+        height: auto !important;
+        min-height: 60px;
+        padding: 10px 18px !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        align-items: center !important;
+        gap: 8px 12px;
+    }
+
+    .topbar>div:first-child:not(.mobile-menu-btn) {
+        min-width: 0;
+        flex: 1 1 180px;
+    }
+
+    .topbar h2 {
+        font-size: 1.15rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .top-right {
+        gap: 10px !important;
+        width: auto;
+        margin-left: auto;
+    }
+
+    /* ----- Konten ----- */
+    .main {
+        padding: 16px 18px !important;
+    }
+
+    .container,
+    .page {
+        padding: 18px;
+    }
+
+    .card,
+    .welcome,
+    .empty {
+        padding: 20px;
+    }
+
+    .card-head,
+    .page-header,
+    .page-head {
+        flex-wrap: wrap;
+    }
+
+    .card-actions,
+    .head-actions,
+    .action-group {
+        flex-wrap: wrap;
+    }
+
+    .page-header,
+    .page-head {
+        align-items: flex-start;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .stats,
+    .role-stats,
+    .grid-two,
+    .role-grid,
+    .admin-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    }
+
+    .scheme-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   <= 600px  (HP)
+   ========================================================================== */
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 10px 14px !important;
+    }
+
+    .main {
+        padding: 12px !important;
+    }
+
+    .container,
+    .page {
+        padding: 12px;
+    }
+
+    .card,
+    .welcome,
+    .empty {
+        padding: 16px;
+        border-radius: 14px;
+        margin-bottom: 16px !important;
+    }
+
+    .page-header h2,
+    .page-head h1,
+    .welcome h1 {
+        font-size: 19px;
+    }
+
+    .welcome-card {
+        padding: 18px;
+    }
+
+    .welcome-card h2 {
+        font-size: 1.15rem;
+        line-height: 1.35;
+    }
+
+    /* Identitas pengguna: ringkas */
+    .profil-user .role {
+        display: none;
+    }
+
+    .profil-user,
+    .top-user>span {
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .btn-logout {
+        padding: 9px 12px;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .btn-logout i {
+        font-size: 1rem;
+    }
+
+    /* Tombol & input nyaman disentuh */
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline,
+    .btn-daftar,
+    .table-btn {
+        min-height: 42px;
+    }
+
+    .card-actions .btn-secondary,
+    .card-actions .btn-primary,
+    .head-actions .btn-secondary,
+    .head-actions .btn-primary {
+        flex: 1 1 auto;
+        justify-content: center;
+        text-align: center;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    select,
+    textarea {
+        font-size: 16px;
+        /* mencegah auto-zoom di iOS */
+        min-height: 42px;
+        max-width: 100%;
+    }
+
+    /* Modal */
+    .modal-panel,
+    .modal-overlay {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .modal-card,
+    .modal-content {
+        max-width: 100%;
+        max-height: 92vh;
+        padding: 18px 16px;
+        border-radius: 16px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button,
+    .modal-actions .btn-primary,
+    .modal-actions .btn-secondary {
+        width: 100%;
+    }
+
+    /* Tabel/grid baris: padding sel lebih rapat */
+    .simple-row,
+    .table-title {
+        font-size: 0.85rem;
+    }
+}
+
+/* ==========================================================================
+   <= 420px  (HP kecil)
+   ========================================================================== */
+@media (max-width: 420px) {
+
+    .profil-user,
+    .top-user>span {
+        display: none;
+    }
+
+    .top-label {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .topbar h2 {
+        font-size: 1.05rem;
+    }
+
+    .card,
+    .welcome,
+    .empty {
+        padding: 14px;
+    }
+}
+
+/* ==========================================================================
+   Perangkat sentuh
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) {
+
+    .menu-item a,
+    .nav-item,
+    .tab-btn {
+        min-height: 44px;
+    }
+}
+
+/* ==========================================================================
+   Layar pendek (landscape HP)
+   ========================================================================== */
+@media (max-height: 480px) and (orientation: landscape) {
+    .sidebar {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .modal-card,
+    .modal-content {
+        max-height: 96vh;
+    }
+}
+
+/* ==========================================================================
+   Kurangi animasi bila diminta
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar,
+    .sidebar-backdrop,
+    .mobile-menu-btn {
+        transition: none !important;
+    }
+}

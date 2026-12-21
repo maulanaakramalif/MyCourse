@@ -5,216 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistem Manajemen Sertikom</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
-        a {
-            text-decoration: none;
-            /* Menghilangkan garis bawah */
-            color: inherit;
-            /* Mengikuti warna teks elemen induknya (tidak biru/ungu) */
-        }
-
-        body {
-            background-color: #f8fafc;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .login-wrapper {
-            display: flex;
-            width: 100%;
-            max-width: 1000px;
-            min-height: 620px;
-            background: #fff;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            margin: 20px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .login-banner {
-            flex: 1;
-            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-            color: #fff;
-            padding: 48px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.25rem;
-            font-weight: 700;
-        }
-
-        .login-form-container {
-            flex: 1;
-            padding: 48px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow-y: auto;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #334155;
-        }
-
-        .input-icon-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .input-icon-wrapper i.left-icon {
-            position: absolute;
-            left: 14px;
-            color: #94a3b8;
-        }
-
-        .input-icon-wrapper i.toggle-password {
-            position: absolute;
-            right: 14px;
-            color: #94a3b8;
-            cursor: pointer;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 11px 14px 11px 40px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            outline: none;
-            background-color: #fff;
-        }
-
-        input:focus,
-        select:focus {
-            border-color: #0284c7;
-            box-shadow: 0 0 0 3px #e0f2fe;
-        }
-
-        /* Style Tombol */
-        .btn-primary {
-            width: 100%;
-            padding: 12px;
-            background-color: #0284c7;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .btn-primary:hover {
-            background-color: #0369a1;
-        }
-
-        .btn-outline {
-            width: 100%;
-            padding: 12px;
-            background-color: transparent;
-            color: #0284c7;
-            border: 1px solid #0284c7;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-top: 10px;
-        }
-
-        .btn-outline:hover {
-            background-color: #f0f9ff;
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            text-align: center;
-            margin: 16px 0;
-            color: #94a3b8;
-            font-size: 0.8rem;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .divider span {
-            padding: 0 10px;
-        }
-
-        .switch-form-text {
-            text-align: center;
-            margin-top: 16px;
-            font-size: 0.88rem;
-            color: #64748b;
-        }
-
-        .switch-form-text a {
-            color: #0284c7;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .switch-form-text a:hover {
-            text-decoration: underline;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        @media (max-width: 768px) {
-            .login-banner {
-                display: none;
-            }
-
-            .login-wrapper {
-                max-width: 450px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/pages/login.css">
 </head>
 
 <body>
     <div class="login-wrapper">
         <!-- Banner Left Side -->
         <div class="login-banner">
-            <div class="brand-logo"><i class="fa-solid fa-certificate fa-lg"></i><span>My Course</span></div>
+            <div class="brand-logo"><img src="assets/images/logo-white.png" alt="" class="logo-img"><span>My Course</span></div>
             <div>
                 <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 12px;">Sistem Informasi Manajemen Sertikom</h2>
                 <p style="font-size: 0.95rem; opacity: 0.85;">Platform terpadu pendaftaran, pengujian assesor, hingga penerbitan sertifikat kompetensi resmi.</p>
@@ -286,32 +89,13 @@
         </div>
     </div>
 
-    <script>
-        // Toggle Show/Hide Password
-        function togglePassword(inputId, iconElement) {
-            const input = document.getElementById(inputId);
-            if (input.type === 'password') {
-                input.type = 'text';
-                iconElement.classList.replace('fa-eye', 'fa-eye-slash');
-            } else {
-                input.type = 'password';
-                iconElement.classList.replace('fa-eye-slash', 'fa-eye');
-            }
-        }
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <?php if (!empty($_SESSION['register_success'])): ?>
-        <script>
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil Register!',
-                text: '<?= htmlspecialchars($_SESSION['register_success']); ?>',
-                timer: 2000,
-                showConfirmButton: false
-            });
-        </script>
+        <div class="js-flash" hidden data-mode="dialog" data-icon="success" data-title="Berhasil Register!" data-text="<?= htmlspecialchars($_SESSION['register_success'], ENT_QUOTES, 'UTF-8'); ?>" data-timer="2000"></div>
         <?php unset($_SESSION['register_success']); ?>
     <?php endif; ?>
+    <script src="assets/js/flash.js"></script>
+    <script src="assets/js/pages/login.js"></script>
 </body>
 
 </html>

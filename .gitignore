@@ -7,8 +7,10 @@
 # 2. File hasil upload user - Jangan di-push, nanti repo jadi gede
 /public/uploads/*
 /public/sertifikat/*
+/storage/sessions/*
 !/public/uploads/.gitkeep
 !/public/sertifikat/.gitkeep
+!/storage/sessions/.gitkeep
 
 # 3. File database - Hati-hati
 # Kalau sertikom-native.sql isinya data asli / data dummy yang gede, jangan di-push

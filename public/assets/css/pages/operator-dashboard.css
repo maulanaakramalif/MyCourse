@@ -1,0 +1,374 @@
+/* operator-dashboard - dipindahkan dari views/Operator/dashboard_operator.php */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+body {
+    display: block;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.app,
+.main {
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+.main {
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.topbar {
+    min-height: 80px;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    padding: 14px clamp(16px, 3vw, 40px);
+    gap: 16px;
+}
+
+.profil-user {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nama {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.role {
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7280;
+}
+
+#admin.operator-page {
+    display: flex !important;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1480px;
+    margin: 0 auto !important;
+    padding: 28px clamp(16px, 3vw, 40px) 48px;
+}
+
+#admin.operator-page .admin-table-card {
+    width: 100%;
+    margin: 0 !important;
+    padding: clamp(18px, 2vw, 28px);
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+
+#admin.operator-page .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Base Simple Table & Grid Row */
+#admin.operator-page .simple-table {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+#admin.operator-page .simple-table form {
+    display: contents;
+}
+
+#admin.operator-page .simple-table .simple-row {
+    display: grid;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#admin.operator-page .simple-table .simple-row:last-child,
+#admin.operator-page .simple-table form:last-child .simple-row {
+    border-bottom: none;
+}
+
+#admin.operator-page .simple-table .simple-row.table-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #475569;
+    background: #f8fafc;
+    border-bottom: 2px solid #cbd5e1;
+}
+
+#admin.operator-page .simple-table .simple-row>div,
+#admin.operator-page .simple-table .simple-row>span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#admin.operator-page .simple-table input:not([type="file"]),
+#admin.operator-page .simple-table select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+#admin.operator-page .simple-table input:focus,
+#admin.operator-page .simple-table select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+#admin.operator-page .simple-table input[type="file"] {
+    width: 100%;
+    max-width: 210px;
+    font-size: 12px;
+}
+
+/* 1. Tabel Verifikasi Berkas (5 kolom) */
+#admin.operator-page .table-verifikasi .simple-row {
+    grid-template-columns: minmax(180px, 1.5fr) minmax(180px, 1.5fr) minmax(130px, 1fr) minmax(165px, 1.1fr) minmax(120px, 0.9fr);
+    justify-items: center;
+    text-align: center;
+    min-width: 820px;
+}
+
+#admin.operator-page .table-verifikasi .simple-row>div,
+#admin.operator-page .table-verifikasi .simple-row>span {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#admin.operator-page .table-verifikasi .action-group {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. Tabel Rekapitulasi Pendaftaran (5 kolom) */
+#admin.operator-page #table-rekap-pendaftaran .simple-row {
+    grid-template-columns: minmax(190px, 1.6fr) repeat(3, minmax(120px, 1fr)) minmax(130px, 0.9fr);
+    min-width: 740px;
+}
+
+#admin.operator-page #table-rekap-pendaftaran .simple-row>span:not(:first-child) {
+    text-align: center;
+}
+
+#admin.operator-page #table-rekap-pendaftaran .simple-row>span:last-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3. Tabel Input Sertifikasi (6 kolom) */
+#admin.operator-page .table-input-sertifikasi .simple-row {
+    grid-template-columns: minmax(160px, 1.2fr) minmax(180px, 1.3fr) minmax(180px, 1.3fr) minmax(180px, 1.3fr) minmax(90px, 0.7fr) minmax(110px, 0.8fr);
+    min-width: 980px;
+}
+
+/* 4. Tabel Input Jadwal (6 kolom) */
+#admin.operator-page .table-input-jadwal .simple-row {
+    grid-template-columns: minmax(160px, 1.3fr) minmax(120px, 0.9fr) minmax(160px, 1.2fr) minmax(145px, 1fr) minmax(160px, 1.1fr) minmax(110px, 0.8fr);
+    min-width: 900px;
+}
+
+/* 5. Tabel Sertifikat (7 kolom sesuai header) */
+#admin.operator-page .table-input-sertifikat .simple-row {
+    grid-template-columns: minmax(165px, 1.3fr) minmax(165px, 1.3fr) 85px 115px minmax(180px, 1.2fr) minmax(165px, 1.2fr) 110px;
+    justify-items: center;
+    text-align: center;
+    min-width: 1040px;
+}
+
+#admin.operator-page .table-input-sertifikat .simple-row>div,
+#admin.operator-page .table-input-sertifikat .simple-row>span {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    max-width: 480px;
+    margin: 32px auto;
+}
+
+.empty-icon {
+    margin-bottom: 14px;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    color: #1e293b;
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .top-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #admin.operator-page {
+        gap: 16px;
+        padding-top: 18px;
+    }
+
+    #admin.operator-page .card-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .card-actions {
+        width: 100%;
+    }
+
+    .card-actions .btn-secondary {
+        flex: 1;
+    }
+}
+
+/* Badge khusus untuk status Lulus */
+.badge-lulus {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 999px;
+    text-transform: capitalize;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    box-shadow: 0 1px 2px rgba(4, 120, 87, 0.08);
+}
+
+input[type="file"] {
+    width: 100%;
+    max-width: 220px;
+    padding: 5px;
+    font-size: 12px;
+    color: #475569;
+    background-color: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+input[type="file"]:focus-visible {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d4ed8;
+    background-color: #dbeafe;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+' +
+        '* { box-sizing: border-box; }' +
+        'body { font-family: "Segoe UI", Arial, sans-serif; color: #0f172a; margin: 28px 36px; line-height: 1.45; }' +
+        '.doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1e293b; padding-bottom: 12px; margin-bottom: 20px; }' +
+        '.doc-title { font-size: 20px; font-weight: 700; margin: 0 0 4px; }' +
+        '.doc-subtitle { font-size: 13px; color: #334155; margin: 0; }' +
+        '.doc-meta { text-align: right; font-size: 11.5px; color: #64748b; }' +
+        'h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #1e293b; margin: 22px 0 10px; }' +
+        'table { width: 100%; border-collapse: collapse; }' +
+        'th, td { border: 1px solid #cbd5e1; padding: 8px 11px; font-size: 12.5px; vertical-align: middle; }' +
+        '.summary-table { max-width: 520px; }' +
+        '.summary-table th { width: 55%; background: #f8fafc; text-align: left; font-weight: 600; color: #334155; }' +
+        '.summary-table td.num { text-align: right; font-weight: 600; }' +
+        '.peserta-table thead th { background: #f1f5f9; font-weight: 700; }' +
+        '.peserta-table tbody tr:nth-child(even) { background: #fcfcfd; }' +
+        '.center { text-align: center; }' +
+        '.bold { font-weight: 600; }' +
+        '.muted { color: #64748b; }' +
+        '.mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; white-space: nowrap; }' +
+        '.nama { text-transform: capitalize; }' +
+        '.status-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }' +
+        '.doc-footer { margin-top: 24px; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }' +
+        '@page { size: A4 portrait; margin: 16mm; }' +
+        '@media print {' +
+        '  body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
+        '  tr { page-break-inside: avoid; }' +
+        '}' +
+        '

@@ -5,148 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pendaftaran Sertikom - Manajemen Sertikom</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
-    <style>
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        label {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #334155;
-        }
-
-        input[type="text"],
-        input[type="email"],
-        select {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            outline: none;
-        }
-
-        /* Area Upload Berkas Single */
-        .file-upload-box {
-            border: 2px dashed #cbd5e1;
-            padding: 24px;
-            border-radius: 8px;
-            text-align: center;
-            background-color: #f8fafc;
-            cursor: pointer;
-            display: block;
-            transition: border-color 0.2s, background-color 0.2s;
-        }
-
-        .file-upload-box:hover {
-            border-color: #2563eb;
-            background-color: #f0f6ff;
-        }
-
-        .file-upload-box input[type="file"] {
-            display: none;
-        }
-
-        /* Styling Tombol Submit dengan Background */
-        .btn-submit {
-            background-color: #2563eb;
-            color: #ffffff;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: background-color 0.2s, transform 0.1s;
-        }
-
-        .btn-submit:hover {
-            background-color: #1d4ed8;
-        }
-
-        .btn-submit:active {
-            transform: scale(0.98);
-        }
-
-        /* Alert Warning */
-        .alert-box {
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .alert-warning {
-            background-color: #fef3c7;
-            color: #92400e;
-            border: 1px solid #fde68a;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 48px 24px;
-            background-color: #f8fafc;
-            border: 2px dashed #cbd5e1;
-            border-radius: 12px;
-            max-width: 480px;
-            margin: 40px auto;
-        }
-
-        .empty-icon {
-            margin-bottom: 16px;
-        }
-
-        .empty-state h3 {
-            margin: 0 0 8px;
-            font-size: 1.25rem;
-            color: #1e293b;
-        }
-
-        .empty-state p {
-            margin: 0 0 24px;
-            font-size: 0.95rem;
-            color: #64748b;
-            line-height: 1.5;
-        }
-
-        .btn-daftar {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #2563eb;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 8px;
-            transition: background-color 0.2s;
-        }
-
-        .btn-daftar:hover {
-            background-color: #1d4ed8;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/pages/peserta-pendaftaran.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 
 <body>
@@ -297,62 +163,14 @@
         </div>
     </div>
 
-    <script>
-        document.getElementById('documentUpload').addEventListener('change', function() {
-            const file = this.files[0];
-            const uploadBox = document.getElementById('uploadBox');
-            const icon = document.getElementById('fileUploadIcon');
-            const titleText = document.getElementById('fileUploadText');
-            const subText = document.getElementById('fileUploadSubtext');
-
-            if (file) {
-                // Validasi Ukuran File (Maksimal 5MB)
-                const maxSizeMB = 5;
-                const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
-
-                if (fileSizeMB > maxSizeMB) {
-                    alert(`Ukuran file terlalu besar (${fileSizeMB} MB)! Maksimal ${maxSizeMB} MB.`);
-                    this.value = ''; // Reset input file
-                    return;
-                }
-
-                // Tampilan saat file Berhasil Terpilih
-                uploadBox.style.borderColor = '#16a34a'; // Warna hijau success
-                uploadBox.style.backgroundColor = '#f0fdf4'; // Background hijau muda
-
-                icon.className = 'fa-solid fa-circle-check';
-                icon.style.color = '#16a34a';
-                icon.style.transform = 'scale(1.1)';
-
-                titleText.innerHTML = `<span style="color:#16a34a;">✓ File Terpilih:</span> ${file.name}`;
-                subText.innerHTML = `Ukuran File: <strong>${fileSizeMB} MB</strong> — Klik untuk mengganti file`;
-            } else {
-                // Reset ke tampilan awal jika dibatalkan
-                uploadBox.style.borderColor = '#cbd5e1';
-                uploadBox.style.backgroundColor = 'transparent';
-
-                icon.className = 'fa-solid fa-cloud-arrow-up';
-                icon.style.color = '#2563eb';
-                icon.style.transform = 'scale(1)';
-
-                titleText.textContent = 'Klik untuk mengunggah file';
-                subText.textContent = 'Keterangan: Scan pas photo, scan KTM/KTP jadikan 1 file (PDF/ZIP, Maks. 5MB)';
-            }
-        });
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <?php if (!empty($_SESSION['daftar_success'])): ?>
-        <script>
-            Swal.fire({
-                icon: 'success',
-                title: 'Berhasil Daftar!',
-                text: '<?= htmlspecialchars($_SESSION['daftar_success']); ?>',
-                timer: 1500,
-                showConfirmButton: false
-            });
-        </script>
+        <div class="js-flash" hidden data-mode="dialog" data-icon="success" data-title="Berhasil Daftar!" data-text="<?= htmlspecialchars($_SESSION['daftar_success'], ENT_QUOTES, 'UTF-8'); ?>" data-timer="1500"></div>
         <?php unset($_SESSION['daftar_success']); ?>
     <?php endif; ?>
+    <script src="assets/js/flash.js"></script>
+    <script src="assets/js/pages/peserta-pendaftaran.js"></script>
+    <script src="assets/js/responsive.js"></script>
 </body>
 
 </html>

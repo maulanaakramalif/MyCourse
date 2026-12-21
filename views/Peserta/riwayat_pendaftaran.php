@@ -5,171 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Pendaftaran - Manajemen Sertikom</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
-    <style>
-        .info-card {
-            background: #ffffff;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-            padding: 24px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-            margin-bottom: 20px;
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .data-table tr {
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .data-table tr:last-child {
-            border-bottom: none;
-        }
-
-        .data-table td {
-            padding: 14px 10px;
-            vertical-align: top;
-            font-size: 0.9rem;
-        }
-
-        .label-col {
-            width: 30%;
-            font-weight: 600;
-            color: #475569;
-        }
-
-        .value-col {
-            width: 70%;
-            color: #1e293b;
-        }
-
-        /* Status Badges */
-        .badge-status {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        .badge-pending {
-            background-color: #fef3c7;
-            color: #d97706;
-            border: 1px solid #fde68a;
-        }
-
-        .badge-terdaftar {
-            background-color: #dcfce7;
-            color: #15803d;
-            border: 1px solid #bbf7d0;
-        }
-
-        .badge-gagal {
-            background-color: #fee2e2;
-            color: #dc2626;
-            border: 1px solid #fecaca;
-        }
-
-        .schedule-box {
-            background-color: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin-top: 4px;
-            font-size: 0.875rem;
-            color: #64748b;
-        }
-
-        .schedule-active {
-            background-color: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            color: #166534;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 48px 24px;
-            background-color: #f8fafc;
-            border: 2px dashed #cbd5e1;
-            border-radius: 12px;
-            max-width: 480px;
-            margin: 40px auto;
-        }
-
-        .empty-icon {
-            margin-bottom: 16px;
-        }
-
-        .empty-state h3 {
-            margin: 0 0 8px;
-            font-size: 1.25rem;
-            color: #1e293b;
-        }
-
-        .empty-state p {
-            margin: 0 0 24px;
-            font-size: 0.95rem;
-            color: #64748b;
-            line-height: 1.5;
-        }
-
-        .btn-daftar {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: #2563eb;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            border-radius: 8px;
-            transition: background-color 0.2s;
-        }
-
-        .btn-daftar:hover {
-            background-color: #1d4ed8;
-        }
-
-        .card-footer-btn {
-            display: flex;
-            justify-content: flex-end;
-            /* Memindahkan tombol ke pojok kanan */
-            align-items: center;
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid #f1f5f9;
-        }
-
-        .btn-aksi {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-            color: #ffffff;
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-decoration: none;
-            border: none;
-            border-radius: 9px;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-        }
-
-        .btn-aksi:hover {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.32);
-        }
-
-        .btn-aksi:active {
-            transform: translateY(0);
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/pages/peserta-riwayat.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 
 <body>
@@ -302,31 +145,7 @@
         </div>
     </div>
 
-    <!-- <script>
-     fetch('sidebar.html')
-    .then(res => res.text())
-    .then(data => {
-        document.getElementById('sidebar-container').innerHTML = data;
-        
-        // Tandai menu aktif hasil seleksi
-        const activeMenu = document.getElementById('menu-hasil');
-        if (activeMenu) activeMenu.classList.add('active');
-
-        initSidebarToggle();
-    });
-
-function initSidebarToggle() {
-    const sidebar = document.getElementById('sidebar');
-    const toggleBtn = document.getElementById('sidebar-toggle');
-
-    if (toggleBtn && sidebar) {
-        toggleBtn.addEventListener('click', function() {
-            sidebar.classList.toggle('collapsed');
-            document.body.classList.toggle('sidebar-collapsed');
-        });
-    }
-}
-    </script> -->
+    <script src="assets/js/responsive.js"></script>
 </body>
 
 </html>
