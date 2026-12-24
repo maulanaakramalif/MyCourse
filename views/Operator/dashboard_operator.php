@@ -173,9 +173,9 @@
                         <form action="index.php?action=dashboard_operator" method="POST">
                             <input type="hidden" name="form_type" value="jadwal">
                             <div class="simple-row">
-                                <span><input type="text" aria-label="Nama Jadwal" name="nama_jadwal" required></span>
+                                <span><textarea type="text" aria-label="Nama Jadwal" name="nama_jadwal" required></textarea></span>
                                 <span><input type="time" aria-label="Waktu" name="waktu" required></span>
-                                <span><input type="text" aria-label="Tempat" name="tempat" required></span>
+                                <span><textarea type="text" aria-label="Tempat" name="tempat" required></textarea></span>
                                 <?php
                                 $tzJadwal = new \DateTimeZone('Asia/Jakarta');
                                 // Pakai 'tomorrow' jika ingin melebihi hari ini (mulai besok), atau 'today' jika hari ini masih boleh dipilih
@@ -231,9 +231,9 @@
                         <form action="index.php?action=dashboard_operator" method="POST">
                             <input type="hidden" name="form_type" value="sertifikasi">
                             <div class="simple-row">
-                                <span><input type="text" name="nama_sertifikasi" aria-label="Sertifikasi" required></span>
-                                <span><input type="text" name="deskripsi" aria-label="Deskripsi" required></span>
-                                <span><input type="text" name="persyaratan" aria-label="Persyaratan" required></span>
+                                <span><textarea type="text" name="nama_sertifikasi" aria-label="Sertifikasi" required></textarea></span>
+                                <span><textarea type="text" name="deskripsi" aria-label="Deskripsi" required></textarea></span>
+                                <span><textarea type="text" name="persyaratan" aria-label="Persyaratan" required></textarea></span>
                                 <span>
                                     <select name="id_jadwal" aria-label="Jadwal" required>
                                         <option value="" disabled selected>Pilih Jadwal</option>
