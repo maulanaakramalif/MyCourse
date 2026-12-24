@@ -14,6 +14,32 @@ class Operator
         $this->db = Database::getConnection();
     }
 
+    public function syncStatusJadwal(): void
+    {
+        date_default_timezone_set('Asia/Jakarta');
+        $hariIni = date('Y-m-d');
+
+        $sql = "UPDATE jadwal
+                SET status = CASE
+                    WHEN tanggal > :tgl1 THEN 'terjadwal'
+                    WHEN tanggal = :tgl2 THEN 'berlangsung'
+                    ELSE 'selesai'
+                END
+                WHERE status <> CASE
+                    WHEN tanggal > :tgl3 THEN 'terjadwal'
+                    WHEN tanggal = :tgl4 THEN 'berlangsung'
+                    ELSE 'selesai'
+                END";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            ':tgl1' => $hariIni,
+            ':tgl2' => $hariIni,
+            ':tgl3' => $hariIni,
+            ':tgl4' => $hariIni,
+        ]);
+    }
+
     public function getUser(): array
     {
         $stmt = $this->db->prepare(
@@ -117,21 +143,9 @@ class Operator
             s.nama_sertifikasi,
             COUNT(CASE WHEN p.status = 'terverifikasi' THEN p.id_pendaftaran END) AS jumlah_pendaftar,
             COALESCE(SUM(CASE WHEN n.status = 'lulus' THEN 1 ELSE 0 END), 0) AS jumlah_lulus,
-            COALESCE(SUM(CASE WHEN n.status = 'tidak_lulus' THEN 1 ELSE 0 END), 0) AS jumlah_gagal,
-            GROUP_CONCAT(
-                DISTINCT CONCAT_WS(
-                    '|',
-                    u.nama_lengkap,
-                    u.nim,
-                    COALESCE(CAST(n.nilai AS CHAR), '-'),
-                    COALESCE(n.status, 'belum_dinilai')
-                )
-                ORDER BY u.nama_lengkap ASC
-                SEPARATOR '||'
-            ) AS daftar_peserta
+            COALESCE(SUM(CASE WHEN n.status = 'tidak_lulus' THEN 1 ELSE 0 END), 0) AS jumlah_gagal
         FROM sertifikasi AS s
-        LEFT JOIN pendaftaran AS p ON s.id_sertifikasi = p.id_sertifikasi
-        LEFT JOIN users AS u ON p.id_user = u.id_user
+        LEFT JOIN pendaftaran AS p ON s.id_sertifikasi = p.id_sertifikasi AND p.status = 'terverifikasi'
         LEFT JOIN nilai AS n ON p.id_pendaftaran = n.id_pendaftaran
         GROUP BY s.id_sertifikasi, s.nama_sertifikasi
         ORDER BY s.id_sertifikasi ASC"
@@ -139,6 +153,50 @@ class Operator
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    public function getRekapDetailBySertifikasi(int $id_sertifikasi): ?array
+    {
+        $stmtSummary = $this->db->prepare(
+            "SELECT
+                s.id_sertifikasi,
+                s.nama_sertifikasi,
+                COUNT(CASE WHEN p.status = 'terverifikasi' THEN p.id_pendaftaran END) AS jumlah_pendaftar,
+                COALESCE(SUM(CASE WHEN n.status = 'lulus' THEN 1 ELSE 0 END), 0) AS jumlah_lulus,
+                COALESCE(SUM(CASE WHEN n.status = 'tidak_lulus' THEN 1 ELSE 0 END), 0) AS jumlah_gagal
+             FROM sertifikasi AS s
+             LEFT JOIN pendaftaran AS p ON s.id_sertifikasi = p.id_sertifikasi AND p.status = 'terverifikasi'
+             LEFT JOIN nilai AS n ON p.id_pendaftaran = n.id_pendaftaran
+             WHERE s.id_sertifikasi = :id_sertifikasi
+             GROUP BY s.id_sertifikasi, s.nama_sertifikasi
+             LIMIT 1"
+        );
+        $stmtSummary->execute([':id_sertifikasi' => $id_sertifikasi]);
+        $summary = $stmtSummary->fetch(PDO::FETCH_ASSOC);
+
+        if (!$summary) {
+            return null;
+        }
+
+        $stmtPeserta = $this->db->prepare(
+            "SELECT
+                u.nama_lengkap,
+                u.nim,
+                n.nilai,
+                n.status AS status_nilai
+             FROM pendaftaran AS p
+             INNER JOIN users AS u ON p.id_user = u.id_user
+             LEFT JOIN nilai AS n ON p.id_pendaftaran = n.id_pendaftaran
+             WHERE p.id_sertifikasi = :id_sertifikasi
+               AND p.status = 'terverifikasi'
+             ORDER BY u.nama_lengkap ASC"
+        );
+        $stmtPeserta->execute([':id_sertifikasi' => $id_sertifikasi]);
+
+        return [
+            'summary' => $summary,
+            'peserta' => $stmtPeserta->fetchAll(PDO::FETCH_ASSOC) ?: [],
+        ];
     }
 
     public function getSertifikasi(): array
@@ -306,4 +364,178 @@ public function updateSertifikat(
     $stmt = $this->db->prepare($sql);
     return $stmt->execute($params);
 }
+
+    // =========================================================
+    // PAGINATION + SEARCH + FILTER (SQL LIMIT & OFFSET)
+    // =========================================================
+
+    public function getJadwalPaginated(string $search, string $status, string $tanggal, int $limit, int $offset): array
+    {
+        $where = [];
+        $params = [];
+
+        if ($search !== '') {
+            $where[] = "(j.nama_jadwal LIKE :search1 OR j.tempat LIKE :search2 OR u.nama_lengkap LIKE :search3)";
+            $like = '%' . $search . '%';
+            $params[':search1'] = $like;
+            $params[':search2'] = $like;
+            $params[':search3'] = $like;
+        }
+        if ($status !== '') {
+            $where[] = "j.status = :status";
+            $params[':status'] = $status;
+        }
+        if ($tanggal !== '') {
+            $where[] = "j.tanggal = :tanggal";
+            $params[':tanggal'] = $tanggal;
+        }
+
+        $whereSql = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
+        $baseSql = "FROM jadwal j INNER JOIN users u ON u.id_user = j.id_user $whereSql";
+
+        $countStmt = $this->db->prepare("SELECT COUNT(*) $baseSql");
+        $countStmt->execute($params);
+        $total = (int) $countStmt->fetchColumn();
+
+        $stmt = $this->db->prepare("SELECT j.*, u.nama_lengkap $baseSql ORDER BY j.tanggal ASC, j.waktu ASC LIMIT :limit OFFSET :offset");
+        foreach ($params as $key => $val) {
+            $stmt->bindValue($key, $val, PDO::PARAM_STR);
+        }
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return [
+            'rows'  => $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [],
+            'total' => $total,
+        ];
+    }
+
+    public function getSertifikasiPaginated(string $search, int $limit, int $offset): array
+    {
+        $where = [];
+        $params = [];
+
+        if ($search !== '') {
+            $where[] = "(si.nama_sertifikasi LIKE :search1 OR si.deskripsi LIKE :search2 OR j.tempat LIKE :search3)";
+            $like = '%' . $search . '%';
+            $params[':search1'] = $like;
+            $params[':search2'] = $like;
+            $params[':search3'] = $like;
+        }
+
+        $whereSql = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
+        $baseSql = "FROM sertifikasi si INNER JOIN jadwal j ON j.id_jadwal = si.id_jadwal $whereSql";
+
+        $countStmt = $this->db->prepare("SELECT COUNT(*) $baseSql");
+        $countStmt->execute($params);
+        $total = (int) $countStmt->fetchColumn();
+
+        $stmt = $this->db->prepare("SELECT si.*, j.tanggal, j.waktu, j.tempat $baseSql ORDER BY si.id_sertifikasi DESC LIMIT :limit OFFSET :offset");
+        foreach ($params as $key => $val) {
+            $stmt->bindValue($key, $val, PDO::PARAM_STR);
+        }
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return [
+            'rows'  => $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [],
+            'total' => $total,
+        ];
+    }
+
+    public function getSertifikatPaginated(string $search, int $limit, int $offset): array
+    {
+        $where = [];
+        $params = [];
+
+        if ($search !== '') {
+            $where[] = "(u.nama_lengkap LIKE :search1 OR u.nim LIKE :search2 OR si.nama_sertifikasi LIKE :search3 OR s.nomor_sertifikat LIKE :search4)";
+            $like = '%' . $search . '%';
+            $params[':search1'] = $like;
+            $params[':search2'] = $like;
+            $params[':search3'] = $like;
+            $params[':search4'] = $like;
+        }
+
+        $whereSql = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
+        $baseSql = "FROM pendaftaran p
+                    INNER JOIN users u ON u.id_user = p.id_user
+                    INNER JOIN sertifikasi si ON p.id_sertifikasi = si.id_sertifikasi
+                    INNER JOIN nilai n ON p.id_pendaftaran = n.id_pendaftaran
+                    INNER JOIN sertifikat s ON s.id_pendaftaran = p.id_pendaftaran
+                    $whereSql";
+
+        $countStmt = $this->db->prepare("SELECT COUNT(*) $baseSql");
+        $countStmt->execute($params);
+        $total = (int) $countStmt->fetchColumn();
+
+        $stmt = $this->db->prepare(
+            "SELECT p.id_pendaftaran, u.nama_lengkap, u.nim, si.nama_sertifikasi,
+                    n.nilai, n.status, s.nomor_sertifikat, s.file_sertifikat
+             $baseSql
+             ORDER BY p.id_pendaftaran DESC
+             LIMIT :limit OFFSET :offset"
+        );
+        foreach ($params as $key => $val) {
+            $stmt->bindValue($key, $val, PDO::PARAM_STR);
+        }
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return [
+            'rows'  => $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [],
+            'total' => $total,
+        ];
+    }
+
+    public function getRiwayatPaginated(string $search, string $status, int $limit, int $offset): array
+    {
+        $where = ["p.status NOT IN ('pending')"];
+        $params = [];
+
+        if ($search !== '') {
+            $where[] = "(u.nama_lengkap LIKE :search1 OR u.nim LIKE :search2 OR s.nama_sertifikasi LIKE :search3)";
+            $like = '%' . $search . '%';
+            $params[':search1'] = $like;
+            $params[':search2'] = $like;
+            $params[':search3'] = $like;
+        }
+        if ($status !== '') {
+            $where[] = "p.status = :status";
+            $params[':status'] = $status;
+        }
+
+        $whereSql = 'WHERE ' . implode(' AND ', $where);
+        $baseSql = "FROM pendaftaran p
+                    INNER JOIN users u ON p.id_user = u.id_user
+                    INNER JOIN sertifikasi s ON p.id_sertifikasi = s.id_sertifikasi
+                    INNER JOIN jadwal j ON s.id_jadwal = j.id_jadwal
+                    $whereSql";
+
+        $countStmt = $this->db->prepare("SELECT COUNT(*) $baseSql");
+        $countStmt->execute($params);
+        $total = (int) $countStmt->fetchColumn();
+
+        $stmt = $this->db->prepare(
+            "SELECT u.nim, u.nama_lengkap, p.status AS status_pendaftaran,
+                    s.nama_sertifikasi, p.berkas, p.catatan
+             $baseSql
+             ORDER BY p.status ASC, p.id_pendaftaran DESC
+             LIMIT :limit OFFSET :offset"
+        );
+        foreach ($params as $key => $val) {
+            $stmt->bindValue($key, $val, PDO::PARAM_STR);
+        }
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return [
+            'rows'  => $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [],
+            'total' => $total,
+        ];
+    }
 }

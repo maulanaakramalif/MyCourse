@@ -70,7 +70,8 @@
             return;
         }
 
-        var isDownload = href.indexOf('action=download_sertifikat') !== -1;
+        var isDownload = href.indexOf('action=download_sertifikat') !== -1
+            || href.indexOf('action=export_rekap') !== -1;
         show(isDownload ? 4000 : 0);
     });
 

@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/pages/operator-sertifikasi.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/pagination.css">
 </head>
 
 <body>
@@ -51,10 +52,30 @@
                     </a>
                 </div>
 
+                <?php
+                $sertifikasiPaged = $sertifikasi ?? [];
+                $perPage          = $pagination['perPage'] ?? 10;
+                $totalData        = $pagination['totalData'] ?? count($sertifikasiPaged);
+                $totalPages       = $pagination['totalPages'] ?? 1;
+                $currentPage      = $pagination['currentPage'] ?? 1;
+                $offset           = $pagination['offset'] ?? 0;
+                $search           = $pagination['search'] ?? '';
+                $queryParams      = $_GET;
+                ?>
+
                 <div class="card assessor-table-card">
+                    <form method="GET" action="index.php" class="table-toolbar">
+                        <input type="hidden" name="action" value="hasil_sertifikasi">
+                        <input type="text" name="search" class="search-input" placeholder="Cari nama sertifikasi, deskripsi, atau tempat..." value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>">
+                        <button type="submit" class="btn-filter"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
+                        <?php if ($search !== ''): ?>
+                            <a href="index.php?action=hasil_sertifikasi" class="btn-reset">Reset</a>
+                        <?php endif; ?>
+                    </form>
+
                     <div class="simple-table">
 
-                        <?php if (empty($sertifikasi)): ?>
+                        <?php if (empty($sertifikasiPaged)): ?>
                             <div class="empty-state">
                                 <div class="empty-icon">
                                     <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -75,8 +96,8 @@
                                 <span>Aksi</span>
                             </div>
 
-                            <?php $no = 1; ?>
-                            <?php foreach ($sertifikasi as $row): ?>
+                            <?php $no = $offset + 1; ?>
+                            <?php foreach ($sertifikasiPaged as $row): ?>
                                 <div class="simple-row">
                                     <span><?= $no++; ?></span>
                                     <span><?= htmlspecialchars($row['nama_sertifikasi'] ?? ''); ?></span>
@@ -102,6 +123,33 @@
                         <?php endif; ?>
 
                     </div>
+                    <?php if ($totalData > 0 && $totalPages > 1): ?>
+                        <nav class="pagination-nav" aria-label="Navigasi halaman">
+                            <span class="pagination-info">
+                                Menampilkan <?= $offset + 1; ?>–<?= min($offset + $perPage, $totalData); ?> dari <?= $totalData; ?> data
+                            </span>
+                            <div class="pagination-links">
+                                <?php if ($currentPage > 1): ?>
+                                    <?php $queryParams['page'] = $currentPage - 1; ?>
+                                    <a class="page-btn" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>">&laquo; Prev</a>
+                                <?php else: ?>
+                                    <span class="page-btn disabled">&laquo; Prev</span>
+                                <?php endif; ?>
+
+                                <?php for ($p = 1; $p <= $totalPages; $p++): ?>
+                                    <?php $queryParams['page'] = $p; ?>
+                                    <a class="page-btn <?= $p === $currentPage ? 'active' : ''; ?>" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>"><?= $p; ?></a>
+                                <?php endfor; ?>
+
+                                <?php if ($currentPage < $totalPages): ?>
+                                    <?php $queryParams['page'] = $currentPage + 1; ?>
+                                    <a class="page-btn" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>">Next &raquo;</a>
+                                <?php else: ?>
+                                    <span class="page-btn disabled">Next &raquo;</span>
+                                <?php endif; ?>
+                            </div>
+                        </nav>
+                    <?php endif; ?>
                 </div>
             </section>
 

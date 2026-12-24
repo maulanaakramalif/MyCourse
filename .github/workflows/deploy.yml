@@ -3,7 +3,7 @@ name: Deploy MyCourse ke InfinityFree
 on:
   push:
     branches:
-      - main
+      - test-deploy
   workflow_dispatch:
 
 jobs:

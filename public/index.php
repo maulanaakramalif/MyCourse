@@ -39,6 +39,14 @@ use App\Models\Pendaftaran;
 
 Env::load(__DIR__ . '/../.env');
 
+// 3b. Auto-sync status jadwal realtime (WIB), maksimal sekali per hari per sesi
+date_default_timezone_set('Asia/Jakarta');
+$todayDate = date('Y-m-d');
+if (($_SESSION['last_jadwal_sync_date'] ?? '') !== $todayDate) {
+    (new \App\Models\Operator())->syncStatusJadwal();
+    $_SESSION['last_jadwal_sync_date'] = $todayDate;
+}
+
 // 4. Mengambil parameter action dari URL (default: kosong)
 $action = $_GET['action'] ?? '';
 
@@ -204,9 +212,10 @@ switch ($action) {
             exit;
         }
 
-        $inisial = UserHelper::getInitials($_SESSION['nama_lengkap'] ?? 'User');
-        $jadwalList       = $OperatorController->getJadwal();
-        $asesor = $OperatorController->getAsesor();
+        $inisial    = UserHelper::getInitials($_SESSION['nama_lengkap'] ?? 'User');
+        $pagination = $OperatorController->getJadwalPaginated(10);
+        $jadwalList = $pagination['rows'];
+        $asesor     = $OperatorController->getAsesor();
         $OperatorController->updateJadwal();
         require_once __DIR__ . '/../views/Operator/hasil_jadwal.php';
         break;
@@ -217,9 +226,10 @@ switch ($action) {
             exit;
         }
 
-        $inisial = UserHelper::getInitials($_SESSION['nama_lengkap'] ?? 'User');
-        $sertifikasi = $OperatorController->getSertifikasi();
-        $jadwalList       = $OperatorController->getJadwal();
+        $inisial     = UserHelper::getInitials($_SESSION['nama_lengkap'] ?? 'User');
+        $pagination  = $OperatorController->getSertifikasiPaginated(10);
+        $sertifikasi = $pagination['rows'];
+        $jadwalList  = $OperatorController->getJadwal();
         $OperatorController->updateSertifikasi();
         require_once __DIR__ . '/../views/Operator/hasil_sertifikasi.php';
         break;
@@ -229,8 +239,9 @@ switch ($action) {
             header("Location: /index.php?action=login");
             exit;
         }
-        $inisial = UserHelper::getInitials($_SESSION['nama_lengkap'] ?? 'User');
-        $cert = $OperatorController->getSertifikat();
+        $inisial    = UserHelper::getInitials($_SESSION['nama_lengkap'] ?? 'User');
+        $pagination = $OperatorController->getSertifikatPaginated(10);
+        $cert       = $pagination['rows'];
         $OperatorController->updateSertifikat();
         require_once __DIR__ . '/../views/Operator/hasil_sertifikat.php';
         break;
@@ -241,9 +252,19 @@ switch ($action) {
             exit;
         }
 
-        $riwayat      = $OperatorController->getRiwayat();
-        $inisial = UserHelper::getInitials($_SESSION['nama_lengkap'] ?? 'User');
+        $pagination = $OperatorController->getRiwayatPaginated(10);
+        $riwayat    = $pagination['rows'];
+        $inisial    = UserHelper::getInitials($_SESSION['nama_lengkap'] ?? 'User');
         require_once __DIR__ . '/../views/Operator/semua_validasi.php';
+        break;
+
+    case 'export_rekap':
+        if (empty($_SESSION['is_logged_in']) || ($_SESSION['role'] ?? '') !== 'operator') {
+            header("Location: /index.php?action=login");
+            exit;
+        }
+
+        $OperatorController->exportRekapPdf();
         break;
 
     // jika sudah login, arahkan ke dashboard sesuai role login

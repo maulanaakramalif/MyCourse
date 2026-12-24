@@ -28,10 +28,15 @@ function exportRekapRow(button) {
     const row = button.closest('.simple-row');
     const table = document.getElementById('table-rekap-pendaftaran');
     if (!row || !table) {
-        throw new Error('Baris atau tabel rekapitulasi tidak ditemukan.');
+        alert('Baris atau tabel rekapitulasi tidak ditemukan.');
+        return;
     }
 
-    const headings = Array.from(table.querySelector('.table-title').children);
+    if (typeof html2pdf === 'undefined') {
+        alert('Library ekspor PDF belum dimuat. Periksa koneksi internet lalu coba lagi.');
+        return;
+    }
+
     const cells = Array.from(row.children);
     const escapeHtml = function (value) {
         return String(value ?? '').replace(/[&<>"']/g, function (character) {
@@ -47,22 +52,17 @@ function exportRekapRow(button) {
     };
 
     const namaSertifikasi = cells[0].textContent.trim();
-    const tanggalCetak = new Date().toLocaleDateString('id-ID', {
+    const jumlahPendaftar = cells[1].textContent.trim();
+    const jumlahLulus = cells[2].textContent.trim();
+    const jumlahGagal = cells[3].textContent.trim();
+
+    const now = new Date();
+    const tanggalCetak = now.toLocaleDateString('id-ID', {
         day: '2-digit',
         month: 'long',
         year: 'numeric'
     });
-
-    // Ringkasan rekap (tanpa kolom Aksi)
-    const printableSummaryCells = cells.slice(0, headings.length - 1).map(function (cell, index) {
-        const label = headings[index].textContent.trim();
-        const val = cell.textContent.trim();
-        const isNumber = index > 0;
-        return '<tr>' +
-            '<th>' + escapeHtml(label) + '</th>' +
-            '<td' + (isNumber ? ' class="num"' : '') + '>' + escapeHtml(val) + '</td>' +
-            '</tr>';
-    }).join('');
+    const safeFileName = 'Rekap_' + namaSertifikasi.replace(/[^a-zA-Z0-9_-]+/g, '_') + '_' + now.toISOString().slice(0, 10) + '.pdf';
 
     // Daftar peserta: format tiap item -> "nama|nim|nilai|status"
     const rawPeserta = (row.getAttribute('data-peserta') || '').trim();
@@ -75,60 +75,87 @@ function exportRekapRow(button) {
             const nim = parts[1] || '-';
             const nilai = parts[2] || '-';
             const status = formatStatusNilai(parts[3]);
+            const rowBg = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
 
-            return '<tr>' +
-                '<td class="center">' + (idx + 1) + '</td>' +
-                '<td class="nama">' + escapeHtml(nama) + '</td>' +
-                '<td class="mono center">' + escapeHtml(nim) + '</td>' +
-                '<td class="center bold">' + escapeHtml(nilai) + '</td>' +
-                '<td class="center">' +
-                '<span class="status-badge" style="background:' + status.bg + ';color:' + status.color + ';border-color:' + status.border + ';">' +
+            return '<tr style="background:' + rowBg + ';">' +
+                '<td style="border:1px solid #cbd5e1;padding:8px 10px;text-align:center;font-size:12px;">' + (idx + 1) + '</td>' +
+                '<td style="border:1px solid #cbd5e1;padding:8px 10px;font-size:12px;color:#0f172a;">' + escapeHtml(nama) + '</td>' +
+                '<td style="border:1px solid #cbd5e1;padding:8px 10px;text-align:center;font-family:Consolas,monospace;font-size:11.5px;white-space:nowrap;">' + escapeHtml(nim) + '</td>' +
+                '<td style="border:1px solid #cbd5e1;padding:8px 10px;text-align:center;font-weight:600;font-size:12px;">' + escapeHtml(nilai) + '</td>' +
+                '<td style="border:1px solid #cbd5e1;padding:8px 10px;text-align:center;">' +
+                '<span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;background:' + status.bg + ';color:' + status.color + ';border:1px solid ' + status.border + ';white-space:nowrap;">' +
                 escapeHtml(status.text) +
                 '</span>' +
                 '</td>' +
                 '</tr>';
         }).join('')
-        : '<tr><td colspan="5" class="center muted" style="padding:16px;">Belum ada data peserta.</td></tr>';
+        : '<tr><td colspan="5" style="border:1px solid #cbd5e1;padding:16px;text-align:center;color:#64748b;font-size:12px;">Belum ada data peserta terverifikasi.</td></tr>';
 
-    const printWindow = window.open('', '_blank', 'width=900,height=700');
-
-    if (!printWindow) {
-        alert('Jendela ekspor diblokir browser. Izinkan pop-up untuk menyimpan rekap sebagai PDF.');
-        return;
-    }
-
-    printWindow.addEventListener('load', function () {
-        printWindow.focus();
-        printWindow.print();
-    });
-
-    printWindow.document.open();
-    printWindow.document.write(
-        '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">' +
-        '<title>Rekap Pendaftaran - ' + escapeHtml(namaSertifikasi) + '</title>' +
-        '</head><body>' +
-        '<div class="doc-header">' +
+    const htmlContent =
+        '<div style="font-family:\'Segoe UI\',Arial,sans-serif;color:#0f172a;padding:24px 28px;background:#ffffff;width:100%;box-sizing:border-box;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1e293b;padding-bottom:14px;margin-bottom:20px;">' +
         '  <div>' +
-        '    <h1 class="doc-title">Rekapitulasi Pendaftaran Sertifikasi</h1>' +
-        '    <p class="doc-subtitle">Jenis Sertifikasi: <strong>' + escapeHtml(namaSertifikasi) + '</strong></p>' +
+        '    <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#2563eb;text-transform:uppercase;margin-bottom:4px;">Aplikasi Manajemen Sertikom</div>' +
+        '    <h1 style="font-size:20px;font-weight:700;margin:0 0 4px;color:#0f172a;">Rekapitulasi Pendaftaran Sertifikasi</h1>' +
+        '    <p style="font-size:13px;color:#334155;margin:0;">Nama Sertifikasi: <strong>' + escapeHtml(namaSertifikasi) + '</strong></p>' +
         '  </div>' +
-        '  <div class="doc-meta">Dicetak pada:<br><strong>' + escapeHtml(tanggalCetak) + '</strong></div>' +
+        '  <div style="text-align:right;font-size:11.5px;color:#64748b;white-space:nowrap;">' +
+        '    Tanggal Cetak:<br><strong style="color:#0f172a;">' + escapeHtml(tanggalCetak) + '</strong>' +
+        '  </div>' +
         '</div>' +
-        '<h2>Ringkasan Rekapitulasi</h2>' +
-        '<table class="summary-table"><tbody>' + printableSummaryCells + '</tbody></table>' +
-        '<h2>Daftar Peserta</h2>' +
-        '<table class="peserta-table">' +
-        '<thead><tr>' +
-        '<th style="width:6%;" class="center">No</th>' +
-        '<th>Nama Peserta</th>' +
-        '<th style="width:20%;" class="center">NIM</th>' +
-        '<th style="width:12%;" class="center">Nilai</th>' +
-        '<th style="width:18%;" class="center">Status Nilai</th>' +
+        '<div style="display:flex;gap:12px;margin-bottom:22px;">' +
+        '  <div style="flex:1;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px;">' +
+        '    <div style="font-size:11px;color:#1e40af;font-weight:600;margin-bottom:4px;">Jumlah Pendaftar (Terverifikasi)</div>' +
+        '    <div style="font-size:22px;font-weight:700;color:#1e3a8a;">' + escapeHtml(jumlahPendaftar) + '</div>' +
+        '  </div>' +
+        '  <div style="flex:1;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px 14px;">' +
+        '    <div style="font-size:11px;color:#166534;font-weight:600;margin-bottom:4px;">Jumlah Lulus</div>' +
+        '    <div style="font-size:22px;font-weight:700;color:#14532d;">' + escapeHtml(jumlahLulus) + '</div>' +
+        '  </div>' +
+        '  <div style="flex:1;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 14px;">' +
+        '    <div style="font-size:11px;color:#991b1b;font-weight:600;margin-bottom:4px;">Jumlah Gagal</div>' +
+        '    <div style="font-size:22px;font-weight:700;color:#7f1d1d;">' + escapeHtml(jumlahGagal) + '</div>' +
+        '  </div>' +
+        '</div>' +
+        '<h2 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:#1e293b;margin:0 0 10px;">Data Peserta Terverifikasi</h2>' +
+        '<table style="width:100%;border-collapse:collapse;">' +
+        '<thead><tr style="background:#1e293b;color:#ffffff;">' +
+        '<th style="border:1px solid #1e293b;padding:9px 10px;width:6%;text-align:center;font-size:12px;">No</th>' +
+        '<th style="border:1px solid #1e293b;padding:9px 10px;text-align:left;font-size:12px;">Nama Peserta</th>' +
+        '<th style="border:1px solid #1e293b;padding:9px 10px;width:20%;text-align:center;font-size:12px;">NIM</th>' +
+        '<th style="border:1px solid #1e293b;padding:9px 10px;width:12%;text-align:center;font-size:12px;">Nilai</th>' +
+        '<th style="border:1px solid #1e293b;padding:9px 10px;width:18%;text-align:center;font-size:12px;">Status</th>' +
         '</tr></thead>' +
         '<tbody>' + daftarPesertaRows + '</tbody>' +
         '</table>' +
-        '<div class="doc-footer">Dokumen ini dihasilkan otomatis dari sistem rekapitulasi pendaftaran sertifikasi.</div>' +
-        '</body></html>'
-    );
-    printWindow.document.close();
+        '<div style="margin-top:22px;font-size:10.5px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:10px;display:flex;justify-content:space-between;">' +
+        '  <span>Dokumen ini dihasilkan otomatis dari Aplikasi Manajemen Sertikom.</span>' +
+        '  <span>Dicetak: ' + escapeHtml(tanggalCetak) + '</span>' +
+        '</div>' +
+        '</div>';
+
+    const originalText = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengunduh...';
+
+    html2pdf()
+        .set({
+            margin: 8,
+            filename: safeFileName,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: {
+                scale: 2,
+                useCORS: true,
+                logging: false,
+                scrollX: 0,
+                scrollY: 0
+            },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        })
+        .from(htmlContent, 'string')
+        .save()
+        .finally(function () {
+            button.disabled = false;
+            button.innerHTML = originalText;
+        });
 }

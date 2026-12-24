@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/pages/operator-validasi.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/pagination.css">
 </head>
 
 <body>
@@ -51,11 +52,37 @@
                     </a>
                 </div>
 
+                <?php
+                $riwayatPaged = $riwayat ?? [];
+                $perPage      = $pagination['perPage'] ?? 10;
+                $totalData    = $pagination['totalData'] ?? count($riwayatPaged);
+                $totalPages   = $pagination['totalPages'] ?? 1;
+                $currentPage  = $pagination['currentPage'] ?? 1;
+                $offset       = $pagination['offset'] ?? 0;
+                $search       = $pagination['search'] ?? '';
+                $filterStatus = $pagination['status'] ?? '';
+                $queryParams  = $_GET;
+                ?>
+
                 <div class="card assessor-table-card">
+                    <form method="GET" action="index.php" class="table-toolbar">
+                        <input type="hidden" name="action" value="semua_validasi">
+                        <input type="text" name="search" class="search-input" placeholder="Cari nama, NIM, atau skema sertikom..." value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>">
+                        <select name="status" class="filter-select" aria-label="Filter status">
+                            <option value="">Semua Status</option>
+                            <option value="terverifikasi" <?= $filterStatus === 'terverifikasi' ? 'selected' : ''; ?>>Terverifikasi</option>
+                            <option value="ditolak" <?= $filterStatus === 'ditolak' ? 'selected' : ''; ?>>Ditolak</option>
+                        </select>
+                        <button type="submit" class="btn-filter"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
+                        <?php if ($search !== '' || $filterStatus !== ''): ?>
+                            <a href="index.php?action=semua_validasi" class="btn-reset">Reset</a>
+                        <?php endif; ?>
+                    </form>
+
                     <div class="simple-table">
 
                         <!-- jika data kosong -->
-                        <?php if (empty($riwayat)): ?>
+                        <?php if (empty($riwayatPaged)): ?>
                             <div class="empty-state">
                                 <div class="empty-icon">
                                     <!-- Ikon dokumen SVG (tidak perlu file gambar tambahan) -->
@@ -77,8 +104,8 @@
                                 <span>Status Akhir</span>
                             </div>
 
-                            <?php $no = 1; ?>
-                            <?php foreach ($riwayat as $row): ?>
+                            <?php $no = $offset + 1; ?>
+                            <?php foreach ($riwayatPaged as $row): ?>
                                 <?php
                                 $statusRow = $row['status_pendaftaran'] ?? '';
                                 $catatanPenolakan = trim((string) ($row['catatan'] ?? ''));
@@ -114,6 +141,33 @@
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </div>
+                    <?php if ($totalData > 0 && $totalPages > 1): ?>
+                        <nav class="pagination-nav" aria-label="Navigasi halaman">
+                            <span class="pagination-info">
+                                Menampilkan <?= $offset + 1; ?>–<?= min($offset + $perPage, $totalData); ?> dari <?= $totalData; ?> data
+                            </span>
+                            <div class="pagination-links">
+                                <?php if ($currentPage > 1): ?>
+                                    <?php $queryParams['page'] = $currentPage - 1; ?>
+                                    <a class="page-btn" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>">&laquo; Prev</a>
+                                <?php else: ?>
+                                    <span class="page-btn disabled">&laquo; Prev</span>
+                                <?php endif; ?>
+
+                                <?php for ($p = 1; $p <= $totalPages; $p++): ?>
+                                    <?php $queryParams['page'] = $p; ?>
+                                    <a class="page-btn <?= $p === $currentPage ? 'active' : ''; ?>" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>"><?= $p; ?></a>
+                                <?php endfor; ?>
+
+                                <?php if ($currentPage < $totalPages): ?>
+                                    <?php $queryParams['page'] = $currentPage + 1; ?>
+                                    <a class="page-btn" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>">Next &raquo;</a>
+                                <?php else: ?>
+                                    <span class="page-btn disabled">Next &raquo;</span>
+                                <?php endif; ?>
+                            </div>
+                        </nav>
+                    <?php endif; ?>
                 </div>
             </section>
 

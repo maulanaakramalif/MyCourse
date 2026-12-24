@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/pages/operator-jadwal.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/pagination.css">
 </head>
 
 <body>
@@ -51,9 +52,38 @@
                     </a>
                 </div>
 
+                <?php
+                $jadwalPaged  = $jadwalList ?? [];
+                $perPage      = $pagination['perPage'] ?? 10;
+                $totalData    = $pagination['totalData'] ?? count($jadwalPaged);
+                $totalPages   = $pagination['totalPages'] ?? 1;
+                $currentPage  = $pagination['currentPage'] ?? 1;
+                $offset       = $pagination['offset'] ?? 0;
+                $search       = $pagination['search'] ?? '';
+                $filterStatus = $pagination['status'] ?? '';
+                $filterTgl    = $pagination['tanggal'] ?? '';
+                $queryParams  = $_GET;
+                ?>
+
                 <div class="card assessor-table-card">
+                    <form method="GET" action="index.php" class="table-toolbar">
+                        <input type="hidden" name="action" value="hasil_jadwal">
+                        <input type="text" name="search" class="search-input" placeholder="Cari nama jadwal, tempat, atau asesor..." value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>">
+                        <select name="status" class="filter-select" aria-label="Filter status">
+                            <option value="">Semua Status</option>
+                            <option value="terjadwal" <?= $filterStatus === 'terjadwal' ? 'selected' : ''; ?>>Terjadwal</option>
+                            <option value="berlangsung" <?= $filterStatus === 'berlangsung' ? 'selected' : ''; ?>>Berlangsung</option>
+                            <option value="selesai" <?= $filterStatus === 'selesai' ? 'selected' : ''; ?>>Selesai</option>
+                        </select>
+                        <input type="date" name="tanggal" class="filter-select" value="<?= htmlspecialchars($filterTgl, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Filter tanggal">
+                        <button type="submit" class="btn-filter"><i class="fa-solid fa-magnifying-glass"></i> Cari</button>
+                        <?php if ($search !== '' || $filterStatus !== '' || $filterTgl !== ''): ?>
+                            <a href="index.php?action=hasil_jadwal" class="btn-reset">Reset</a>
+                        <?php endif; ?>
+                    </form>
+
                     <div class="table-scroll">
-                        <?php if (empty($jadwalList)): ?>
+                        <?php if (empty($jadwalPaged)): ?>
                             <div class="empty-state">
                                 <div class="empty-icon">
                                     <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -78,8 +108,8 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php $no = 1; ?>
-                                    <?php foreach ($jadwalList as $row): ?>
+                                    <?php $no = $offset + 1; ?>
+                                    <?php foreach ($jadwalPaged as $row): ?>
                                         <?php
                                         $rawStatus = trim((string) ($row['status'] ?? ''));
                                         $statusKey = strtolower($rawStatus);
@@ -126,6 +156,33 @@
                             </table>
                         <?php endif; ?>
                     </div>
+                    <?php if ($totalData > 0 && $totalPages > 1): ?>
+                        <nav class="pagination-nav" aria-label="Navigasi halaman">
+                            <span class="pagination-info">
+                                Menampilkan <?= $offset + 1; ?>–<?= min($offset + $perPage, $totalData); ?> dari <?= $totalData; ?> data
+                            </span>
+                            <div class="pagination-links">
+                                <?php if ($currentPage > 1): ?>
+                                    <?php $queryParams['page'] = $currentPage - 1; ?>
+                                    <a class="page-btn" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>">&laquo; Prev</a>
+                                <?php else: ?>
+                                    <span class="page-btn disabled">&laquo; Prev</span>
+                                <?php endif; ?>
+
+                                <?php for ($p = 1; $p <= $totalPages; $p++): ?>
+                                    <?php $queryParams['page'] = $p; ?>
+                                    <a class="page-btn <?= $p === $currentPage ? 'active' : ''; ?>" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>"><?= $p; ?></a>
+                                <?php endfor; ?>
+
+                                <?php if ($currentPage < $totalPages): ?>
+                                    <?php $queryParams['page'] = $currentPage + 1; ?>
+                                    <a class="page-btn" href="index.php?<?= htmlspecialchars(http_build_query($queryParams), ENT_QUOTES, 'UTF-8'); ?>">Next &raquo;</a>
+                                <?php else: ?>
+                                    <span class="page-btn disabled">Next &raquo;</span>
+                                <?php endif; ?>
+                            </div>
+                        </nav>
+                    <?php endif; ?>
                 </div>
             </section>
 

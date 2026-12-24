@@ -130,15 +130,15 @@
 
                         <?php foreach ($rekapPendaftaran as $rekap): ?>
                             <?php if ((int) ($rekap['jumlah_pendaftar'] ?? 0) !== 0): ?>
-                                <div class="simple-row" data-peserta="<?= htmlspecialchars($rekap['daftar_peserta'] ?? ''); ?>">
+                                <div class="simple-row">
                                     <span><?= htmlspecialchars($rekap['nama_sertifikasi'] ?? ''); ?></span>
                                     <span><?= (int) ($rekap['jumlah_pendaftar'] ?? 0); ?></span>
                                     <span><?= (int) ($rekap['jumlah_lulus'] ?? 0); ?></span>
                                     <span><?= (int) ($rekap['jumlah_gagal'] ?? 0); ?></span>
                                     <span>
-                                        <button class="btn-secondary" type="button" onclick="exportRekapRow(this)">
+                                        <a class="btn-secondary" href="index.php?action=export_rekap&id_sertifikasi=<?= (int) $rekap['id_sertifikasi']; ?>">
                                             <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> Ekspor PDF
-                                        </button>
+                                        </a>
                                     </span>
                                 </div>
                             <?php endif; ?>
