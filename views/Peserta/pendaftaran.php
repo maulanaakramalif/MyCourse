@@ -13,6 +13,9 @@
     <link rel="stylesheet" href="assets/css/pages/peserta-pendaftaran.css">
     <link rel="stylesheet" href="assets/css/sidebar.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <style>
+        .btn-submit:disabled { opacity: .5; cursor: not-allowed; }
+    </style>
 </head>
 
 <body>
@@ -73,13 +76,6 @@
                         <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
                         <span><strong>Peringatan:</strong> Kuota untuk skema yang dipilih telah habis! Pendaftaran tidak dapat dilanjutkan.</span>
                     </div>
-                    <?php if (!empty($_SESSION['error'])) : ?>
-                        <div style="background-color: #f8d7da; color: #721c24; padding: 12px; border: 1px solid #f5c6cb; border-radius: 6px; margin-bottom: 15px;">
-                            <?= htmlspecialchars($_SESSION['error']); ?>
-                        </div>
-                        <?php unset($_SESSION['error']); ?>
-                    <?php endif; ?>
-
                     <form id="registrationForm" action="/index.php?action=pendaftaran" method="POST" enctype="multipart/form-data">
 
                         <!-- Data Diri -->
@@ -115,7 +111,7 @@
                                         $kuota = $Sertifikasi['kuota'];
                                         $sisaKuota = $kuota - $ygterdaftar;
                                         ?>
-                                        <?php if ($sisaKuota != 0): ?>
+                                        <?php if ($sisaKuota > 0): ?>
                                             <option value="<?= $Sertifikasi['id_sertifikasi'] ?>" <?= $selected == $Sertifikasi['id_sertifikasi'] ? 'selected' : '' ?>>
                                                 <?=
                                                 $Sertifikasi['nama_sertifikasi'], ". Kuota yang tersedia: ",
@@ -146,7 +142,7 @@
 
                                     <!-- Subtext Keterangan / Info Ukuran File -->
                                     <div id="fileUploadSubtext" style="font-size: 0.8rem; color: #64748b; margin-top: 6px;">
-                                        Keterangan: Scan pas photo, scan KTM/KTP jadikan 1 file (PDF/ZIP, Maks. 5MB)
+                                        Keterangan: Scan pas photo, scan KTM/KTP jadikan 1 file (PDF, Maks. 5MB)
                                     </div>
                                 </label>
                             </div>
@@ -154,7 +150,7 @@
 
                         <!-- Tombol Submit -->
                         <div style="display:flex; justify-content:flex-end; margin-top:20px;">
-                            <button type="submit" id="submitBtn" class="btn-submit">
+                            <button type="submit" id="submitBtn" class="btn-submit" disabled>
                                 <i class="fa-solid fa-paper-plane"></i> Kirim Pendaftaran
                             </button>
                         </div>
@@ -172,6 +168,18 @@
     <script src="assets/js/pages/peserta-pendaftaran.js"></script>
     <script src="assets/js/responsive.js"></script>
     <script src="assets/js/loading.js"></script>
+
+    <?php if (!empty($_SESSION['error'])): ?>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Pendaftaran Gagal',
+                text: <?= json_encode($_SESSION['error'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>,
+                confirmButtonText: 'OK'
+            });
+        </script>
+        <?php unset($_SESSION['error']); ?>
+    <?php endif; ?>
 </body>
 
 </html>

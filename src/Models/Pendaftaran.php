@@ -77,17 +77,72 @@ class Pendaftaran
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // menghitung jumlah pendaftaran berdasarkan id sertifikasi
-    public function countById(int $sertifikasi)
+    // menghitung kuota yang terpakai berdasarkan id sertifikasi.
+    // Yang dihitung: 'terverifikasi' (valid) dan 'pending' (masih menunggu).
+    // 'ditolak' tidak dihitung sehingga kuotanya kembali tersedia.
+    public function countById(int $sertifikasi): int
     {
         $stmt = $this->db->prepare(
             "SELECT COUNT(*) FROM {$this->table} 
             WHERE id_sertifikasi = :id_sertifikasi
-            AND status NOT IN ('ditolak')");
+            AND status IN ('pending', 'terverifikasi')");
         $stmt->execute([
             ':id_sertifikasi' => $sertifikasi
         ]);
-        return $stmt->fetchColumn();
+        return (int) $stmt->fetchColumn();
+    }
+
+    // sisa kuota sebuah sertifikasi (null jika sertifikasi tidak ditemukan)
+    public function sisaKuota(int $id_sertifikasi): ?int
+    {
+        $stmt = $this->db->prepare(
+            "SELECT kuota FROM sertifikasi WHERE id_sertifikasi = :id_sertifikasi"
+        );
+        $stmt->execute([':id_sertifikasi' => $id_sertifikasi]);
+        $kuota = $stmt->fetchColumn();
+
+        if ($kuota === false) {
+            return null;
+        }
+
+        return max(0, (int) $kuota - $this->countById($id_sertifikasi));
+    }
+
+    // CREATE pendaftaran dengan pengecekan kuota yang atomik.
+    // Baris sertifikasi dikunci (FOR UPDATE) agar dua pendaftar yang
+    // mendaftar bersamaan tidak sama-sama lolos saat sisa kuota tinggal 1.
+    // Mengembalikan: 'ok' | 'penuh' | 'tidak_ditemukan'
+    public function createDenganKuota(array $data): string
+    {
+        $this->db->beginTransaction();
+
+        try {
+            $stmt = $this->db->prepare(
+                "SELECT kuota FROM sertifikasi 
+                WHERE id_sertifikasi = :id_sertifikasi FOR UPDATE"
+            );
+            $stmt->execute([':id_sertifikasi' => $data['id_sertifikasi']]);
+            $kuota = $stmt->fetchColumn();
+
+            if ($kuota === false) {
+                $this->db->rollBack();
+                return 'tidak_ditemukan';
+            }
+
+            if ($this->countById((int) $data['id_sertifikasi']) >= (int) $kuota) {
+                $this->db->rollBack();
+                return 'penuh';
+            }
+
+            $this->create($data);
+            $this->db->commit();
+            return 'ok';
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
+        }
     }
 
     // menghitung jumlah pendaftaran
@@ -98,7 +153,7 @@ class Pendaftaran
             FROM pendaftaran p
             INNER JOIN sertifikasi si ON si.id_sertifikasi = p.id_sertifikasi
             INNER JOIN jadwal j ON j.id_jadwal = si.id_jadwal
-            WHERE p.status NOT IN ('ditolak')
+            WHERE p.status IN ('pending', 'terverifikasi')
             AND j.status = 'terjadwal'");
         $stmt->execute();
         return (int) $stmt->fetchColumn();
