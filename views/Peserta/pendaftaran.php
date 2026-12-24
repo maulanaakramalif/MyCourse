@@ -134,7 +134,7 @@
                             <div class="form-group" style="margin-bottom:0;">
                                 <label>Unggah Dokumen Kelengkapan (Pas Photo & KTM/KTP)</label>
                                 <label class="file-upload-box" id="uploadBox" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; border:2px dashed #cbd5e1; border-radius:10px; cursor:pointer; transition:all 0.3s ease; text-align:center;">
-                                    <input type="file" id="documentUpload" accept=".pdf,.zip,.rar" name="berkas" required style="display:none;">
+                                    <input type="file" id="documentUpload" accept=".pdf" name="berkas" required style="display:none;">
 
                                     <!-- Ikon Upload -->
                                     <i id="fileUploadIcon" class="fa-solid fa-cloud-arrow-up" style="font-size: 2.5rem; color: #2563eb; margin-bottom: 10px; transition: all 0.3s ease;"></i>
