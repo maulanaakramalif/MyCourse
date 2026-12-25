@@ -345,7 +345,7 @@ class OperatorController
 
             if (!empty($cek)) {
                 $_SESSION['sertifikasi_error'] = 'Nomor Sertifikat Sudah digunakan.';
-                header('Location: index.php?action=dashboard_operator#sertifikat');
+                header('Location: index.php?action=hasil_sertifikat');
                 exit;
             }
 
