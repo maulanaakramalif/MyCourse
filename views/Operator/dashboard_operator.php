@@ -40,7 +40,7 @@
             <section id="admin" class="page role-page operator-page active">
 
                 <!-- TABEL VERIFIKASI BERKAS PESERTA -->
-                <div class="card admin-table-card">
+                <div class="card admin-table-card" id="verifikasi">
                     <div class="card-head">
                         <div>
                             <h3>Daftar Berkas Pendaftaran Peserta</h3>
@@ -111,7 +111,7 @@
                 </div>
 
                 <!-- REKAP JUMLAH DAN DAFTAR PESERTA -->
-                <div class="card admin-table-card">
+                <div class="card admin-table-card" id="rekap">
                     <div class="card-head">
                         <div>
                             <h3>Rekapitulasi Pendaftaran</h3>
@@ -148,7 +148,7 @@
                 </div>
 
                 <!-- TABEL INPUT JADWAL -->
-                <div class="card admin-table-card">
+                <div class="card admin-table-card" id="jadwal">
                     <div class="card-head">
                         <div>
                             <h3>Input Jadwal</h3>
@@ -206,7 +206,7 @@
                 </div>
 
                 <!-- TABEL INPUT SERTIFIKASI -->
-                <div class="card admin-table-card">
+                <div class="card admin-table-card" id="sertifikasi">
                     <div class="card-head">
                         <div>
                             <h3>Input Sertifikasi</h3>
@@ -254,7 +254,7 @@
                 </div>
 
                 <!-- TABEL INPUT SERTIFIKAT -->
-                <div class="card admin-table-card">
+                <div class="card admin-table-card" id="sertifikat">
                     <div class="card-head">
                         <div>
                             <h3>Sertifikat</h3>

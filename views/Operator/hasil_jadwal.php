@@ -47,7 +47,7 @@
                     <div>
                         <h3>Semua Riwayat Jadwal</h3>
                     </div>
-                    <a class="btn-secondary" href="index.php?action=dashboard_operator">
+                    <a class="btn-secondary" href="index.php?action=dashboard_operator#jadwal">
                         <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
                     </a>
                 </div>

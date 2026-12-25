@@ -148,7 +148,7 @@ class OperatorController
 
             if ($id_user <= 0 || $nama_sertifikasi === '' || $deskripsi === '' || $persyaratan === '' || $id_jadwal === null || $kuota < 0) {
                 $_SESSION['sertifikasi_error'] = 'Semua kolom sertifikasi, jadwal, dan kuota wajib diisi!';
-                header('Location: index.php?action=dashboard_operator');
+                header('Location: index.php?action=dashboard_operator#sertifikasi');
                 exit;
             }
 
@@ -167,7 +167,7 @@ class OperatorController
                 $_SESSION['sertifikasi_error'] = 'Gagal menyimpan data sertifikasi.';
             }
 
-            header('Location: index.php?action=dashboard_operator');
+            header('Location: index.php?action=dashboard_operator#sertifikasi');
             exit;
         }
     }
@@ -184,7 +184,7 @@ class OperatorController
 
             if ($nama_jadwal === '' || $tempat === '' || $tanggal === '' || $waktu === '' || empty($id_user)) {
                 $_SESSION['input belum penuh'] = 'Silahkan isi semua field dengan benar!';
-                header('Location: /index.php?action=dashboard_operator');
+                header('Location: /index.php?action=dashboard_operator#jadwal');
                 exit;
             }
 
@@ -195,7 +195,7 @@ class OperatorController
 
             if ($timestampInput === false || $timestampInput <= $timestampHariIni) {
                 $_SESSION['input jadwal gagal'] = 'Tanggal harus lebih besar dari tanggal hari ini!';
-                header('Location: /index.php?action=dashboard_operator');
+                header('Location: /index.php?action=dashboard_operator#jadwal');
                 exit;
             }
 
@@ -213,7 +213,7 @@ class OperatorController
                 $_SESSION['input jadwal gagal'] = 'Input jadwal gagal';
             }
 
-            header('Location: /index.php?action=dashboard_operator');
+            header('Location: /index.php?action=dashboard_operator#jadwal');
             exit;
         }
     }
@@ -262,14 +262,23 @@ class OperatorController
             $nomor_sertifikat = trim((string) ($_POST['nomor_sertifikat'] ?? ''));
 
             if ($id_pendaftaran <= 0 || $nomor_sertifikat === '' || !$file_sertifikat) {
-                $_SESSION['sertifikasi_error'] = 'Semua Isi Data dengan Benar!';
-                header('Location: index.php?action=dashboard_operator');
+                $_SESSION['sertifikasi_error'] = 'Isi Semua Data dengan Benar!';
+                header('Location: index.php?action=dashboard_operator#sertifikat');
                 exit;
             }
 
             if (($file_sertifikat['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
                 $_SESSION['sertifikasi_error'] = 'File sertifikat wajib diunggah atau gagal diupload.';
-                header('Location: index.php?action=dashboard_operator');
+                header('Location: index.php?action=dashboard_operator#sertifikat');
+                exit;
+            }
+
+            $data = new Operator();
+            $cek = $data->getnosertifikat($nomor_sertifikat);
+
+            if (!empty($cek)) {
+                $_SESSION['sertifikasi_error'] = 'Nomor Sertifikat Sudah digunakan.';
+                header('Location: index.php?action=dashboard_operator#sertifikat');
                 exit;
             }
 
@@ -284,7 +293,7 @@ class OperatorController
 
             if (!move_uploaded_file($file_sertifikat['tmp_name'], $foldertujuan . $namafilebaru)) {
                 $_SESSION['sertifikasi_error'] = 'Percobaan Gagal, coba beberapa waktu lagi';
-                header('Location: index.php?action=dashboard_operator');
+                header('Location: index.php?action=dashboard_operator#sertifikat');
                 exit;
             }
 
@@ -305,7 +314,7 @@ class OperatorController
                 $_SESSION['sertifikasi_error'] = 'Gagal menyimpan data sertifikat ke database.';
             }
 
-            header('Location: index.php?action=dashboard_operator');
+            header('Location: index.php?action=dashboard_operator#sertifikat');
             exit;
         }
     }
@@ -532,9 +541,18 @@ class OperatorController
 
         date_default_timezone_set('Asia/Jakarta');
         $bulanIndo = [
-            1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
-            5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
-            9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+            1 => 'Januari',
+            2 => 'Februari',
+            3 => 'Maret',
+            4 => 'April',
+            5 => 'Mei',
+            6 => 'Juni',
+            7 => 'Juli',
+            8 => 'Agustus',
+            9 => 'September',
+            10 => 'Oktober',
+            11 => 'November',
+            12 => 'Desember',
         ];
         $now = new \DateTimeImmutable('now');
         $tanggalCetak = $now->format('d') . ' ' . $bulanIndo[(int) $now->format('n')] . ' ' . $now->format('Y');

@@ -538,4 +538,18 @@ public function updateSertifikat(
             'total' => $total,
         ];
     }
+
+     public function getnosertifikat(string $nomor_sertifikat): array
+    {
+        $stmt = $this->db->prepare(
+            "SELECT *
+        FROM sertifikat AS s
+            WHERE s.nomor_sertifikat = :nomor_sertifikat"
+        );
+        $stmt->execute([
+            ":nomor_sertifikat" => $nomor_sertifikat
+        ]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
 }
