@@ -340,6 +340,15 @@ class OperatorController
                 exit;
             }
 
+            $data = new Operator();
+            $cek = $data->getnosertifikat($nomor_sertifikat);
+
+            if (!empty($cek)) {
+                $_SESSION['sertifikasi_error'] = 'Nomor Sertifikat Sudah digunakan.';
+                header('Location: index.php?action=dashboard_operator#sertifikat');
+                exit;
+            }
+
             $namafilebaru = null;
             $foldertujuan = __DIR__ . '/../../public/sertifikat/';
             $fileLama = trim((string) ($dataLama['file_sertifikat'] ?? ''));
